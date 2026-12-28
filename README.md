@@ -72,7 +72,8 @@ sources are in [`docs/recipes.md`](docs/recipes.md), audio credits in
     `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/cluf29/boil-my-egg`
 
 Boil My Egg is distributed under the **AGPL-3.0** license (see
-[License](#license)).
+[License](#license)). Release versioning and signing policy are documented in
+[`docs/releases.md`](docs/releases.md).
 
 ## Build and tests
 
@@ -97,6 +98,13 @@ The Gradle wrapper (9.9.4) is bundled and pinned by
 2026.12.00, `core-ktx` 1.20.0, `activity-compose` 1.13.1, `coroutines` 1.11.0;
 `compileSdk = 37` (`compileSdkMinor = 2`), `targetSdk = 36`, `minSdk = 26`
 (Android 8.0). `local.properties` (`sdk.dir=...`) is not versioned.
+
+## Contributing
+
+Contributions are welcome! Open an issue first for non-trivial changes, then
+open a pull request against `main`. See [`CONTRIBUTING.md`](CONTRIBUTING.md)
+for guidelines and review criteria, and [`docs/releases.md`](docs/releases.md)
+for the versioning and release policy.
 
 ## Security
 

@@ -1,0 +1,78 @@
+# Releases
+
+Boil My Egg follows [Semantic Versioning](https://semver.org/)
+(`MAJOR.MINOR.PATCH`) and publishes signed APKs through GitHub Releases.
+
+## Versioning
+
+- **`versionName`** in `app/build.gradle.kts` is the release version and
+  **must equal the Git tag** without its leading `v` (tag `v1.0.0` ↔
+  `versionName = "1.0.0"`).
+- **`versionCode`** is a strictly increasing positive integer. Increment it on
+  every release, even for a patch: Android and Obtainium refuse to install an
+  update with a lower or equal `versionCode`.
+- Version bump rules:
+  - **MAJOR**: incompatible changes or a major milestone.
+  - **MINOR**: new features, backwards compatible.
+  - **PATCH**: bug fixes, small improvements, compatible security fixes.
+- Bump `versionName` and `versionCode` in the same pull request that prepares
+  the release and merge it through the normal PR flow before tagging.
+
+## Release checklist
+
+1. The release commit is on `main` (merged via pull request,
+   `Tests unitaires` green).
+2. `versionName` matches the intended tag; `versionCode` is strictly greater
+   than the previous release.
+3. The debug build has been **tested on a real device** — ideally for a while,
+   with real cooks; do not release every commit.
+4. Create and push an annotated tag on the release commit:
+   ```bash
+   git tag -a v1.2.3 -m "Boil My Egg 1.2.3"
+   git push origin v1.2.3
+   ```
+5. The tag triggers the `release` workflow on the self-hosted runner: it
+   builds `:app:assembleRelease` signed with the release keystore, renames the
+   APK to `boil-my-egg-vX.Y.Z.apk`, and creates the GitHub release with
+   generated release notes.
+
+## When to release
+
+- **Batch tested changes**: release a version when a coherent set of changes
+  has been tested on a device, not on every commit or every merge.
+- **Security hotfix**: release immediately as a PATCH version when a security
+  issue affects users.
+- Documentation-only or CI-only changes do not require a release.
+- Small, frequent, tested releases are preferred over large releases.
+
+## Signing policy
+
+- Release APKs are signed with the project's release keystore. The keystore
+  lives outside the repository and its secrets are never committed.
+- **The same keystore must be used for the entire lifetime of the app.**
+  Android only accepts updates signed with the same certificate; changing the
+  keystore would prevent Obtainium and existing installs from updating (users
+  would have to uninstall and reinstall, losing local settings).
+- If the release signing properties are absent on the build machine,
+  `assembleRelease` produces an unsigned APK and the release step must not be
+  used. The release runner (`boilmyegg-vth`) has the keystore configured out of
+  band.
+- Certificate SHA-256 fingerprint (for verification):
+  `BF:48:14:8F:ED:A3:85:44:55:14:7B:21:0E:46:96:CF:3E:12:E3:81:6C:6D:E5:B2:13:EA:E8:53:1F:94:14:81`.
+
+## Never re-tag a published release
+
+Once a release and its tag are published, **never move, delete or re-push the
+tag**. Obtainium and users rely on immutable releases; moving a tag creates
+confusion, breaks checks and may trigger duplicate releases. If a published
+release is wrong, publish a new PATCH version instead.
+
+## Obtainium
+
+- Obtainium tracks the GitHub repository
+  `https://github.com/cluf29/boil-my-egg` (deep link
+  `obtainium://add/https://github.com/cluf29/boil-my-egg`) and installs each
+  new signed GitHub release.
+- Because `versionCode` increases on every release and the signature never
+  changes, updates install seamlessly over the previous version.
+- Release asset name: `boil-my-egg-vX.Y.Z.apk` (one APK per release).
