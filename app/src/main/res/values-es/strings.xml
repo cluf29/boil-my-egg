@@ -36,6 +36,11 @@
     <string name="boiling_water_help">Agua hirviendo: el número de huevos y la placa no cambian el tiempo.</string>
     <string name="safety_note_main">Huevos poco cocidos (pasados por agua, mollet, escalfados) desaconsejados para personas vulnerables: embarazadas, niños pequeños, personas mayores o inmunodeprimidas (recomendación Santé publique France / OFSP).</string>
 
+    <!-- App shortcuts -->
+    <string name="shortcut_soft">Huevo pasado por agua</string>
+    <string name="shortcut_medium">Huevo mollet</string>
+    <string name="shortcut_hard">Huevo duro</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · agua fría · %3$s · %4$s</string>

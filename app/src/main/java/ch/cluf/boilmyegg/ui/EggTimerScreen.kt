@@ -87,6 +87,9 @@ private sealed interface AltitudeFeedback {
 
 @Composable
 fun EggTimerScreen(
+    shortcutDoneness: Doneness? = null,
+    shortcutEvent: Int = 0,
+    onShortcutApplied: () -> Unit = {},
     onOpenRecipes: (Double) -> Unit = {},
     onOpenAbout: () -> Unit = {},
 ) {
@@ -98,7 +101,7 @@ fun EggTimerScreen(
     val storedSettings = remember { settingsStore.get() }
     val timerState by EggTimerState.state.collectAsState()
 
-    var doneness by rememberSaveable { mutableStateOf(storedSettings.doneness) }
+    var doneness by rememberSaveable { mutableStateOf(shortcutDoneness ?: storedSettings.doneness) }
     var eggSize by rememberSaveable { mutableStateOf(storedSettings.eggSize) }
     var startTemp by rememberSaveable { mutableStateOf(storedSettings.startTemp) }
     var waterMode by rememberSaveable { mutableStateOf(storedSettings.waterMode) }
@@ -122,6 +125,13 @@ fun EggTimerScreen(
         if (previewTick > 0) {
             delay(5_000L)
             previewPlayer.stop()
+        }
+    }
+
+    LaunchedEffect(shortcutEvent) {
+        if (shortcutEvent > 0) {
+            shortcutDoneness?.let { doneness = it }
+            onShortcutApplied()
         }
     }
 
