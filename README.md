@@ -37,8 +37,10 @@ when you tap "Detect"; without permission, altitude can be entered manually.
   vulnerable people (pregnant women, young children, elderly or
   immunocompromised people).
 - **Languages**: French (default), English, German, Italian and Spanish;
-  follows the Android system language and per-app language preference
-  (Android 13+). See [`docs/i18n.md`](docs/i18n.md) to add a language.
+  follows the Android system language by default, with an in-app language
+  selector (System, Français, English, Deutsch, Italiano, Español) stored
+  locally and synced with the Android 13+ per-app language preference. See
+  [`docs/i18n.md`](docs/i18n.md) to add a language.
 
 ## Architecture
 
@@ -50,6 +52,8 @@ app/src/main/java/ch/cluf/boilmyegg/
 ├── core/CookingCalculator.kt    pure Kotlin/JVM calculation (boiling + time)
 ├── core/CookingAdjustments.kt   adjustment factors (bounds, mm:ss, key)
 ├── core/RecipeCatalog.kt        static recipe catalog (string resources)
+├── data/AppLanguageStore.kt     in-app language preference (pure logic + store)
+├── data/AppLocale.kt            locale application (LocaleManager / context wrap)
 ├── data/CookingAdjustmentStore.kt  local storage for adjustments
 ├── data/FinishSoundStore.kt     local finish-sound preference
 ├── data/FinishSoundPlayer.kt    raw/ringtone playback with fallback

@@ -19,6 +19,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import ch.cluf.boilmyegg.R
+import ch.cluf.boilmyegg.data.AppLocale
 import ch.cluf.boilmyegg.data.FinishSoundPlayer
 import ch.cluf.boilmyegg.data.FinishSoundStore
 
@@ -48,7 +49,7 @@ class EggTimerService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        NotificationHelper.ensureChannels(this)
+        NotificationHelper.ensureChannels(AppLocale.localizedContext(this))
         alertPlayer = FinishSoundPlayer(this)
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "BoilMyEgg:eggTimer")
@@ -67,12 +68,15 @@ class EggTimerService : Service() {
     }
 
     private fun startTimer(intent: Intent) {
+        // Contexte localisé relu à chaque minuteur : un changement de langue dans
+        // l'app s'applique immédiatement aux notifications, même service déjà créé.
+        val localized = AppLocale.localizedContext(this)
         val requestedDurationMs = intent.getLongExtra(EXTRA_DURATION_MS, 0L)
-        val label = intent.getStringExtra(EXTRA_LABEL) ?: getString(R.string.app_name)
+        val label = intent.getStringExtra(EXTRA_LABEL) ?: localized.getString(R.string.app_name)
         if (requestedDurationMs <= 0L) {
             // Contrat FGS (5 s) : appeler startForeground même en cas de durée invalide,
             // avec une notification neutre, avant de s'arrêter proprement.
-            startForegroundWith(NotificationHelper.buildNeutralNotification(this))
+            startForegroundWith(NotificationHelper.buildNeutralNotification(localized))
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             EggTimerState.setIdle()
             stopSelf()
@@ -91,7 +95,8 @@ class EggTimerService : Service() {
         val endWallClockMs = System.currentTimeMillis() + durationMs
         EggTimerState.setRunning(endElapsedMs, durationMs, label)
 
-        val notification = NotificationHelper.buildRunningNotification(this, label, endWallClockMs)
+        NotificationHelper.ensureChannels(localized)
+        val notification = NotificationHelper.buildRunningNotification(localized, label, endWallClockMs)
         startForegroundWith(notification)
 
         if (wakeLock.isHeld) {
@@ -121,7 +126,9 @@ class EggTimerService : Service() {
         EggTimerState.setFinished(label)
         playAlert()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        val notification = NotificationHelper.buildDoneNotification(this, label, activeDurationMs)
+        val localized = AppLocale.localizedContext(this)
+        NotificationHelper.ensureChannels(localized)
+        val notification = NotificationHelper.buildDoneNotification(localized, label, activeDurationMs)
         NotificationManagerCompat.from(this).notify(NotificationHelper.NOTIFICATION_ID_DONE, notification)
         releaseWakeLock()
         // Laisse le son/vibreur finir quelques secondes avant de détruire le service.

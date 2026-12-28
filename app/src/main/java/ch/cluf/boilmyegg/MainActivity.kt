@@ -1,5 +1,6 @@
 package ch.cluf.boilmyegg
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -17,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import ch.cluf.boilmyegg.core.AppShortcut
 import ch.cluf.boilmyegg.core.Doneness
+import ch.cluf.boilmyegg.data.AppLocale
 import ch.cluf.boilmyegg.ui.AboutScreen
 import ch.cluf.boilmyegg.ui.EggTimerScreen
 import ch.cluf.boilmyegg.ui.RecipesScreen
@@ -24,6 +26,10 @@ import ch.cluf.boilmyegg.ui.RecipesScreen
 class MainActivity : ComponentActivity() {
     private var shortcutDoneness by mutableStateOf<Doneness?>(null)
     private var shortcutEvent by mutableIntStateOf(0)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

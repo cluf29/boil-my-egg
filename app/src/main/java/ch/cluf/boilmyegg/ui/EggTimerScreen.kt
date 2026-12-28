@@ -45,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -65,6 +66,8 @@ import ch.cluf.boilmyegg.core.PlateType
 import ch.cluf.boilmyegg.core.StartTemperature
 import ch.cluf.boilmyegg.core.TimerSettings
 import ch.cluf.boilmyegg.core.WaterMode
+import ch.cluf.boilmyegg.data.AppLanguage
+import ch.cluf.boilmyegg.data.AppLocale
 import ch.cluf.boilmyegg.data.CookingAdjustmentStore
 import ch.cluf.boilmyegg.data.FinishSound
 import ch.cluf.boilmyegg.data.FinishSoundPlayer
@@ -116,6 +119,8 @@ fun EggTimerScreen(
     var adjustError by remember { mutableStateOf(false) }
     var finishSound by rememberSaveable { mutableStateOf(soundStore.get()) }
     var phoneSoundUri by rememberSaveable { mutableStateOf(soundStore.getPhoneUri()) }
+    val configuration = LocalConfiguration.current
+    var language by remember(configuration) { mutableStateOf(AppLocale.currentLanguage(context)) }
     val previewPlayer = remember { FinishSoundPlayer(context) }
     var previewTick by remember { mutableStateOf(0) }
     DisposableEffect(previewPlayer) {
@@ -594,6 +599,16 @@ fun EggTimerScreen(
                 onPreview = { sound -> previewSound(sound) },
             )
 
+            LanguageSection(
+                selected = language,
+                onSelect = { selected ->
+                    if (selected != language) {
+                        AppLocale.apply(context, selected)
+                        language = selected
+                    }
+                },
+            )
+
             TextButton(
                 onClick = {
                     settingsStore.clear()
@@ -843,6 +858,50 @@ private fun FinishSoundOptionRow(
                 Text(secondaryLabel)
             }
         }
+    }
+}
+
+@Composable
+private fun LanguageSection(
+    selected: AppLanguage,
+    onSelect: (AppLanguage) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            text = stringResource(R.string.section_language),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        AppLanguage.entries.forEach { language ->
+            LanguageOptionRow(
+                label = stringResource(language.labelRes),
+                selected = selected == language,
+                onSelect = { onSelect(language) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun LanguageOptionRow(
+    label: String,
+    selected: Boolean,
+    onSelect: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
+            .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Text(
+            text = label,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 4.dp),
+            style = MaterialTheme.typography.bodyLarge,
+        )
     }
 }
 
