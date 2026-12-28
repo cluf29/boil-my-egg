@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- **Remembered settings**: Boil My Egg now remembers your last cooking
+  settings (doneness, egg size, egg temperature, water start mode, hob, egg
+  count and entered altitude) and restores them the next time you open the
+  app. A **Reset settings** button restores the defaults at any time.
+- **About screen**: a new About screen shows the app version, the AGPL-3.0
+  license, credits (chicken sound and cooking model sources) and links to the
+  documentation and GitHub repository.
+
+### Security
+
+- Automated dependency vulnerability scanning and a documented vulnerability
+  reporting and response process help catch and fix known security issues
+  early.
+
+**Full Changelog**: https://github.com/cluf29/boil-my-egg/compare/v1.1.0...v1.2.0
+
 ## [1.1.0] - 2026-12-28
 
 ### Added
