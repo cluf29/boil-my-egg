@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
 ### Added
 
+- **German, Italian and Spanish interface**: Boil My Egg is now available in
+  French, English, German, Italian and Spanish, following the Android system
+  language (and the per-app language preference on Android 13+). All screens,
+  settings, help texts, recipe cards, notifications and finish-sound options
+  are translated.
 - **More finish sounds**: choose between four bundled royalty-free chicken
   sounds (Chicken, Hen, Rooster, Hens) and the system alarm, each with a
   preview button.
@@ -16,6 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   your phone with the Android ringtone picker. The app stays 100% offline and
   asks for no new permission; if the picked sound is no longer available, it
   falls back to the default chicken sound.
+- **Restart from the notification**: when a timer finishes, a **Restart**
+  button on the completion notification starts the same timer again without
+  opening the app.
+- **App shortcuts**: long-press the Boil My Egg icon to choose **Soft-boiled
+  egg**, **Medium-boiled egg** or **Hard-boiled egg** and open the app with
+  that doneness already selected.
+
+**Full Changelog**: https://github.com/cluf29/boil-my-egg/compare/v1.2.0...v1.3.0
 
 ## [1.2.0] - 2026-12-28
 
