@@ -67,6 +67,16 @@ kotlin {
     }
 }
 
+// Dependency locking covers the app compile/runtime classpaths and the unit
+// test classpaths. Android lint tool and other build-tool classpaths are
+// deliberately excluded: they are not shipped in the APK and their transitive
+// versions are controlled by the Android Gradle Plugin.
+configurations.configureEach {
+    if (name.endsWith("CompileClasspath") || name.endsWith("RuntimeClasspath")) {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)

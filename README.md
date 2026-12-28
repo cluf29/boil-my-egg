@@ -109,7 +109,9 @@ for the versioning and release policy.
 ## Security
 
 The project is offline and collects no data. To report a vulnerability, see
-[`SECURITY.md`](SECURITY.md).
+[`SECURITY.md`](SECURITY.md). Dependencies are locked in
+`app/gradle.lockfile` and scanned by `osv-scanner` in CI; the maintainer
+checklist is in [`docs/security-audit.md`](docs/security-audit.md).
 
 ## License
 
