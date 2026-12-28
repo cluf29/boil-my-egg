@@ -65,7 +65,7 @@ class CookingAdjustmentsTest {
     }
 
     @Test
-    fun adjustmentKeyRoundTripsAndDescribes() {
+    fun adjustmentKeyRoundTrips() {
         val key = AdjustmentKey(
             Doneness.SOFT,
             EggSize.M,
@@ -76,7 +76,6 @@ class CookingAdjustmentsTest {
         )
         assertEquals("SOFT|M|ROOM|COLD_WATER|VITROCERAMIQUE|2", key.storageKey())
         assertEquals(key, AdjustmentKey.fromStorageKey(key.storageKey()))
-        assertEquals("À la coque · M · Ambiant · Eau froide · Vitrocéramique · 2 œufs", key.describe())
         assertNull(AdjustmentKey.fromStorageKey("SOFT|M|ROOM|COLD_WATER|VITROCERAMIQUE|9"))
         assertNull(AdjustmentKey.fromStorageKey("SOFT|M|ROOM|COLD_WATER|VITROCERAMIQUE|2|extra"))
         assertNull(AdjustmentKey.fromStorageKey("SOFT|M|ROOM|COLD_WATER|2"))
@@ -90,7 +89,8 @@ class CookingAdjustmentsTest {
             PlateType.GAZ,
             1,
         )
-        assertTrue(oneEgg.describe().endsWith("· 1 œuf"))
+        assertEquals(oneEgg, AdjustmentKey.fromStorageKey(oneEgg.storageKey()))
+        assertTrue(oneEgg.storageKey().endsWith("|1"))
     }
 
     @Test
@@ -109,8 +109,8 @@ class CookingAdjustmentsTest {
         assertTrue(vitro.storageKey() != induction.storageKey())
         assertEquals(induction, AdjustmentKey.fromStorageKey(induction.storageKey()))
         assertEquals(gaz, AdjustmentKey.fromStorageKey(gaz.storageKey()))
-        assertTrue(induction.describe().contains("Induction"))
-        assertTrue(gaz.describe().contains("Gaz"))
+        assertTrue(induction.storageKey().contains("INDUCTION"))
+        assertTrue(gaz.storageKey().contains("GAZ"))
         assertNull(AdjustmentKey.fromStorageKey("MEDIUM|M|ROOM|COLD_WATER|INCONNUE|1"))
     }
 }

@@ -29,9 +29,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import ch.cluf.boilmyegg.R
 import ch.cluf.boilmyegg.core.AdjustmentKey
 import ch.cluf.boilmyegg.core.CookingAdjustments
 import ch.cluf.boilmyegg.core.CookingCalculator
@@ -99,18 +101,19 @@ fun RecipesScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick = onBack) {
-                            Text("← Retour")
+                            Text(stringResource(R.string.recipes_back))
                         }
                     }
                     Text(
-                        text = "Recettes",
+                        text = stringResource(R.string.recipes_title),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        text = "Fiches locales (aucune image, aucun réseau). Temps indicatifs pour " +
-                            "un œuf M ; minuteurs calculés à l'altitude actuelle " +
-                            "(${altitudeMeters.roundToInt()} m).",
+                        text = stringResource(
+                            R.string.recipes_subtitle,
+                            altitudeMeters.roundToInt(),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -147,10 +150,7 @@ fun RecipesScreen(
 
             item {
                 Text(
-                    text = "Rappel sécurité alimentaire : les œufs peu cuits (à la coque, mollet, " +
-                        "pochés, œuf parfait, onsen tamago) sont déconseillés aux personnes fragiles : " +
-                        "femmes enceintes, jeunes enfants, personnes âgées ou immunodéprimées " +
-                        "(Santé publique France / OFSP).",
+                    text = stringResource(R.string.recipes_safety_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -171,60 +171,74 @@ private fun RecipeCard(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(
-                text = recipe.title,
+                text = stringResource(recipe.titleRes),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                text = recipe.timeText,
+                text = stringResource(recipe.timeTextRes),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
-            for (step in recipe.steps) {
+            for (stepRes in recipe.stepsRes) {
                 Text(
-                    text = "• $step",
+                    text = "• " + stringResource(stepRes),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            recipe.equipment?.let { equipment ->
+            recipe.equipmentRes?.let { equipmentRes ->
+                val equipment = stringResource(equipmentRes)
                 Text(
-                    text = "Matériel : $equipment",
+                    text = stringResource(R.string.recipe_equipment, equipment),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             if (recipe.safetyNote) {
                 Text(
-                    text = "Œuf peu cuit : déconseillé aux personnes fragiles (femmes enceintes, " +
-                        "jeunes enfants, personnes âgées ou immunodéprimées).",
+                    text = stringResource(R.string.recipe_safety_short),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
             }
             when (val preset = recipe.timerPreset) {
                 is RecipeTimerPreset.Model -> {
+                    val donenessLabel = stringResource(preset.doneness.labelRes)
+                    val waterLabel = stringResource(
+                        if (preset.waterMode == WaterMode.COLD_WATER) {
+                            R.string.water_mode_cold_inline
+                        } else {
+                            R.string.water_mode_boiling_inline
+                        },
+                    )
+                    val presetLabel = stringResource(
+                        R.string.recipe_timer_label,
+                        donenessLabel,
+                        waterLabel,
+                    )
+                    val buttonText = stringResource(R.string.recipe_start_timer)
                     Button(
                         onClick = {
                             val seconds = resolveModelTimer(preset.doneness, preset.waterMode)
-                            val waterLabel = if (preset.waterMode == WaterMode.COLD_WATER) {
-                                "eau froide"
-                            } else {
-                                "eau bouillante"
-                            }
-                            onLaunchTimer(seconds, "${preset.doneness.label} (M, $waterLabel)")
+                            onLaunchTimer(seconds, presetLabel)
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("Lancer le minuteur")
+                        Text(buttonText)
                     }
                 }
 
                 is RecipeTimerPreset.Fixed -> {
+                    val presetLabel = stringResource(preset.labelRes)
+                    val buttonText = stringResource(
+                        R.string.recipe_start_timer_fixed,
+                        preset.seconds / 60,
+                    )
                     Button(
-                        onClick = { onLaunchTimer(preset.seconds, preset.label) },
+                        onClick = { onLaunchTimer(preset.seconds, presetLabel) },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("Lancer le minuteur (${preset.seconds / 60} min)")
+                        Text(buttonText)
                     }
                 }
 

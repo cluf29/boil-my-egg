@@ -39,11 +39,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import ch.cluf.boilmyegg.R
 import ch.cluf.boilmyegg.core.AdjustmentKey
 import ch.cluf.boilmyegg.core.CookingAdjustments
 import ch.cluf.boilmyegg.core.CookingCalculator
@@ -62,6 +65,14 @@ import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
+private sealed interface AltitudeFeedback {
+    data object Searching : AltitudeFeedback
+    data class Detected(val meters: Int) : AltitudeFeedback
+    data class Clamped(val meters: Int) : AltitudeFeedback
+    data object Unavailable : AltitudeFeedback
+    data object PermissionDenied : AltitudeFeedback
+}
+
 @Composable
 fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     val context = LocalContext.current
@@ -77,12 +88,12 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     var plate by rememberSaveable { mutableStateOf(PlateType.VITROCERAMIQUE) }
     var eggCount by rememberSaveable { mutableStateOf(1) }
     var altitudeText by rememberSaveable { mutableStateOf("0") }
-    var altitudeFeedback by remember { mutableStateOf<String?>(null) }
+    var altitudeFeedback by remember { mutableStateOf<AltitudeFeedback?>(null) }
     var adjustments by remember { mutableStateOf(adjustmentStore.allFactors()) }
     var showAdjustDialog by remember { mutableStateOf(false) }
     var showAdjustmentsDialog by remember { mutableStateOf(false) }
     var adjustInputText by remember { mutableStateOf("") }
-    var adjustError by remember { mutableStateOf<String?>(null) }
+    var adjustError by remember { mutableStateOf(false) }
     var finishSound by rememberSaveable { mutableStateOf(soundStore.get()) }
 
     val isIdle = timerState is EggTimerState.State.Idle
@@ -91,10 +102,10 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     val effectiveAltitude = (parsedAltitude ?: 0.0)
         .coerceIn(CookingCalculator.MIN_ALTITUDE_METERS, CookingCalculator.MAX_ALTITUDE_METERS)
     val altitudeInputFeedback = when {
-        parsedAltitude == null -> "Altitude invalide : 0 m utilisé."
+        parsedAltitude == null -> stringResource(R.string.altitude_invalid_feedback)
         parsedAltitude < CookingCalculator.MIN_ALTITUDE_METERS ||
             parsedAltitude > CookingCalculator.MAX_ALTITUDE_METERS ->
-            "Altitude bornée à ${effectiveAltitude.roundToInt()} m (plage −500 à 5000 m)."
+            stringResource(R.string.altitude_clamped_feedback, effectiveAltitude.roundToInt())
         else -> null
     }
     val boilingPoint = CookingCalculator.boilingPointCelsius(effectiveAltitude)
@@ -120,16 +131,22 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     }
     val currentFactor = adjustments[adjustmentKey]
     val timeSeconds = CookingAdjustments.adjustedSeconds(modelTimeSeconds, currentFactor)
-    val timerLabel = buildString {
-        append("${doneness.label} (${eggSize.label})")
-        if (waterMode == WaterMode.COLD_WATER) {
-            append(" · eau froide · ${plate.label} · $eggCount œuf")
-            if (eggCount > 1) append("s")
-        }
+    val donenessLabel = stringResource(doneness.labelRes)
+    val sizeLabel = stringResource(eggSize.labelRes)
+    val timerLabel = if (waterMode == WaterMode.COLD_WATER) {
+        stringResource(
+            R.string.timer_label_cold,
+            donenessLabel,
+            sizeLabel,
+            stringResource(plate.labelRes),
+            pluralStringResource(R.plurals.egg_count, eggCount, eggCount),
+        )
+    } else {
+        stringResource(R.string.timer_label_base, donenessLabel, sizeLabel)
     }
 
     fun detectAltitude() {
-        altitudeFeedback = "Recherche de la position…"
+        altitudeFeedback = AltitudeFeedback.Searching
         altitudeProvider.requestAltitude { altitude ->
             if (altitude != null && altitude.isFinite()) {
                 val bounded = altitude.coerceIn(
@@ -139,12 +156,12 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                 val rounded = bounded.roundToInt()
                 altitudeText = rounded.toString()
                 altitudeFeedback = if (rounded != altitude.roundToInt()) {
-                    "Altitude GPS bornée à $rounded m (plage −500 à 5000 m)."
+                    AltitudeFeedback.Clamped(rounded)
                 } else {
-                    "Altitude détectée : $rounded m"
+                    AltitudeFeedback.Detected(rounded)
                 }
             } else {
-                altitudeFeedback = "Position indisponible : saisissez l'altitude à la main."
+                altitudeFeedback = AltitudeFeedback.Unavailable
             }
         }
     }
@@ -157,7 +174,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
         if (granted) {
             detectAltitude()
         } else {
-            altitudeFeedback = "Localisation refusée : saisissez l'altitude à la main."
+            altitudeFeedback = AltitudeFeedback.PermissionDenied
         }
     }
 
@@ -208,24 +225,27 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Boil My Egg",
+                        text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = { onOpenRecipes(effectiveAltitude) }) {
-                        Text("Recettes")
+                        Text(stringResource(R.string.recipes_title))
                     }
                 }
                 Text(
-                    text = "Minuteur d'œufs ajusté à l'altitude",
+                    text = stringResource(R.string.screen_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Altitude", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.altitude_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(
                         value = altitudeText,
@@ -237,7 +257,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                         modifier = Modifier.weight(1f),
                         enabled = isIdle,
                         singleLine = true,
-                        label = { Text("Altitude (m)") },
+                        label = { Text(stringResource(R.string.altitude_input_label)) },
                         isError = parsedAltitude == null,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     )
@@ -257,15 +277,11 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                         },
                         enabled = isIdle,
                     ) {
-                        Text("Détecter")
+                        Text(stringResource(R.string.detect_button))
                     }
                 }
                 Text(
-                    text = String.format(
-                        Locale.getDefault(),
-                        "Ébullition de l'eau : %.1f °C",
-                        boilingPoint,
-                    ),
+                    text = stringResource(R.string.boiling_point_format, boilingPoint),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 altitudeInputFeedback?.let { message ->
@@ -275,7 +291,17 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
-                altitudeFeedback?.let { message ->
+                altitudeFeedback?.let { feedback ->
+                    val message = when (feedback) {
+                        AltitudeFeedback.Searching -> stringResource(R.string.altitude_searching)
+                        is AltitudeFeedback.Detected ->
+                            stringResource(R.string.altitude_detected, feedback.meters)
+                        is AltitudeFeedback.Clamped ->
+                            stringResource(R.string.altitude_gps_clamped, feedback.meters)
+                        AltitudeFeedback.Unavailable -> stringResource(R.string.altitude_unavailable)
+                        AltitudeFeedback.PermissionDenied ->
+                            stringResource(R.string.altitude_permission_denied)
+                    }
                     Text(
                         text = message,
                         style = MaterialTheme.typography.bodySmall,
@@ -285,59 +311,59 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
             }
 
             ChipRow(
-                title = "Cuisson",
+                title = stringResource(R.string.section_doneness),
                 options = Doneness.entries,
                 selected = doneness,
                 enabled = isIdle,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { doneness = it },
             )
 
             ChipRow(
-                title = "Taille",
+                title = stringResource(R.string.section_size),
                 options = EggSize.entries,
                 selected = eggSize,
                 enabled = isIdle,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { eggSize = it },
             )
 
             ChipRow(
-                title = "Température de l'œuf",
+                title = stringResource(R.string.section_egg_temperature),
                 options = StartTemperature.entries,
                 selected = startTemp,
                 enabled = isIdle,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { startTemp = it },
             )
 
             ChipRow(
-                title = "Départ",
+                title = stringResource(R.string.section_start_mode),
                 options = WaterMode.entries,
                 selected = waterMode,
                 enabled = isIdle,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { waterMode = it },
             )
             Text(
-                text = if (waterMode == WaterMode.COLD_WATER) {
-                    "Eau froide : œufs déposés avant l'allumage, décompte depuis l'allumage. " +
-                        "Calibré sur : plaque vitrocéramique à fond, petite casserole, eau juste à couvert. " +
-                        "Facteurs plaque estimés : induction ×0,85 · vitrocéramique ×1,00 · gaz ×1,05."
-                } else {
-                    "Eau bouillante : le nombre d'œufs et la plaque ne changent pas le temps."
-                },
+                text = stringResource(
+                    if (waterMode == WaterMode.COLD_WATER) {
+                        R.string.cold_water_help
+                    } else {
+                        R.string.boiling_water_help
+                    },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             if (waterMode == WaterMode.COLD_WATER) {
                 ChipRow(
-                    title = "Plaque",
+                    title = stringResource(R.string.section_plate),
                     options = PlateType.entries,
                     selected = plate,
                     enabled = isIdle,
-                    label = { it.label },
+                    label = { stringResource(it.labelRes) },
                     onSelect = { plate = it },
                 )
             }
@@ -349,9 +375,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
             )
 
             Text(
-                text = "Œufs peu cuits (à la coque, mollet, pochés) déconseillés aux personnes " +
-                    "fragiles : femmes enceintes, jeunes enfants, personnes âgées ou " +
-                    "immunodéprimées (recommandation Santé publique France / OFSP).",
+                text = stringResource(R.string.safety_note_main),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -381,7 +405,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                                 onClick = { EggTimerService.cancel(context) },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Text("Annuler")
+                                Text(stringResource(R.string.action_cancel))
                             }
                         }
 
@@ -391,14 +415,17 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                                 fontSize = 64.sp,
                                 fontWeight = FontWeight.Bold,
                             )
-                            Text("C'est prêt !", style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                text = stringResource(R.string.notification_done_title),
+                                style = MaterialTheme.typography.titleLarge,
+                            )
                             Text(state.label, style = MaterialTheme.typography.bodyLarge)
                             Spacer(Modifier.height(8.dp))
                             Button(
                                 onClick = { EggTimerState.dismissFinished() },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Text("Nouveau minuteur")
+                                Text(stringResource(R.string.new_timer_button))
                             }
                         }
 
@@ -410,7 +437,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                             )
                             if (currentFactor != null) {
                                 Text(
-                                    text = "ajusté ×" + String.format(Locale.getDefault(), "%.2f", currentFactor),
+                                    text = stringResource(R.string.timer_adjusted_factor, currentFactor),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
@@ -420,32 +447,40 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                                         adjustments = adjustmentStore.allFactors()
                                     },
                                 ) {
-                                    Text("Revenir au modèle")
+                                    Text(stringResource(R.string.reset_to_model))
                                 }
                             } else {
-                                Text("Temps estimé", style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    text = stringResource(R.string.timer_estimated),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                )
                             }
                             Spacer(Modifier.height(8.dp))
                             Button(
                                 onClick = startTimer,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Text("Démarrer")
+                                Text(stringResource(R.string.start_button))
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 TextButton(
                                     onClick = {
                                         adjustInputText = formatTime(timeSeconds)
-                                        adjustError = null
+                                        adjustError = false
                                         showAdjustDialog = true
                                     },
                                 ) {
-                                    Text("Ajuster")
+                                    Text(stringResource(R.string.adjust_button))
                                 }
                                 TextButton(
                                     onClick = { showAdjustmentsDialog = true },
                                 ) {
-                                    Text("Mes ajustements (${adjustments.size})")
+                                    Text(
+                                        stringResource(
+                                            R.string.my_adjustments_button,
+                                            adjustments.size,
+                                        ),
+                                    )
                                 }
                             }
                         }
@@ -454,11 +489,11 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
             }
 
             ChipRow(
-                title = "Sonnerie de fin",
+                title = stringResource(R.string.section_finish_sound),
                 options = FinishSound.entries,
                 selected = finishSound,
                 enabled = true,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { selected ->
                     finishSound = selected
                     soundStore.set(selected)
@@ -470,11 +505,15 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     if (showAdjustDialog) {
         AlertDialog(
             onDismissRequest = { showAdjustDialog = false },
-            title = { Text("Ajuster le temps") },
+            title = { Text(stringResource(R.string.adjust_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = adjustmentKey.describe() + " — modèle : " + formatTime(modelTimeSeconds),
+                        text = stringResource(
+                            R.string.adjust_model_summary,
+                            adjustmentKey.describe(context),
+                            formatTime(modelTimeSeconds),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -482,20 +521,20 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                         value = adjustInputText,
                         onValueChange = { value ->
                             adjustInputText = value
-                            adjustError = null
+                            adjustError = false
                         },
                         singleLine = true,
-                        label = { Text("Temps constaté (mm:ss)") },
-                        isError = adjustError != null,
+                        label = { Text(stringResource(R.string.adjust_input_label)) },
+                        isError = adjustError,
                     )
                     Text(
-                        text = "Facteur borné entre ×0,50 et ×2,00. Saisir le temps du modèle supprime l'ajustement.",
+                        text = stringResource(R.string.adjust_factor_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    adjustError?.let { message ->
+                    if (adjustError) {
                         Text(
-                            text = message,
+                            text = stringResource(R.string.adjust_error_format),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error,
                         )
@@ -507,7 +546,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                     onClick = {
                         val observedSeconds = CookingAdjustments.parseDurationSeconds(adjustInputText)
                         if (observedSeconds == null || observedSeconds <= 0) {
-                            adjustError = "Format attendu : mm:ss (ex. 8:30)"
+                            adjustError = true
                         } else {
                             val factor = CookingAdjustments.factorForObservedSeconds(
                                 modelTimeSeconds,
@@ -523,12 +562,12 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                         }
                     },
                 ) {
-                    Text("Enregistrer")
+                    Text(stringResource(R.string.action_save))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showAdjustDialog = false }) {
-                    Text("Annuler")
+                    Text(stringResource(R.string.action_cancel))
                 }
             },
         )
@@ -537,10 +576,10 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     if (showAdjustmentsDialog) {
         AlertDialog(
             onDismissRequest = { showAdjustmentsDialog = false },
-            title = { Text("Mes ajustements") },
+            title = { Text(stringResource(R.string.adjustments_dialog_title)) },
             text = {
                 if (adjustments.isEmpty()) {
-                    Text("Aucun ajustement enregistré.")
+                    Text(stringResource(R.string.adjustments_empty))
                 } else {
                     Column(
                         modifier = Modifier
@@ -549,11 +588,14 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            text = "Temps à l'altitude actuelle (${effectiveAltitude.roundToInt()} m) :",
+                            text = stringResource(
+                                R.string.adjustments_altitude_header,
+                                effectiveAltitude.roundToInt(),
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        adjustments.entries.sortedBy { it.key.describe() }.forEach { (key, factor) ->
+                        adjustments.entries.sortedBy { it.key.storageKey() }.forEach { (key, factor) ->
                             val keyModelSeconds = CookingCalculator.cookingTimeSeconds(
                                 key.doneness,
                                 key.size,
@@ -570,12 +612,15 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = key.describe(),
+                                        text = key.describe(context),
                                         style = MaterialTheme.typography.bodySmall,
                                     )
                                     Text(
-                                        text = "→ " + formatTime(keyAdjustedSeconds) +
-                                            " (×" + String.format(Locale.getDefault(), "%.2f", factor) + ")",
+                                        text = stringResource(
+                                            R.string.adjustments_entry_time,
+                                            formatTime(keyAdjustedSeconds),
+                                            factor,
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -586,7 +631,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                                         adjustments = adjustmentStore.allFactors()
                                     },
                                 ) {
-                                    Text("Supprimer")
+                                    Text(stringResource(R.string.action_delete))
                                 }
                             }
                         }
@@ -595,7 +640,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
             },
             confirmButton = {
                 TextButton(onClick = { showAdjustmentsDialog = false }) {
-                    Text("Fermer")
+                    Text(stringResource(R.string.action_close))
                 }
             },
             dismissButton = {
@@ -606,7 +651,7 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                             adjustments = adjustmentStore.allFactors()
                         },
                     ) {
-                        Text("Tout effacer")
+                        Text(stringResource(R.string.action_clear_all))
                     }
                 }
             },
@@ -620,7 +665,7 @@ private fun <T> ChipRow(
     options: List<T>,
     selected: T,
     enabled: Boolean,
-    label: (T) -> String,
+    label: @Composable (T) -> String,
     onSelect: (T) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -645,7 +690,10 @@ private fun EggCountRow(
     onSelect: (Int) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("Nb œufs", style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = stringResource(R.string.section_egg_count),
+            style = MaterialTheme.typography.titleMedium,
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (count in CookingCalculator.MIN_EGG_COUNT..CookingCalculator.MAX_EGG_COUNT) {
                 FilterChip(

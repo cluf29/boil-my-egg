@@ -26,12 +26,6 @@ data class AdjustmentKey(
         eggCount.toString(),
     ).joinToString(KEY_SEPARATOR)
 
-    fun describe(): String = buildString {
-        append("${doneness.label} · ${size.label} · ${startTemp.label} · ${waterMode.label} · ")
-        append("${plate.label} · $eggCount œuf")
-        if (eggCount > 1) append("s")
-    }
-
     companion object {
         fun fromStorageKey(raw: String): AdjustmentKey? {
             val parts = raw.split(KEY_SEPARATOR)

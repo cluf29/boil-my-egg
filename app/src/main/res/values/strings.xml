@@ -1,8 +1,183 @@
 <resources>
     <string name="app_name">Boil My Egg</string>
+
+    <!-- Notifications -->
     <string name="notification_channel_running">Minuteur en cours</string>
     <string name="notification_channel_done">Minuteur terminé</string>
     <string name="notification_running_text">Cuisson en cours</string>
     <string name="notification_done_title">C\'est prêt !</string>
     <string name="notification_cancel">Annuler</string>
+
+    <!-- Main screen -->
+    <string name="screen_subtitle">Minuteur d\'œufs ajusté à l\'altitude</string>
+    <string name="recipes_title">Recettes</string>
+    <string name="altitude_title">Altitude</string>
+    <string name="altitude_input_label">Altitude (m)</string>
+    <string name="detect_button">Détecter</string>
+    <string name="boiling_point_format">Ébullition de l\'eau : %1$.1f °C</string>
+    <string name="altitude_invalid_feedback">Altitude invalide : 0 m utilisé.</string>
+    <string name="altitude_clamped_feedback">Altitude bornée à %1$d m (plage −500 à 5000 m).</string>
+    <string name="altitude_searching">Recherche de la position…</string>
+    <string name="altitude_gps_clamped">Altitude GPS bornée à %1$d m (plage −500 à 5000 m).</string>
+    <string name="altitude_detected">Altitude détectée : %1$d m</string>
+    <string name="altitude_unavailable">Position indisponible : saisissez l\'altitude à la main.</string>
+    <string name="altitude_permission_denied">Localisation refusée : saisissez l\'altitude à la main.</string>
+
+    <!-- Settings -->
+    <string name="section_doneness">Cuisson</string>
+    <string name="section_size">Taille</string>
+    <string name="section_egg_temperature">Température de l\'œuf</string>
+    <string name="section_start_mode">Départ</string>
+    <string name="section_plate">Plaque</string>
+    <string name="section_egg_count">Nb œufs</string>
+    <string name="section_finish_sound">Sonnerie de fin</string>
+    <string name="cold_water_help">Eau froide : œufs déposés avant l\'allumage, décompte depuis l\'allumage. Calibré sur : plaque vitrocéramique à fond, petite casserole, eau juste à couvert. Facteurs plaque estimés : induction ×0,85 · vitrocéramique ×1,00 · gaz ×1,05.</string>
+    <string name="boiling_water_help">Eau bouillante : le nombre d\'œufs et la plaque ne changent pas le temps.</string>
+    <string name="safety_note_main">Œufs peu cuits (à la coque, mollet, pochés) déconseillés aux personnes fragiles : femmes enceintes, jeunes enfants, personnes âgées ou immunodéprimées (recommandation Santé publique France / OFSP).</string>
+
+    <!-- Timer labels and actions -->
+    <string name="timer_label_base">%1$s (%2$s)</string>
+    <string name="timer_label_cold">%1$s (%2$s) · eau froide · %3$s · %4$s</string>
+    <string name="timer_estimated">Temps estimé</string>
+    <string name="timer_adjusted_factor">ajusté ×%1$.2f</string>
+    <string name="reset_to_model">Revenir au modèle</string>
+    <string name="start_button">Démarrer</string>
+    <string name="adjust_button">Ajuster</string>
+    <string name="my_adjustments_button">Mes ajustements (%1$d)</string>
+    <string name="new_timer_button">Nouveau minuteur</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_clear_all">Tout effacer</string>
+    <string name="action_delete">Supprimer</string>
+
+    <!-- Adjust dialog -->
+    <string name="adjust_dialog_title">Ajuster le temps</string>
+    <string name="adjust_model_summary">%1$s — modèle : %2$s</string>
+    <string name="adjust_input_label">Temps constaté (mm:ss)</string>
+    <string name="adjust_factor_hint">Facteur borné entre ×0,50 et ×2,00. Saisir le temps du modèle supprime l\'ajustement.</string>
+    <string name="adjust_error_format">Format attendu : mm:ss (ex. 8:30)</string>
+
+    <!-- Adjustments dialog -->
+    <string name="adjustments_dialog_title">Mes ajustements</string>
+    <string name="adjustments_empty">Aucun ajustement enregistré.</string>
+    <string name="adjustments_altitude_header">Temps à l\'altitude actuelle (%1$d m) :</string>
+    <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
+    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <plurals name="egg_count">
+        <item quantity="one">%1$d œuf</item>
+        <item quantity="other">%1$d œufs</item>
+    </plurals>
+
+    <!-- Enum labels -->
+    <string name="doneness_soft">À la coque</string>
+    <string name="doneness_medium">Mollet</string>
+    <string name="doneness_hard">Dur</string>
+    <string name="egg_size_s">S</string>
+    <string name="egg_size_m">M</string>
+    <string name="egg_size_l">L</string>
+    <string name="start_temp_fridge">Frigo</string>
+    <string name="start_temp_room">Ambiant</string>
+    <string name="water_mode_boiling">Eau bouillante</string>
+    <string name="water_mode_cold">Eau froide</string>
+    <string name="water_mode_boiling_inline">eau bouillante</string>
+    <string name="water_mode_cold_inline">eau froide</string>
+    <string name="plate_vitro">Vitrocéramique</string>
+    <string name="plate_induction">Induction</string>
+    <string name="plate_gas">Gaz</string>
+    <string name="finish_sound_chicken">Poulet</string>
+    <string name="finish_sound_system">Système</string>
+
+    <!-- Recipes screen -->
+    <string name="recipes_back">← Retour</string>
+    <string name="recipes_subtitle">Fiches locales (aucune image, aucun réseau). Temps indicatifs pour un œuf M ; minuteurs calculés à l\'altitude actuelle (%1$d m).</string>
+    <string name="recipes_safety_note">Rappel sécurité alimentaire : les œufs peu cuits (à la coque, mollet, pochés, œuf parfait, onsen tamago) sont déconseillés aux personnes fragiles : femmes enceintes, jeunes enfants, personnes âgées ou immunodéprimées (Santé publique France / OFSP).</string>
+    <string name="recipe_equipment">Matériel : %1$s</string>
+    <string name="recipe_safety_short">Œuf peu cuit : déconseillé aux personnes fragiles (femmes enceintes, jeunes enfants, personnes âgées ou immunodéprimées).</string>
+    <string name="recipe_start_timer">Lancer le minuteur</string>
+    <string name="recipe_start_timer_fixed">Lancer le minuteur (%1$d min)</string>
+    <string name="recipe_timer_label">%1$s (M, %2$s)</string>
+
+    <!-- Recipe catalog: soft-boiled -->
+    <string name="recipe_soft_boiled_title">Œuf à la coque + mouillettes</string>
+    <string name="recipe_soft_boiled_time">3 min</string>
+    <string name="recipe_soft_boiled_step_1">Porter l\'eau à ébullition dans une casserole.</string>
+    <string name="recipe_soft_boiled_step_2">Plonger délicatement l\'œuf (taille M, température ambiante).</string>
+    <string name="recipe_soft_boiled_step_3">Compter 3 min depuis la reprise de l\'ébullition.</string>
+    <string name="recipe_soft_boiled_step_4">Servir aussitôt avec des mouillettes beurrées.</string>
+    <string name="recipe_soft_boiled_equipment">Casserole, cuillère</string>
+
+    <!-- Recipe catalog: medium-boiled -->
+    <string name="recipe_medium_boiled_title">Œuf mollet</string>
+    <string name="recipe_medium_boiled_time">6 min + bain de glace</string>
+    <string name="recipe_medium_boiled_step_1">Plonger l\'œuf (M, ambiant) dans l\'eau bouillante.</string>
+    <string name="recipe_medium_boiled_step_2">Cuire 6 min depuis la reprise de l\'ébullition.</string>
+    <string name="recipe_medium_boiled_step_3">Transférer aussitôt dans un bain de glace pour stopper la cuisson.</string>
+    <string name="recipe_medium_boiled_step_4">Écaler délicatement sous un filet d\'eau.</string>
+    <string name="recipe_equipment_pot_bowl_ice">Casserole, saladier et glaçons</string>
+
+    <!-- Recipe catalog: hard-boiled -->
+    <string name="recipe_hard_boiled_title">Œuf dur</string>
+    <string name="recipe_hard_boiled_time">9 min + bain de glace 15 min</string>
+    <string name="recipe_hard_boiled_step_1">Plonger l\'œuf (M, ambiant) dans l\'eau bouillante.</string>
+    <string name="recipe_hard_boiled_step_2">Cuire 9 min depuis la reprise de l\'ébullition.</string>
+    <string name="recipe_hard_boiled_step_3">Refroidir 15 min dans un bain de glace pour faciliter l\'écalage.</string>
+
+    <!-- Recipe catalog: medium-boiled cold start -->
+    <string name="recipe_medium_boiled_cold_start_title">Œuf mollet – départ eau froide (méthode maison)</string>
+    <string name="recipe_medium_boiled_cold_start_time">8 min (1 œuf) · 8 min 30 (2 œufs)</string>
+    <string name="recipe_medium_boiled_cold_start_step_1">Déposer l\'œuf (M, ambiant) dans une petite casserole avec juste assez d\'eau froide pour le couvrir.</string>
+    <string name="recipe_medium_boiled_cold_start_step_2">Mettre la plaque vitrocéramique à fond et allumer.</string>
+    <string name="recipe_medium_boiled_cold_start_step_3">Compter 8 min depuis l\'allumage pour 1 œuf (8 min 30 pour 2 œufs).</string>
+    <string name="recipe_medium_boiled_cold_start_step_4">Écaler délicatement et servir aussitôt.</string>
+    <string name="recipe_medium_boiled_cold_start_equipment">Plaque vitrocéramique, petite casserole (conditions de la mesure à 172 m)</string>
+
+    <!-- Recipe catalog: poached -->
+    <string name="recipe_poached_title">Œuf poché</string>
+    <string name="recipe_poached_time">~4 min</string>
+    <string name="recipe_poached_step_1">Maintenir l\'eau à 82–88 °C, à peine frémissante (vinaigre facultatif).</string>
+    <string name="recipe_poached_step_2">Casser l\'œuf dans un ramequin et le glisser doucement dans l\'eau.</string>
+    <string name="recipe_poached_step_3">Cuire environ 4 min.</string>
+    <string name="recipe_poached_step_4">Égoutter sur une passoire fine.</string>
+    <string name="recipe_poached_equipment">Thermomètre (82–88 °C), passoire fine</string>
+
+    <!-- Recipe catalog: scrambled (French style) -->
+    <string name="recipe_scrambled_french_title">Œufs brouillés à la française</string>
+    <string name="recipe_scrambled_french_time">5–10 min</string>
+    <string name="recipe_scrambled_french_step_1">Faire fondre du beurre à feu doux.</string>
+    <string name="recipe_scrambled_french_step_2">Verser les œufs battus et remuer sans arrêt.</string>
+    <string name="recipe_scrambled_french_step_3">Retirer du feu encore crémeux (5 à 10 min selon la texture).</string>
+    <string name="recipe_scrambled_french_equipment">Casserole à fond épais ou poêle, spatule</string>
+
+    <!-- Recipe catalog: baked eggs (oeufs cocotte) -->
+    <string name="recipe_oeufs_cocotte_title">Œufs cocotte</string>
+    <string name="recipe_oeufs_cocotte_time">8–12 min</string>
+    <string name="recipe_oeufs_cocotte_step_1">Préchauffer le four à 180 °C et beurrer de petits ramequins.</string>
+    <string name="recipe_oeufs_cocotte_step_2">Casser un œuf par ramequin, saler et poivrer.</string>
+    <string name="recipe_oeufs_cocotte_step_3">Poser les ramequins couverts dans un bain-marie et enfourner 8 à 12 min.</string>
+    <string name="recipe_oeufs_cocotte_equipment">Four 180 °C, ramequins, bain-marie</string>
+
+    <!-- Recipe catalog: perfect egg -->
+    <string name="recipe_oeuf_parfait_title">Œuf parfait</string>
+    <string name="recipe_oeuf_parfait_time">45 min à 1 h 30</string>
+    <string name="recipe_oeuf_parfait_step_1">Régler le bain d\'eau à 63–65 °C (thermomètre ou thermoplongeur obligatoire).</string>
+    <string name="recipe_oeuf_parfait_step_2">Plonger les œufs et cuire 45 min à 1 h 30 selon la texture voulue.</string>
+    <string name="recipe_oeuf_parfait_step_3">Refroidir puis casser délicatement dans l\'assiette.</string>
+    <string name="recipe_oeuf_parfait_equipment">Thermoplongeur ou thermomètre obligatoire</string>
+
+    <!-- Recipe catalog: onsen tamago -->
+    <string name="recipe_onsen_tamago_title">Onsen tamago</string>
+    <string name="recipe_onsen_tamago_time">~30 min</string>
+    <string name="recipe_onsen_tamago_step_1">Maintenir l\'eau entre 65 et 68 °C (thermomètre).</string>
+    <string name="recipe_onsen_tamago_step_2">Plonger les œufs et cuire environ 30 min.</string>
+    <string name="recipe_onsen_tamago_step_3">Refroidir sous l\'eau froide puis casser délicatement.</string>
+    <string name="recipe_onsen_tamago_equipment">Thermomètre</string>
+
+    <!-- Recipe catalog: ajitsuke tamago -->
+    <string name="recipe_ajitsuke_tamago_title">Ajitsuke tamago (ramen)</string>
+    <string name="recipe_ajitsuke_tamago_time">6–7 min + marinade 4–12 h au frigo</string>
+    <string name="recipe_ajitsuke_tamago_step_1">Cuire les œufs 6 à 7 min en eau bouillante, puis les refroidir et les écaler.</string>
+    <string name="recipe_ajitsuke_tamago_step_2">Préparer une marinade (sauce soja, mirin, eau ou dashi) et y plonger les œufs.</string>
+    <string name="recipe_ajitsuke_tamago_step_3">Laisser mariner 4 à 12 h au réfrigérateur, puis égoutter et couper en deux.</string>
+    <string name="recipe_ajitsuke_tamago_equipment">Boîte hermétique, réfrigérateur</string>
 </resources>

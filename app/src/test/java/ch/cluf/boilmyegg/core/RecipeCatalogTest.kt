@@ -1,5 +1,6 @@
 package ch.cluf.boilmyegg.core
 
+import ch.cluf.boilmyegg.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -12,28 +13,39 @@ class RecipeCatalogTest {
         val recipes = RecipeCatalog.recipes
         assertTrue(recipes.size >= 10)
         assertEquals(recipes.size, recipes.map { it.id }.distinct().size)
-        val titles = recipes.map { it.title }
-        assertTrue(titles.any { it.contains("coque") })
-        assertTrue(titles.any { it.contains("mollet") })
-        assertTrue(titles.any { it.contains("dur") })
-        assertTrue(titles.any { it.contains("poché") })
-        assertTrue(titles.any { it.contains("brouillés") })
-        assertTrue(titles.any { it.contains("cocotte") })
-        assertTrue(titles.any { it.contains("parfait") })
-        assertTrue(titles.any { it.contains("Onsen") })
-        assertTrue(titles.any { it.contains("Ajitsuke") })
+        val ids = recipes.map { it.id }
+        assertTrue(
+            ids.containsAll(
+                listOf(
+                    "soft-boiled",
+                    "medium-boiled",
+                    "hard-boiled",
+                    "medium-boiled-cold-start",
+                    "poached",
+                    "scrambled-french",
+                    "oeufs-cocotte",
+                    "oeuf-parfait",
+                    "onsen-tamago",
+                    "ajitsuke-tamago",
+                ),
+            ),
+        )
+        assertTrue(recipes.all { it.titleRes != 0 })
+        assertEquals(recipes.size, recipes.map { it.titleRes }.distinct().size)
     }
 
     @Test
     fun everyRecipeHasNonEmptyFields() {
         for (recipe in RecipeCatalog.recipes) {
-            assertTrue("id vide", recipe.id.isNotBlank())
-            assertTrue("titre vide (${recipe.id})", recipe.title.isNotBlank())
-            assertTrue("temps vide (${recipe.id})", recipe.timeText.isNotBlank())
-            assertTrue("étapes vides (${recipe.id})", recipe.steps.isNotEmpty())
-            assertTrue("étape vide (${recipe.id})", recipe.steps.all { it.isNotBlank() })
-            assertTrue("étapes 2-4 attendues (${recipe.id})", recipe.steps.size in 2..4)
-            recipe.equipment?.let { assertTrue("matériel vide (${recipe.id})", it.isNotBlank()) }
+            assertTrue("empty id", recipe.id.isNotBlank())
+            assertTrue("missing title resource (${recipe.id})", recipe.titleRes != 0)
+            assertTrue("missing time resource (${recipe.id})", recipe.timeTextRes != 0)
+            assertTrue("no steps (${recipe.id})", recipe.stepsRes.isNotEmpty())
+            assertTrue("missing step resource (${recipe.id})", recipe.stepsRes.all { it != 0 })
+            assertTrue("expected 2-4 steps (${recipe.id})", recipe.stepsRes.size in 2..4)
+            recipe.equipmentRes?.let {
+                assertTrue("missing equipment resource (${recipe.id})", it != 0)
+            }
         }
     }
 
@@ -56,7 +68,10 @@ class RecipeCatalogTest {
             RecipeTimerPreset.Model(Doneness.MEDIUM, WaterMode.COLD_WATER),
             presets["medium-boiled-cold-start"],
         )
-        assertEquals(RecipeTimerPreset.Fixed(240, "Œuf poché"), presets["poached"])
+        assertEquals(
+            RecipeTimerPreset.Fixed(240, R.string.recipe_poached_title),
+            presets["poached"],
+        )
 
         val withoutTimer = RecipeCatalog.recipes.filter { it.timerPreset == null }.map { it.id }
         assertEquals(

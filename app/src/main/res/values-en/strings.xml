@@ -1,0 +1,183 @@
+<resources>
+    <string name="app_name">Boil My Egg</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_running">Timer running</string>
+    <string name="notification_channel_done">Timer finished</string>
+    <string name="notification_running_text">Cooking in progress</string>
+    <string name="notification_done_title">It\'s ready!</string>
+    <string name="notification_cancel">Cancel</string>
+
+    <!-- Main screen -->
+    <string name="screen_subtitle">Egg timer adjusted for altitude</string>
+    <string name="recipes_title">Recipes</string>
+    <string name="altitude_title">Altitude</string>
+    <string name="altitude_input_label">Altitude (m)</string>
+    <string name="detect_button">Detect</string>
+    <string name="boiling_point_format">Water boiling point: %1$.1f °C</string>
+    <string name="altitude_invalid_feedback">Invalid altitude: using 0 m.</string>
+    <string name="altitude_clamped_feedback">Altitude clamped to %1$d m (range −500 to 5000 m).</string>
+    <string name="altitude_searching">Locating…</string>
+    <string name="altitude_gps_clamped">GPS altitude clamped to %1$d m (range −500 to 5000 m).</string>
+    <string name="altitude_detected">Altitude detected: %1$d m</string>
+    <string name="altitude_unavailable">Location unavailable: enter the altitude manually.</string>
+    <string name="altitude_permission_denied">Location permission denied: enter the altitude manually.</string>
+
+    <!-- Settings -->
+    <string name="section_doneness">Doneness</string>
+    <string name="section_size">Size</string>
+    <string name="section_egg_temperature">Egg temperature</string>
+    <string name="section_start_mode">Start</string>
+    <string name="section_plate">Hob</string>
+    <string name="section_egg_count">Eggs</string>
+    <string name="section_finish_sound">Finish sound</string>
+    <string name="cold_water_help">Cold water: eggs placed in the pot before turning on the heat, timer starts when you turn on the stove. Calibrated on: ceramic hob at full power, small saucepan, just enough water to cover. Estimated hob factors: induction ×0.85 · ceramic ×1.00 · gas ×1.05.</string>
+    <string name="boiling_water_help">Boiling water: egg count and hob type do not change the cooking time.</string>
+    <string name="safety_note_main">Undercooked eggs (soft-boiled, medium-boiled, poached) are not advised for vulnerable people: pregnant women, young children, elderly or immunocompromised people (Santé publique France / FOPH recommendation).</string>
+
+    <!-- Timer labels and actions -->
+    <string name="timer_label_base">%1$s (%2$s)</string>
+    <string name="timer_label_cold">%1$s (%2$s) · cold water · %3$s · %4$s</string>
+    <string name="timer_estimated">Estimated time</string>
+    <string name="timer_adjusted_factor">adjusted ×%1$.2f</string>
+    <string name="reset_to_model">Reset to model</string>
+    <string name="start_button">Start</string>
+    <string name="adjust_button">Adjust</string>
+    <string name="my_adjustments_button">My adjustments (%1$d)</string>
+    <string name="new_timer_button">New timer</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+    <string name="action_clear_all">Clear all</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Adjust dialog -->
+    <string name="adjust_dialog_title">Adjust time</string>
+    <string name="adjust_model_summary">%1$s — model: %2$s</string>
+    <string name="adjust_input_label">Observed time (mm:ss)</string>
+    <string name="adjust_factor_hint">Factor is clamped between ×0.50 and ×2.00. Entering the model time removes the adjustment.</string>
+    <string name="adjust_error_format">Expected format: mm:ss (e.g. 8:30)</string>
+
+    <!-- Adjustments dialog -->
+    <string name="adjustments_dialog_title">My adjustments</string>
+    <string name="adjustments_empty">No adjustments saved.</string>
+    <string name="adjustments_altitude_header">Times at current altitude (%1$d m):</string>
+    <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
+    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <plurals name="egg_count">
+        <item quantity="one">%1$d egg</item>
+        <item quantity="other">%1$d eggs</item>
+    </plurals>
+
+    <!-- Enum labels -->
+    <string name="doneness_soft">Soft-boiled</string>
+    <string name="doneness_medium">Medium</string>
+    <string name="doneness_hard">Hard-boiled</string>
+    <string name="egg_size_s">S</string>
+    <string name="egg_size_m">M</string>
+    <string name="egg_size_l">L</string>
+    <string name="start_temp_fridge">Fridge</string>
+    <string name="start_temp_room">Room temp</string>
+    <string name="water_mode_boiling">Boiling water</string>
+    <string name="water_mode_cold">Cold water</string>
+    <string name="water_mode_boiling_inline">boiling water</string>
+    <string name="water_mode_cold_inline">cold water</string>
+    <string name="plate_vitro">Ceramic</string>
+    <string name="plate_induction">Induction</string>
+    <string name="plate_gas">Gas</string>
+    <string name="finish_sound_chicken">Chicken</string>
+    <string name="finish_sound_system">System</string>
+
+    <!-- Recipes screen -->
+    <string name="recipes_back">← Back</string>
+    <string name="recipes_subtitle">Local recipes (no images, no network). Indicative times for a size M egg; timers calculated at the current altitude (%1$d m).</string>
+    <string name="recipes_safety_note">Food safety reminder: undercooked eggs (soft-boiled, medium-boiled, poached, perfect egg, onsen tamago) are not advised for vulnerable people: pregnant women, young children, elderly or immunocompromised people (Santé publique France / FOPH).</string>
+    <string name="recipe_equipment">Equipment: %1$s</string>
+    <string name="recipe_safety_short">Undercooked egg: not advised for vulnerable people (pregnant women, young children, elderly or immunocompromised people).</string>
+    <string name="recipe_start_timer">Start timer</string>
+    <string name="recipe_start_timer_fixed">Start timer (%1$d min)</string>
+    <string name="recipe_timer_label">%1$s (M, %2$s)</string>
+
+    <!-- Recipe catalog: soft-boiled -->
+    <string name="recipe_soft_boiled_title">Soft-boiled egg + soldiers</string>
+    <string name="recipe_soft_boiled_time">3 min</string>
+    <string name="recipe_soft_boiled_step_1">Bring water to a boil in a saucepan.</string>
+    <string name="recipe_soft_boiled_step_2">Gently lower the egg (size M, room temperature) into the water.</string>
+    <string name="recipe_soft_boiled_step_3">Time 3 min from when the boil resumes.</string>
+    <string name="recipe_soft_boiled_step_4">Serve immediately with buttered soldiers.</string>
+    <string name="recipe_soft_boiled_equipment">Saucepan, spoon</string>
+
+    <!-- Recipe catalog: medium-boiled -->
+    <string name="recipe_medium_boiled_title">Medium-boiled egg</string>
+    <string name="recipe_medium_boiled_time">6 min + ice bath</string>
+    <string name="recipe_medium_boiled_step_1">Lower the egg (M, room temperature) into boiling water.</string>
+    <string name="recipe_medium_boiled_step_2">Cook for 6 min from when the boil resumes.</string>
+    <string name="recipe_medium_boiled_step_3">Transfer immediately to an ice bath to stop the cooking.</string>
+    <string name="recipe_medium_boiled_step_4">Peel gently under a trickle of water.</string>
+    <string name="recipe_equipment_pot_bowl_ice">Saucepan, bowl and ice cubes</string>
+
+    <!-- Recipe catalog: hard-boiled -->
+    <string name="recipe_hard_boiled_title">Hard-boiled egg</string>
+    <string name="recipe_hard_boiled_time">9 min + 15 min ice bath</string>
+    <string name="recipe_hard_boiled_step_1">Lower the egg (M, room temperature) into boiling water.</string>
+    <string name="recipe_hard_boiled_step_2">Cook for 9 min from when the boil resumes.</string>
+    <string name="recipe_hard_boiled_step_3">Cool for 15 min in an ice bath to make peeling easier.</string>
+
+    <!-- Recipe catalog: medium-boiled cold start -->
+    <string name="recipe_medium_boiled_cold_start_title">Medium-boiled egg – cold-water start (house method)</string>
+    <string name="recipe_medium_boiled_cold_start_time">8 min (1 egg) · 8 min 30 (2 eggs)</string>
+    <string name="recipe_medium_boiled_cold_start_step_1">Place the egg (M, room temperature) in a small saucepan with just enough cold water to cover it.</string>
+    <string name="recipe_medium_boiled_cold_start_step_2">Turn the ceramic hob to maximum and switch on.</string>
+    <string name="recipe_medium_boiled_cold_start_step_3">Time 8 min from switching on for 1 egg (8 min 30 for 2 eggs).</string>
+    <string name="recipe_medium_boiled_cold_start_step_4">Peel gently and serve immediately.</string>
+    <string name="recipe_medium_boiled_cold_start_equipment">Ceramic hob, small saucepan (measurement conditions at 172 m)</string>
+
+    <!-- Recipe catalog: poached -->
+    <string name="recipe_poached_title">Poached egg</string>
+    <string name="recipe_poached_time">~4 min</string>
+    <string name="recipe_poached_step_1">Keep the water at 82–88 °C, barely simmering (vinegar optional).</string>
+    <string name="recipe_poached_step_2">Crack the egg into a ramekin and slide it gently into the water.</string>
+    <string name="recipe_poached_step_3">Cook for about 4 min.</string>
+    <string name="recipe_poached_step_4">Drain on a fine-mesh sieve.</string>
+    <string name="recipe_poached_equipment">Thermometer (82–88 °C), fine-mesh sieve</string>
+
+    <!-- Recipe catalog: scrambled (French style) -->
+    <string name="recipe_scrambled_french_title">French-style scrambled eggs</string>
+    <string name="recipe_scrambled_french_time">5–10 min</string>
+    <string name="recipe_scrambled_french_step_1">Melt butter over low heat.</string>
+    <string name="recipe_scrambled_french_step_2">Pour in the beaten eggs and stir constantly.</string>
+    <string name="recipe_scrambled_french_step_3">Remove from the heat while still creamy (5 to 10 min depending on texture).</string>
+    <string name="recipe_scrambled_french_equipment">Heavy-bottomed saucepan or frying pan, spatula</string>
+
+    <!-- Recipe catalog: baked eggs (oeufs cocotte) -->
+    <string name="recipe_oeufs_cocotte_title">Baked eggs in ramekins</string>
+    <string name="recipe_oeufs_cocotte_time">8–12 min</string>
+    <string name="recipe_oeufs_cocotte_step_1">Preheat the oven to 180 °C and butter small ramekins.</string>
+    <string name="recipe_oeufs_cocotte_step_2">Crack one egg into each ramekin, season with salt and pepper.</string>
+    <string name="recipe_oeufs_cocotte_step_3">Place the covered ramekins in a water bath and bake for 8 to 12 min.</string>
+    <string name="recipe_oeufs_cocotte_equipment">Oven at 180 °C, ramekins, water bath</string>
+
+    <!-- Recipe catalog: perfect egg -->
+    <string name="recipe_oeuf_parfait_title">Perfect egg</string>
+    <string name="recipe_oeuf_parfait_time">45 min to 1 h 30</string>
+    <string name="recipe_oeuf_parfait_step_1">Set the water bath to 63–65 °C (thermometer or immersion circulator required).</string>
+    <string name="recipe_oeuf_parfait_step_2">Lower the eggs in and cook for 45 min to 1 h 30 depending on the desired texture.</string>
+    <string name="recipe_oeuf_parfait_step_3">Cool, then crack gently onto the plate.</string>
+    <string name="recipe_oeuf_parfait_equipment">Immersion circulator or thermometer required</string>
+
+    <!-- Recipe catalog: onsen tamago -->
+    <string name="recipe_onsen_tamago_title">Onsen tamago</string>
+    <string name="recipe_onsen_tamago_time">~30 min</string>
+    <string name="recipe_onsen_tamago_step_1">Keep the water between 65 and 68 °C (thermometer).</string>
+    <string name="recipe_onsen_tamago_step_2">Lower the eggs in and cook for about 30 min.</string>
+    <string name="recipe_onsen_tamago_step_3">Cool under cold water, then crack gently.</string>
+    <string name="recipe_onsen_tamago_equipment">Thermometer</string>
+
+    <!-- Recipe catalog: ajitsuke tamago -->
+    <string name="recipe_ajitsuke_tamago_title">Ajitsuke tamago (ramen)</string>
+    <string name="recipe_ajitsuke_tamago_time">6–7 min + 4–12 h marinade in the fridge</string>
+    <string name="recipe_ajitsuke_tamago_step_1">Cook the eggs for 6 to 7 min in boiling water, then cool and peel them.</string>
+    <string name="recipe_ajitsuke_tamago_step_2">Prepare a marinade (soy sauce, mirin, water or dashi) and place the eggs in it.</string>
+    <string name="recipe_ajitsuke_tamago_step_3">Marinate for 4 to 12 h in the refrigerator, then drain and cut in half.</string>
+    <string name="recipe_ajitsuke_tamago_equipment">Airtight container, refrigerator</string>
+</resources>

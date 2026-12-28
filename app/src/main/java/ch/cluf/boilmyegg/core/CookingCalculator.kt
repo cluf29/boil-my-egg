@@ -1,5 +1,7 @@
 package ch.cluf.boilmyegg.core
 
+import androidx.annotation.StringRes
+import ch.cluf.boilmyegg.R
 import kotlin.math.ln
 import kotlin.math.log10
 import kotlin.math.pow
@@ -7,34 +9,34 @@ import kotlin.math.roundToInt
 
 /**
  * Type de cuisson. Les temps et températures cibles sont les paramètres du modèle
- * documenté dans docs/calcul.md (hypothèses de calibration, pas des constantes physiques).
+ * documenté dans docs/cooking-model.md (hypothèses de calibration, pas des constantes physiques).
  */
 enum class Doneness(
-    val label: String,
+    @StringRes val labelRes: Int,
     val baseMinutes: Double,
     val targetTempC: Double,
 ) {
     // Échelle française de référence (CNPO / lesoeufs.fr), depuis la reprise de l'ébullition.
-    SOFT("À la coque", 3.0, 65.0),
-    MEDIUM("Mollet", 6.0, 70.0),
-    HARD("Dur", 9.0, 78.0),
+    SOFT(R.string.doneness_soft, 3.0, 65.0),
+    MEDIUM(R.string.doneness_medium, 6.0, 70.0),
+    HARD(R.string.doneness_hard, 9.0, 78.0),
 }
 
 /**
  * Taille d'œuf. Le facteur approxime le temps de diffusion thermique (masse^(2/3)).
  */
-enum class EggSize(val label: String, val timeFactor: Double) {
-    S("S", 0.9),
-    M("M", 1.0),
-    L("L", 1.1),
+enum class EggSize(@StringRes val labelRes: Int, val timeFactor: Double) {
+    S(R.string.egg_size_s, 0.9),
+    M(R.string.egg_size_m, 1.0),
+    L(R.string.egg_size_l, 1.1),
 }
 
 /**
  * Température initiale de l'œuf au moment où il est plongé dans l'eau.
  */
-enum class StartTemperature(val label: String, val initialTempC: Double) {
-    FRIDGE("Frigo", 4.0),
-    ROOM("Ambiant", 20.0),
+enum class StartTemperature(@StringRes val labelRes: Int, val initialTempC: Double) {
+    FRIDGE(R.string.start_temp_fridge, 4.0),
+    ROOM(R.string.start_temp_room, 20.0),
 }
 
 /**
@@ -42,9 +44,9 @@ enum class StartTemperature(val label: String, val initialTempC: Double) {
  * - BOILING_WATER : œuf plongé dans l'eau déjà bouillante (modèle historique, inchangé).
  * - COLD_WATER : œuf dans l'eau froide, plaque à fond, décompte depuis l'allumage.
  */
-enum class WaterMode(val label: String) {
-    BOILING_WATER("Eau bouillante"),
-    COLD_WATER("Eau froide"),
+enum class WaterMode(@StringRes val labelRes: Int) {
+    BOILING_WATER(R.string.water_mode_boiling),
+    COLD_WATER(R.string.water_mode_cold),
 }
 
 /**
@@ -52,15 +54,15 @@ enum class WaterMode(val label: String) {
  * Facteurs approximatifs (non mesurés) appliqués à l'offset de chauffe ;
  * VITROCERAMIQUE est la référence mesurée (×1,00). Effet nul en BOILING_WATER.
  */
-enum class PlateType(val label: String, val heatingFactor: Double) {
-    VITROCERAMIQUE("Vitrocéramique", 1.0),
-    INDUCTION("Induction", 0.85),
-    GAZ("Gaz", 1.05),
+enum class PlateType(@StringRes val labelRes: Int, val heatingFactor: Double) {
+    VITROCERAMIQUE(R.string.plate_vitro, 1.0),
+    INDUCTION(R.string.plate_induction, 0.85),
+    GAZ(R.string.plate_gas, 1.05),
 }
 
 /**
  * Calcul pur (Kotlin/JVM, sans dépendance Android) du point d'ébullition et du
- * temps de cuisson estimé. Voir docs/calcul.md pour les formules et limites.
+ * temps de cuisson estimé. Voir docs/cooking-model.md pour les formules et limites.
  */
 object CookingCalculator {
     const val MIN_ALTITUDE_METERS = -500.0

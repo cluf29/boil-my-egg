@@ -1,10 +1,12 @@
 package ch.cluf.boilmyegg.data
 
 import android.content.Context
+import androidx.annotation.StringRes
+import ch.cluf.boilmyegg.R
 
-enum class FinishSound(val label: String) {
-    CHICKEN("Poulet"),
-    SYSTEM("Système"),
+enum class FinishSound(@StringRes val labelRes: Int) {
+    CHICKEN(R.string.finish_sound_chicken),
+    SYSTEM(R.string.finish_sound_system),
 }
 
 /**
