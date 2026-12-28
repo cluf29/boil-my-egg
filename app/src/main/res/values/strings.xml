@@ -89,6 +89,25 @@
     <string name="finish_sound_chicken">Poulet</string>
     <string name="finish_sound_system">Système</string>
 
+    <!-- About screen -->
+    <string name="about_button">À propos</string>
+    <string name="about_back">← Retour</string>
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_license_title">Licence</string>
+    <string name="about_license_name">GNU Affero General Public License v3.0 (AGPL-3.0)</string>
+    <string name="about_license_summary">Logiciel libre : vous pouvez l\'utiliser, l\'étudier, le modifier et le redistribuer dans les conditions de la licence.</string>
+    <string name="about_license_link">Lire la licence (LICENSE)</string>
+    <string name="about_links_title">Liens</string>
+    <string name="about_repo_link">Dépôt GitHub</string>
+    <string name="about_readme_link">README</string>
+    <string name="about_credits_title">Crédits</string>
+    <string name="about_credit_sound">Sonnerie de fin « poule » : « Chickens demanding food.ogg » par alys (PDSounds.org), domaine public.</string>
+    <string name="about_credit_sound_link">Source du son (Wikimedia Commons)</string>
+    <string name="about_credit_model">Modèle de cuisson : échelle française 3/6/9 min (Les œufs / CNPO), formule barométrique de l\'atmosphère standard, équation d\'Antoine (NIST) et guides de cuisine en altitude (NMSU Extension, USDA FSIS).</string>
+    <string name="about_credit_model_link">Documentation du modèle et sources</string>
+    <string name="about_credits_doc_link">Crédits et licences</string>
+
     <!-- Recipes screen -->
     <string name="recipes_back">← Retour</string>
     <string name="recipes_subtitle">Fiches locales (aucune image, aucun réseau). Temps indicatifs pour un œuf M ; minuteurs calculés à l\'altitude actuelle (%1$d m).</string>
