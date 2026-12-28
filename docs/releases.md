@@ -17,6 +17,11 @@ Boil My Egg follows [Semantic Versioning](https://semver.org/)
   - **PATCH**: bug fixes, small improvements, compatible security fixes.
 - Bump `versionName` and `versionCode` in the same pull request that prepares
   the release and merge it through the normal PR flow before tagging.
+- **Every version bump PR includes the matching `CHANGELOG.md` section**
+  (`## [X.Y.Z] - YYYY-MM-DD`), written for end users: what changed for them,
+  with no internal/CI jargon. That section is the GitHub release body. The
+  release job fails if the section is missing, so a tag cannot publish
+  without user-facing notes.
 
 ## Pre-release candidate and internal smoke test
 
@@ -43,7 +48,8 @@ would be published:
 ## Release checklist
 
 1. The release commit is on `main` (merged via pull request,
-   `Tests unitaires` green).
+   `Tests unitaires` green) and includes the user-facing `CHANGELOG.md`
+   section for the new version.
 2. `versionName` matches the intended tag; `versionCode` is strictly greater
    than the previous release.
 3. The signed release candidate passed the internal emulator smoke test
@@ -56,9 +62,10 @@ would be published:
    git push origin v1.2.3
    ```
 6. The tag triggers the `release` workflow on the self-hosted runner: it
-   builds `:app:assembleRelease` signed with the release keystore, renames the
-   APK to `boil-my-egg-vX.Y.Z.apk`, and creates the GitHub release with
-   generated release notes.
+   extracts the matching `CHANGELOG.md` section as the release notes (failing
+   if the section is missing), builds `:app:assembleRelease` signed with the
+   release keystore, renames the APK to `boil-my-egg-vX.Y.Z.apk`, and creates
+   the GitHub release with those notes.
 
 ## When to release
 

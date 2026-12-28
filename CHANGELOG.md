@@ -1,0 +1,42 @@
+# Changelog
+
+All notable user-visible changes to Boil My Egg are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.1.0] - 2026-12-28
+
+### Added
+
+- **English interface**: Boil My Egg now follows the Android system language
+  (and the per-app language preference on Android 13+). French remains the
+  default language. All screens, settings, help texts, recipe cards,
+  notifications and finish-sound options are available in English.
+
+**Full Changelog**: https://github.com/cluf29/boil-my-egg/compare/v1.0.0...v1.1.0
+
+## [1.0.0] - 2026-12-28
+
+### Added
+
+- Altitude-adjusted egg cooking timer: water boiling point and cooking time
+  based on your altitude (GPS or manual entry), doneness (soft-boiled, medium
+  or hard-boiled), egg size (S/M/L), fridge or room-temperature start, water
+  start mode, egg count (1–6) and — for cold-water starts — hob type.
+- **Cold-water mode**: count the time from switching on the hob with eggs
+  already in cold water, with ceramic, induction and gas hob settings.
+- **Reliable background timer**: foreground service with a chronometer
+  notification, vibration and an alarm sound at the end ("chicken" sound or
+  system alarm).
+- **10 local recipe cards**: soft-boiled, medium-boiled, hard-boiled,
+  cold-water medium-boiled, poached, French-style scrambled, baked eggs,
+  perfect egg, onsen tamago and ajitsuke tamago, with preset timers for
+  water-cooked eggs.
+- **Local adjustments**: enter the time you actually observed and the app
+  remembers a factor for that combination, with reset, delete and clear-all.
+- **Food safety reminder** for undercooked eggs and vulnerable people.
+- **100% local and offline**: no account, no ads, no analytics, no
+  `INTERNET` permission, no data collected or sent.
