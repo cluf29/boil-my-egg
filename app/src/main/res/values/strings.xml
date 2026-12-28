@@ -31,6 +31,7 @@
     <string name="section_plate">Plaque</string>
     <string name="section_egg_count">Nb œufs</string>
     <string name="section_finish_sound">Sonnerie de fin</string>
+    <string name="reset_settings_button">Réinitialiser les réglages</string>
     <string name="cold_water_help">Eau froide : œufs déposés avant l\'allumage, décompte depuis l\'allumage. Calibré sur : plaque vitrocéramique à fond, petite casserole, eau juste à couvert. Facteurs plaque estimés : induction ×0,85 · vitrocéramique ×1,00 · gaz ×1,05.</string>
     <string name="boiling_water_help">Eau bouillante : le nombre d\'œufs et la plaque ne changent pas le temps.</string>
     <string name="safety_note_main">Œufs peu cuits (à la coque, mollet, pochés) déconseillés aux personnes fragiles : femmes enceintes, jeunes enfants, personnes âgées ou immunodéprimées (recommandation Santé publique France / OFSP).</string>

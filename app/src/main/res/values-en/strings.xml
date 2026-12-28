@@ -31,6 +31,7 @@
     <string name="section_plate">Hob</string>
     <string name="section_egg_count">Eggs</string>
     <string name="section_finish_sound">Finish sound</string>
+    <string name="reset_settings_button">Reset settings</string>
     <string name="cold_water_help">Cold water: eggs placed in the pot before turning on the heat, timer starts when you turn on the stove. Calibrated on: ceramic hob at full power, small saucepan, just enough water to cover. Estimated hob factors: induction ×0.85 · ceramic ×1.00 · gas ×1.05.</string>
     <string name="boiling_water_help">Boiling water: egg count and hob type do not change the cooking time.</string>
     <string name="safety_note_main">Undercooked eggs (soft-boiled, medium-boiled, poached) are not advised for vulnerable people: pregnant women, young children, elderly or immunocompromised people (Santé publique France / FOPH recommendation).</string>
