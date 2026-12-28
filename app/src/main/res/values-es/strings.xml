@@ -7,6 +7,7 @@
     <string name="notification_running_text">Cocción en curso</string>
     <string name="notification_done_title">¡Listo!</string>
     <string name="notification_cancel">Cancelar</string>
+    <string name="notification_restart">Reiniciar</string>
 
     <!-- Main screen -->
     <string name="screen_subtitle">Temporizador de huevos ajustado a la altitud</string>

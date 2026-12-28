@@ -67,6 +67,16 @@ object NotificationHelper {
         )
     }
 
+    fun restartPendingIntent(context: Context, durationMs: Long, label: String): PendingIntent {
+        val intent = EggTimerService.startIntent(context, durationMs, label)
+        return PendingIntent.getForegroundService(
+            context,
+            2,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
     fun buildRunningNotification(context: Context, label: String, endAtWallClockMs: Long): Notification {
         return NotificationCompat.Builder(context, CHANNEL_RUNNING)
             .setSmallIcon(R.drawable.ic_stat_egg)
@@ -98,7 +108,7 @@ object NotificationHelper {
             .build()
     }
 
-    fun buildDoneNotification(context: Context, label: String): Notification {
+    fun buildDoneNotification(context: Context, label: String, durationMs: Long): Notification {
         return NotificationCompat.Builder(context, CHANNEL_DONE)
             .setSmallIcon(R.drawable.ic_stat_egg)
             .setContentTitle(context.getString(R.string.notification_done_title))
@@ -107,6 +117,11 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .addAction(
+                R.drawable.ic_stat_egg,
+                context.getString(R.string.notification_restart),
+                restartPendingIntent(context, durationMs, label),
+            )
             .build()
     }
 }

@@ -7,6 +7,7 @@
     <string name="notification_running_text">Cooking in progress</string>
     <string name="notification_done_title">It\'s ready!</string>
     <string name="notification_cancel">Cancel</string>
+    <string name="notification_restart">Restart</string>
 
     <!-- Main screen -->
     <string name="screen_subtitle">Egg timer adjusted for altitude</string>

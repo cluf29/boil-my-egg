@@ -26,7 +26,8 @@ when you tap "Detect"; without permission, altitude can be entered manually.
   vibration and sound at the end. Pick among four bundled royalty-free
   chicken sounds, the system alarm, or any phone ringtone/alarm/notification
   through the Android ringtone picker (local setting, preview button, clean
-  fallback if a picked sound disappears; no new permission).
+  fallback if a picked sound disappears; no new permission). The finish
+  notification offers a **Restart** action to run the same timer again.
 - **Local adjustments**: enter the observed time (mm:ss) to store a factor per
   combination, "Reset to model" button and management of saved adjustments.
 - **Recipes**: 10 local recipe cards (soft-boiled, medium, hard, cold start,

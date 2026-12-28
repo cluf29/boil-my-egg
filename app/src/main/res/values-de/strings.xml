@@ -7,6 +7,7 @@
     <string name="notification_running_text">Kochen läuft</string>
     <string name="notification_done_title">Fertig!</string>
     <string name="notification_cancel">Abbrechen</string>
+    <string name="notification_restart">Neu starten</string>
 
     <!-- Main screen -->
     <string name="screen_subtitle">Eier-Timer angepasst an die Höhe</string>

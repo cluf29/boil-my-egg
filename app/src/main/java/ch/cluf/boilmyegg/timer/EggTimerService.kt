@@ -35,6 +35,7 @@ class EggTimerService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var wakeLock: PowerManager.WakeLock
     private var activeLabel: String = ""
+    private var activeDurationMs: Long = 0L
     private lateinit var alertPlayer: FinishSoundPlayer
 
     private val finishRunnable = Runnable { finishTimer() }
@@ -85,6 +86,7 @@ class EggTimerService : Service() {
         NotificationManagerCompat.from(this).cancel(NotificationHelper.NOTIFICATION_ID_DONE)
 
         activeLabel = label
+        activeDurationMs = durationMs
         val endElapsedMs = SystemClock.elapsedRealtime() + durationMs
         val endWallClockMs = System.currentTimeMillis() + durationMs
         EggTimerState.setRunning(endElapsedMs, durationMs, label)
@@ -119,7 +121,7 @@ class EggTimerService : Service() {
         EggTimerState.setFinished(label)
         playAlert()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        val notification = NotificationHelper.buildDoneNotification(this, label)
+        val notification = NotificationHelper.buildDoneNotification(this, label, activeDurationMs)
         NotificationManagerCompat.from(this).notify(NotificationHelper.NOTIFICATION_ID_DONE, notification)
         releaseWakeLock()
         // Laisse le son/vibreur finir quelques secondes avant de détruire le service.
@@ -193,13 +195,16 @@ class EggTimerService : Service() {
         private const val MIN_DURATION_MS = 1_000L
         private const val MAX_DURATION_MS = 60L * 60L * 1_000L
 
-        fun start(context: Context, durationMs: Long, label: String) {
-            val intent = Intent(context, EggTimerService::class.java).apply {
+        fun startIntent(context: Context, durationMs: Long, label: String): Intent {
+            return Intent(context, EggTimerService::class.java).apply {
                 action = ACTION_START
                 putExtra(EXTRA_DURATION_MS, durationMs)
                 putExtra(EXTRA_LABEL, label)
             }
-            ContextCompat.startForegroundService(context, intent)
+        }
+
+        fun start(context: Context, durationMs: Long, label: String) {
+            ContextCompat.startForegroundService(context, startIntent(context, durationMs, label))
         }
 
         fun cancel(context: Context) {
