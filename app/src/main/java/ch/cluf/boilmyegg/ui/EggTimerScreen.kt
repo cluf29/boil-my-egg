@@ -76,6 +76,7 @@ import ch.cluf.boilmyegg.data.TimerSettingsStore
 import ch.cluf.boilmyegg.location.AltitudeProvider
 import ch.cluf.boilmyegg.timer.EggTimerService
 import ch.cluf.boilmyegg.timer.EggTimerState
+import ch.cluf.boilmyegg.timer.QuickTimerRefresh
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
@@ -604,6 +605,7 @@ fun EggTimerScreen(
                 onSelect = { selected ->
                     if (selected != language) {
                         AppLocale.apply(context, selected)
+                        QuickTimerRefresh.refresh(context)
                         language = selected
                     }
                 },

@@ -8,6 +8,7 @@ import android.content.Context
 import android.widget.RemoteViews
 import ch.cluf.boilmyegg.R
 import ch.cluf.boilmyegg.core.TimerPlanner
+import ch.cluf.boilmyegg.data.AppLocale
 import ch.cluf.boilmyegg.timer.EggTimerService
 import ch.cluf.boilmyegg.timer.LastTimerLauncher
 
@@ -47,17 +48,18 @@ class EggTimerWidgetProvider : AppWidgetProvider() {
 
         private fun buildRemoteViews(context: Context): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_egg_timer)
-            val plan = LastTimerLauncher.plan(context)
+            val localized = AppLocale.localizedContext(context)
+            val plan = LastTimerLauncher.plan(localized)
             if (plan != null) {
                 views.setTextViewText(
                     R.id.widget_title,
-                    context.getString(plan.doneness.labelRes),
+                    localized.getString(plan.doneness.labelRes),
                 )
                 views.setTextViewText(
                     R.id.widget_subtitle,
                     TimerPlanner.formatTime(plan.durationSeconds),
                 )
-                views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_start))
+                views.setTextViewText(R.id.widget_action, localized.getString(R.string.widget_start))
                 val startPendingIntent = PendingIntent.getForegroundService(
                     context,
                     REQUEST_CODE_START,
@@ -74,12 +76,12 @@ class EggTimerWidgetProvider : AppWidgetProvider() {
                     LastTimerLauncher.openAppPendingIntent(context),
                 )
             } else {
-                views.setTextViewText(R.id.widget_title, context.getString(R.string.app_name))
+                views.setTextViewText(R.id.widget_title, localized.getString(R.string.app_name))
                 views.setTextViewText(
                     R.id.widget_subtitle,
-                    context.getString(R.string.widget_no_last_timer),
+                    localized.getString(R.string.widget_no_last_timer),
                 )
-                views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_open_app))
+                views.setTextViewText(R.id.widget_action, localized.getString(R.string.widget_open_app))
                 val openPendingIntent = LastTimerLauncher.openAppPendingIntent(context)
                 views.setOnClickPendingIntent(R.id.widget_action, openPendingIntent)
                 views.setOnClickPendingIntent(R.id.widget_root, openPendingIntent)

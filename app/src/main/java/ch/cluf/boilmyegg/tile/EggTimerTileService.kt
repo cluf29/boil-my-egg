@@ -6,6 +6,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import ch.cluf.boilmyegg.R
+import ch.cluf.boilmyegg.data.AppLocale
 import ch.cluf.boilmyegg.timer.LastTimerLauncher
 
 /**
@@ -34,11 +35,12 @@ class EggTimerTileService : TileService() {
 
     private fun updateTile() {
         val tile = qsTile ?: return
-        val plan = LastTimerLauncher.plan(this)
-        tile.label = getString(R.string.app_name)
+        val localized = AppLocale.localizedContext(this)
+        val plan = LastTimerLauncher.plan(localized)
+        tile.label = localized.getString(R.string.app_name)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            tile.subtitle = plan?.let { getString(it.doneness.labelRes) }
-                ?: getString(R.string.widget_no_last_timer)
+            tile.subtitle = plan?.let { localized.getString(it.doneness.labelRes) }
+                ?: localized.getString(R.string.widget_no_last_timer)
         }
         tile.state = Tile.STATE_INACTIVE
         tile.updateTile()

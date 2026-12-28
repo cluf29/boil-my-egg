@@ -6,6 +6,7 @@ import android.content.Intent
 import ch.cluf.boilmyegg.MainActivity
 import ch.cluf.boilmyegg.core.Doneness
 import ch.cluf.boilmyegg.core.TimerPlanner
+import ch.cluf.boilmyegg.data.AppLocale
 import ch.cluf.boilmyegg.data.CookingAdjustmentStore
 import ch.cluf.boilmyegg.data.TimerSettingsStore
 import ch.cluf.boilmyegg.tile.EggTimerTileActivity
@@ -38,7 +39,7 @@ object LastTimerLauncher {
             doneness = settings.doneness,
             durationSeconds = TimerPlanner.seconds(settings, factor),
             label = timerLabel(
-                appContext,
+                AppLocale.localizedContext(appContext),
                 settings.doneness,
                 settings.eggSize,
                 settings.waterMode,
