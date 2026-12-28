@@ -76,8 +76,13 @@ Useful checks before opening a PR:
 
 ## Continuous integration
 
-- Pull requests run **only** the `test` job (`Tests unitaires`) on
-  `ubuntu-latest`; no secrets are exposed to pull requests.
+- Pull requests run the `test` job (`Tests unitaires`) and the `security`
+  job (`Scan vulnérabilités (OSV)`) on `ubuntu-latest`; no secrets are exposed
+  to pull requests. The OSV job scans `app/gradle.lockfile` and blocks on
+  critical/high vulnerabilities.
+- When you change dependencies, regenerate and commit the lockfile:
+  `./gradlew :app:dependencies --write-locks` (see
+  [`docs/security-audit.md`](docs/security-audit.md)).
 - The `build` (debug APK) and `release` (signed APK) jobs run on the
   self-hosted runner `boilmyegg-vth` only on `push` to `main` and on `v*` tags
   — never on pull requests.

@@ -38,6 +38,36 @@ jobs:
       - name: Tests unitaires
         run: ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
 
+  security:
+    name: Scan vulnérabilités (OSV)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Scanner les dépendances (osv-scanner)
+        id: osv
+        # Action épinglée par SHA : scan de app/gradle.lockfile.
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
+        continue-on-error: true
+        with:
+          scan-args: |-
+            --lockfile app/gradle.lockfile
+            --format json
+            --output-file osv-results.json
+
+      - name: Vérifier que le scan a produit un résultat
+        if: steps.osv.outcome == 'failure'
+        run: |
+          if [ ! -s osv-results.json ]; then
+            echo "osv-scanner a échoué sans produire osv-results.json" >&2
+            exit 1
+          fi
+
+      - name: Bloquer sur vulnérabilités critiques / élevées
+        run: python3 scripts/security/check-osv-severity.py osv-results.json
+
   build:
     name: APK debug
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
