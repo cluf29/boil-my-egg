@@ -7,6 +7,7 @@
     <string name="notification_running_text">Cottura in corso</string>
     <string name="notification_done_title">È pronto!</string>
     <string name="notification_cancel">Annulla</string>
+    <string name="notification_restart">Riavvia</string>
 
     <!-- Main screen -->
     <string name="screen_subtitle">Timer per le uova calibrato sull\'altitudine</string>
