@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-28
+
+### Fixed
+
+- **App shortcut icons**: the Soft-boiled egg, Medium-boiled egg and
+  Hard-boiled egg shortcuts now show their own egg icon instead of the generic
+  Android placeholder icon in the long-press menu.
+
+**Full Changelog**: https://github.com/cluf29/boil-my-egg/compare/v1.4.0...v1.4.1
+
 ## [1.4.0] - 2026-12-28
 
 ### Added
