@@ -81,10 +81,14 @@ Useful checks before opening a PR:
 - The `build` (debug APK) and `release` (signed APK) jobs run on the
   self-hosted runner `boilmyegg-vth` only on `push` to `main` and on `v*` tags
   — never on pull requests.
+- Maintainers can run the workflow manually on `main`
+  (`workflow_dispatch`) to build a signed candidate APK artifact for the
+  internal pre-release smoke test on an emulator; it creates no tag or
+  release.
 - What CI does **not** do: it does not run instrumented or device tests, does
   not build a release for PRs, and does not publish anything from a PR.
-  Maintainers test release builds on a real device before tagging (see
-  [`docs/releases.md`](docs/releases.md)).
+  Maintainers validate the release candidate and test release builds on a
+  real device before tagging (see [`docs/releases.md`](docs/releases.md)).
 
 ## Releases
 

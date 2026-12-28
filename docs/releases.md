@@ -18,20 +18,44 @@ Boil My Egg follows [Semantic Versioning](https://semver.org/)
 - Bump `versionName` and `versionCode` in the same pull request that prepares
   the release and merge it through the normal PR flow before tagging.
 
+## Pre-release candidate and internal smoke test
+
+Before tagging a release, maintainers validate the exact signed APK that
+would be published:
+
+1. Trigger the CI workflow manually on `main` (`workflow_dispatch` — Actions
+   → CI → Run workflow, or via the API). The `candidate` job runs on the
+   self-hosted runner and:
+   - builds `:app:assembleRelease` with the release keystore;
+   - uploads the signed APK as artifact `boil-my-egg-candidate` (retention
+     14 days, file `boil-my-egg-candidate.apk`);
+   - writes `versionName` and the APK SHA-256 to the run summary.
+   It creates no tag and no GitHub release; the `build` and `release` jobs do
+   not run on `workflow_dispatch`.
+2. Download the artifact and run the internal emulator smoke test on it:
+   fresh boot, install, launch, check main-screen texts, start a timer,
+   verify the countdown and foreground notification, check logcat for
+   `FATAL EXCEPTION`, capture screenshots.
+3. Go/no-go: if the smoke test is green, tag the release commit (`vX.Y.Z`)
+   and push the tag. If it fails, fix in a pull request and restart from
+   step 1.
+
 ## Release checklist
 
 1. The release commit is on `main` (merged via pull request,
    `Tests unitaires` green).
 2. `versionName` matches the intended tag; `versionCode` is strictly greater
    than the previous release.
-3. The debug build has been **tested on a real device** — ideally for a while,
-   with real cooks; do not release every commit.
-4. Create and push an annotated tag on the release commit:
+3. The signed release candidate passed the internal emulator smoke test
+   (see above).
+4. For a published release, the build is also **tested on a real device** —
+   ideally for a while, with real cooks; do not release every commit.
+5. Create and push an annotated tag on the release commit:
    ```bash
    git tag -a v1.2.3 -m "Boil My Egg 1.2.3"
    git push origin v1.2.3
    ```
-5. The tag triggers the `release` workflow on the self-hosted runner: it
+6. The tag triggers the `release` workflow on the self-hosted runner: it
    builds `:app:assembleRelease` signed with the release keystore, renames the
    APK to `boil-my-egg-vX.Y.Z.apk`, and creates the GitHub release with
    generated release notes.
