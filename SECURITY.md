@@ -32,8 +32,8 @@ coordinate disclosure with you in the private advisory.
 
 | Version | Supported |
 | --- | --- |
-| 1.1.x (current: 1.1.0) | Yes — security fixes |
-| < 1.1 | No |
+| 1.2.x (current: 1.2.0) | Yes — security fixes |
+| < 1.2 | No |
 
 Only the latest released minor version receives security fixes. Upgrade to
 the latest release (GitHub Releases or Obtainium) to stay supported.
@@ -44,8 +44,9 @@ the latest release (GitHub Releases or Obtainium) to stay supported.
   no backend, no account, no ads and no analytics, no personal data collected
   or transmitted.
 - Location is used only on demand to compute altitude when "Detect" is
-  tapped, never in the background; altitude is not stored.
-- Only non-sensitive local settings (adjustment factors, finish sound choice)
-  are kept in the app's private `SharedPreferences`; Android backup is
-  disabled (`allowBackup=false`).
+  tapped, never in the background. The last cooking settings, including the
+  altitude value, are kept locally in the app's private `SharedPreferences`.
+- Only non-sensitive local settings (cooking settings and last altitude,
+  adjustment factors, finish sound choice) are kept in the app's private
+  `SharedPreferences`; Android backup is disabled (`allowBackup=false`).
 - No keystore, password or secret should ever be present in the repository.
