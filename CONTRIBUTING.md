@@ -93,7 +93,9 @@ Useful checks before opening a PR:
 ## Releases
 
 Releases, versioning and the signing policy are documented in
-[`docs/releases.md`](docs/releases.md) (maintainers only).
+[`docs/releases.md`](docs/releases.md) (maintainers only). Version bump pull
+requests must add the user-facing `CHANGELOG.md` section for the new version;
+it becomes the GitHub release notes.
 
 ## Reporting security issues
 

@@ -72,6 +72,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extraire les notes de version (CHANGELOG.md)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v heading="## [${VERSION}]" '
+            index($0, heading) == 1 { found=1; next }
+            found && index($0, "## [") == 1 { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "No CHANGELOG.md section found for version ${VERSION}" >&2
+            exit 1
+          fi
+
       - name: Build APK release
         run: |
           export JAVA_HOME="${JAVA_HOME:-$HOME/.local/share/jdk-17.0.21.1+2}"
@@ -86,7 +99,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: boil-my-egg-${{ github.ref_name }}.apk
-          generate_release_notes: true
+          body_path: release-notes.md
 
   candidate:
     name: Release candidate (artifact)
