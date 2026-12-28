@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Boil My Egg</string>
+    <string name="notification_channel_running">Minuteur en cours</string>
+    <string name="notification_channel_done">Minuteur terminé</string>
+    <string name="notification_running_text">Cuisson en cours</string>
+    <string name="notification_done_title">C\'est prêt !</string>
+    <string name="notification_cancel">Annuler</string>
+</resources>

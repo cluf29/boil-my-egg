@@ -1,0 +1,28 @@
+name: Boil My Egg
+summary: Minuteur de cuisson des œufs ajusté à l'altitude
+repository: https://github.com/cluf29/boil-my-egg
+license: AGPL-3.0-only
+tags:
+  - cooking
+  - eggs
+  - timer
+  - kitchen
+  - offline
+description: |
+  Boil My Egg est un minuteur de cuisson des œufs qui tient compte de
+  l'altitude du lieu : l'eau bout plus froid en montagne, donc un œuf cuit
+  plus lentement.
+
+  • Calcul ajusté à l'altitude (GPS ponctuel ou saisie manuelle), à la
+    cuisson (à la coque, mollet, dur), à la taille (S/M/L), au départ
+    (frigo/ambiant), au nombre d'œufs et au type de plaque en eau froide
+  • Deux modes : eau bouillante ou eau froide (décompte depuis l'allumage)
+  • Minuteur fiable en arrière-plan avec notification chronomètre, vibration
+    et sonnerie « poule » libre de droits (repli sonnerie système)
+  • Ajustements locaux du temps constaté, mémorisés par combinaison
+  • 10 fiches recettes locales (œuf parfait, poché, brouillés, cocotte, etc.)
+  • Rappel de sécurité alimentaire pour les œufs peu cuits
+
+  100 % local et hors ligne : aucune publicité, aucun compte, aucun analytics,
+  aucune permission INTERNET, aucune donnée collectée ou transmise.
+  Licence AGPL-3.0.
