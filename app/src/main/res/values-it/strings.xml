@@ -42,6 +42,12 @@
     <string name="shortcut_medium">Uovo morbido</string>
     <string name="shortcut_hard">Uovo sodo</string>
 
+    <!-- Home screen widget and Quick Settings tile -->
+    <string name="widget_description">Avvia l\'ultimo timer con un tocco</string>
+    <string name="widget_start">Avvia</string>
+    <string name="widget_open_app">Apri</string>
+    <string name="widget_no_last_timer">Nessun ultimo timer</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · acqua fredda · %3$s · %4$s</string>

@@ -42,6 +42,12 @@
     <string name="shortcut_medium">Medium-boiled egg</string>
     <string name="shortcut_hard">Hard-boiled egg</string>
 
+    <!-- Home screen widget and Quick Settings tile -->
+    <string name="widget_description">Start your last egg timer in one tap</string>
+    <string name="widget_start">Start</string>
+    <string name="widget_open_app">Open</string>
+    <string name="widget_no_last_timer">No last timer</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · cold water · %3$s · %4$s</string>

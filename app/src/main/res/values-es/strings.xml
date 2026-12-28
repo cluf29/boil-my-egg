@@ -42,6 +42,12 @@
     <string name="shortcut_medium">Huevo mollet</string>
     <string name="shortcut_hard">Huevo duro</string>
 
+    <!-- Home screen widget and Quick Settings tile -->
+    <string name="widget_description">Inicia el último temporizador con un toque</string>
+    <string name="widget_start">Iniciar</string>
+    <string name="widget_open_app">Abrir</string>
+    <string name="widget_no_last_timer">Sin último temporizador</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · agua fría · %3$s · %4$s</string>

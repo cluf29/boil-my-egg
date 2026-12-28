@@ -3,6 +3,7 @@ package ch.cluf.boilmyegg.data
 import android.content.Context
 import ch.cluf.boilmyegg.core.AdjustmentKey
 import ch.cluf.boilmyegg.core.CookingAdjustments
+import ch.cluf.boilmyegg.timer.QuickTimerRefresh
 
 /**
  * Stockage local (SharedPreferences privées de l'app) des ajustements utilisateur.
@@ -11,7 +12,8 @@ import ch.cluf.boilmyegg.core.CookingAdjustments
  */
 class CookingAdjustmentStore(context: Context) {
 
-    private val prefs = context.applicationContext
+    private val appContext = context.applicationContext
+    private val prefs = appContext
         .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun allFactors(): Map<AdjustmentKey, Double> {
@@ -35,14 +37,17 @@ class CookingAdjustmentStore(context: Context) {
             return
         }
         prefs.edit().putString(key.storageKey(), bounded.toString()).apply()
+        QuickTimerRefresh.refresh(appContext)
     }
 
     fun remove(key: AdjustmentKey) {
         prefs.edit().remove(key.storageKey()).apply()
+        QuickTimerRefresh.refresh(appContext)
     }
 
     fun clearAll() {
         prefs.edit().clear().apply()
+        QuickTimerRefresh.refresh(appContext)
     }
 
     companion object {

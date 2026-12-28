@@ -33,6 +33,10 @@ when you tap "Detect"; without permission, altitude can be entered manually.
 - **Recipes**: 10 local recipe cards (soft-boiled, medium, hard, cold start,
   poached, scrambled, baked, perfect, onsen tamago, ajitsuke tamago) with
   preset timers for water-cooked eggs.
+- **Home screen widget and Quick Settings tile**: a 2x1 widget and an
+  Android 13+ Quick Settings tile show the last doneness and duration; one
+  tap starts that timer without opening the app. With no saved timer yet,
+  they open the app instead.
 - **Food safety**: reminder that undercooked eggs are not advised for
   vulnerable people (pregnant women, young children, elderly or
   immunocompromised people).
@@ -49,12 +53,15 @@ app/src/main/java/ch/cluf/boilmyegg/
 ├── MainActivity.kt              Compose entry point
 ├── core/CookingCalculator.kt    pure Kotlin/JVM calculation (boiling + time)
 ├── core/CookingAdjustments.kt   adjustment factors (bounds, mm:ss, key)
+├── core/TimerPlanner.kt         last-timer plan (altitude, seconds, format)
 ├── core/RecipeCatalog.kt        static recipe catalog (string resources)
 ├── data/CookingAdjustmentStore.kt  local storage for adjustments
 ├── data/FinishSoundStore.kt     local finish-sound preference
 ├── data/FinishSoundPlayer.kt    raw/ringtone playback with fallback
 ├── location/AltitudeProvider.kt native LocationManager (no Play Services)
-├── timer/                       foreground service, state, notifications
+├── timer/                       foreground service, state, notifications, last-timer launcher
+├── tile/                        Android 13+ Quick Settings tile
+├── widget/                      2x1 home screen widget
 └── ui/                          main screen, Recipes screen, localized labels
 ```
 
