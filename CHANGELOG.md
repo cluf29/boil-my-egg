@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-28
+
+### Added
+
+- **In-app language selector**: choose the language of Boil My Egg directly in
+  the app — System default, Français, English, Deutsch, Italiano or Español.
+  Your choice is saved locally and applies throughout the app (main screen,
+  settings, recipes, notifications and finish sounds) without changing your
+  phone's language.
+- **Home screen widget**: a compact 2×1 widget shows your last cooking setting
+  and lets you start that timer with one tap without opening the app. If no
+  timer has been used yet, the widget opens the app.
+- **Quick Settings tile** (Android 13+): add the Boil My Egg tile to your Quick
+  Settings panel to start your last timer with one tap, or open the app if no
+  timer has been used yet.
+
+No new permission is required: the app stays 100% offline.
+
+**Full Changelog**: https://github.com/cluf29/boil-my-egg/compare/v1.3.0...v1.4.0
+
 ## [1.3.0] - 2026-12-28
 
 ### Added
