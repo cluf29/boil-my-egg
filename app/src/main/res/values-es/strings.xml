@@ -107,6 +107,15 @@
     <string name="finish_sound_choose">Elegir…</string>
     <string name="finish_sound_preview">Escuchar</string>
 
+    <!-- Language -->
+    <string name="section_language">Idioma</string>
+    <string name="language_system">Sistema</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">English</string>
+    <string name="language_german">Deutsch</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_spanish">Español</string>
+
     <!-- About screen -->
     <string name="about_button">Acerca de</string>
     <string name="about_back">← Volver</string>
