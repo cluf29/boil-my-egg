@@ -54,10 +54,12 @@ import ch.cluf.boilmyegg.core.Doneness
 import ch.cluf.boilmyegg.core.EggSize
 import ch.cluf.boilmyegg.core.PlateType
 import ch.cluf.boilmyegg.core.StartTemperature
+import ch.cluf.boilmyegg.core.TimerSettings
 import ch.cluf.boilmyegg.core.WaterMode
 import ch.cluf.boilmyegg.data.CookingAdjustmentStore
 import ch.cluf.boilmyegg.data.FinishSound
 import ch.cluf.boilmyegg.data.FinishSoundStore
+import ch.cluf.boilmyegg.data.TimerSettingsStore
 import ch.cluf.boilmyegg.location.AltitudeProvider
 import ch.cluf.boilmyegg.timer.EggTimerService
 import ch.cluf.boilmyegg.timer.EggTimerState
@@ -79,15 +81,17 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     val altitudeProvider = remember { AltitudeProvider(context) }
     val adjustmentStore = remember { CookingAdjustmentStore(context) }
     val soundStore = remember { FinishSoundStore(context) }
+    val settingsStore = remember { TimerSettingsStore(context) }
+    val storedSettings = remember { settingsStore.get() }
     val timerState by EggTimerState.state.collectAsState()
 
-    var doneness by rememberSaveable { mutableStateOf(Doneness.MEDIUM) }
-    var eggSize by rememberSaveable { mutableStateOf(EggSize.M) }
-    var startTemp by rememberSaveable { mutableStateOf(StartTemperature.ROOM) }
-    var waterMode by rememberSaveable { mutableStateOf(WaterMode.BOILING_WATER) }
-    var plate by rememberSaveable { mutableStateOf(PlateType.VITROCERAMIQUE) }
-    var eggCount by rememberSaveable { mutableStateOf(1) }
-    var altitudeText by rememberSaveable { mutableStateOf("0") }
+    var doneness by rememberSaveable { mutableStateOf(storedSettings.doneness) }
+    var eggSize by rememberSaveable { mutableStateOf(storedSettings.eggSize) }
+    var startTemp by rememberSaveable { mutableStateOf(storedSettings.startTemp) }
+    var waterMode by rememberSaveable { mutableStateOf(storedSettings.waterMode) }
+    var plate by rememberSaveable { mutableStateOf(storedSettings.plate) }
+    var eggCount by rememberSaveable { mutableStateOf(storedSettings.eggCount) }
+    var altitudeText by rememberSaveable { mutableStateOf(storedSettings.altitudeText) }
     var altitudeFeedback by remember { mutableStateOf<AltitudeFeedback?>(null) }
     var adjustments by remember { mutableStateOf(adjustmentStore.allFactors()) }
     var showAdjustDialog by remember { mutableStateOf(false) }
@@ -189,6 +193,17 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
     }
 
     val startTimer = {
+        settingsStore.save(
+            TimerSettings(
+                doneness = doneness,
+                eggSize = eggSize,
+                startTemp = startTemp,
+                waterMode = waterMode,
+                plate = plate,
+                eggCount = eggCount,
+                altitudeText = altitudeText,
+            ),
+        )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(
                 context,
@@ -499,6 +514,24 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
                     soundStore.set(selected)
                 },
             )
+
+            TextButton(
+                onClick = {
+                    settingsStore.clear()
+                    val defaults = TimerSettings()
+                    doneness = defaults.doneness
+                    eggSize = defaults.eggSize
+                    startTemp = defaults.startTemp
+                    waterMode = defaults.waterMode
+                    plate = defaults.plate
+                    eggCount = defaults.eggCount
+                    altitudeText = defaults.altitudeText
+                    altitudeFeedback = null
+                },
+                enabled = isIdle,
+            ) {
+                Text(stringResource(R.string.reset_settings_button))
+            }
         }
     }
 
