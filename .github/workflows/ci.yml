@@ -87,3 +87,47 @@ jobs:
         with:
           files: boil-my-egg-${{ github.ref_name }}.apk
           generate_release_notes: true
+
+  candidate:
+    name: Release candidate (artifact)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, boilmyegg-vth]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build APK release
+        run: |
+          export JAVA_HOME="${JAVA_HOME:-$HOME/.local/share/jdk-17.0.21.1+2}"
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Renommer l'APK candidate
+        run: |
+          mv app/build/outputs/apk/release/app-release.apk boil-my-egg-candidate.apk
+
+      - name: Résumé (version + sha256)
+        run: |
+          VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -n1)"
+          if [ -z "$VERSION_NAME" ]; then
+            echo "versionName not found in app/build.gradle.kts" >&2
+            exit 1
+          fi
+          SHA256="$(sha256sum boil-my-egg-candidate.apk | awk '{print $1}')"
+          {
+            echo "### Boil My Egg candidate"
+            echo ""
+            echo "- versionName: \`${VERSION_NAME}\`"
+            echo "- APK: \`boil-my-egg-candidate.apk\`"
+            echo "- SHA-256: \`${SHA256}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload APK candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: boil-my-egg-candidate
+          path: boil-my-egg-candidate.apk
+          retention-days: 14
