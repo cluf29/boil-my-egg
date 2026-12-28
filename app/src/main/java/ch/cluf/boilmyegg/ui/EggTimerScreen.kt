@@ -76,7 +76,10 @@ private sealed interface AltitudeFeedback {
 }
 
 @Composable
-fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
+fun EggTimerScreen(
+    onOpenRecipes: (Double) -> Unit = {},
+    onOpenAbout: () -> Unit = {},
+) {
     val context = LocalContext.current
     val altitudeProvider = remember { AltitudeProvider(context) }
     val adjustmentStore = remember { CookingAdjustmentStore(context) }
@@ -238,22 +241,24 @@ fun EggTimerScreen(onOpenRecipes: (Double) -> Unit = {}) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f),
-                    )
-                    TextButton(onClick = { onOpenRecipes(effectiveAltitude) }) {
-                        Text(stringResource(R.string.recipes_title))
-                    }
-                }
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                )
                 Text(
                     text = stringResource(R.string.screen_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { onOpenRecipes(effectiveAltitude) }) {
+                        Text(stringResource(R.string.recipes_title))
+                    }
+                    TextButton(onClick = onOpenAbout) {
+                        Text(stringResource(R.string.about_button))
+                    }
+                }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
