@@ -86,8 +86,14 @@
     <string name="plate_vitro">Vitrocerámica</string>
     <string name="plate_induction">Inducción</string>
     <string name="plate_gas">Gas</string>
-    <string name="finish_sound_chicken">Gallina</string>
+    <string name="finish_sound_chicken">Pollo</string>
+    <string name="finish_sound_hen">Gallina</string>
+    <string name="finish_sound_rooster">Gallo</string>
+    <string name="finish_sound_hens">Gallinas</string>
+    <string name="finish_sound_phone">Teléfono</string>
     <string name="finish_sound_system">Sistema</string>
+    <string name="finish_sound_choose">Elegir…</string>
+    <string name="finish_sound_preview">Escuchar</string>
 
     <!-- About screen -->
     <string name="about_button">Acerca de</string>

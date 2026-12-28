@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **More finish sounds**: choose between four bundled royalty-free chicken
+  sounds (Chicken, Hen, Rooster, Hens) and the system alarm, each with a
+  preview button.
+- **Phone sound**: pick any ringtone, alarm or notification sound already on
+  your phone with the Android ringtone picker. The app stays 100% offline and
+  asks for no new permission; if the picked sound is no longer available, it
+  falls back to the default chicken sound.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

@@ -23,8 +23,10 @@ when you tap "Detect"; without permission, altitude can be entered manually.
 - **Hob** (cold water only): ceramic (reference), induction, gas — adjusts
   the heating time.
 - **Reliable timer**: Android foreground service, chronometer notification,
-  vibration and sound at the end (royalty-free "chicken" sound, fallback to
-  the system alarm, local Chicken / System setting).
+  vibration and sound at the end. Pick among four bundled royalty-free
+  chicken sounds, the system alarm, or any phone ringtone/alarm/notification
+  through the Android ringtone picker (local setting, preview button, clean
+  fallback if a picked sound disappears; no new permission).
 - **Local adjustments**: enter the observed time (mm:ss) to store a factor per
   combination, "Reset to model" button and management of saved adjustments.
 - **Recipes**: 10 local recipe cards (soft-boiled, medium, hard, cold start,
@@ -49,6 +51,7 @@ app/src/main/java/ch/cluf/boilmyegg/
 ├── core/RecipeCatalog.kt        static recipe catalog (string resources)
 ├── data/CookingAdjustmentStore.kt  local storage for adjustments
 ├── data/FinishSoundStore.kt     local finish-sound preference
+├── data/FinishSoundPlayer.kt    raw/ringtone playback with fallback
 ├── location/AltitudeProvider.kt native LocationManager (no Play Services)
 ├── timer/                       foreground service, state, notifications
 └── ui/                          main screen, Recipes screen, localized labels
