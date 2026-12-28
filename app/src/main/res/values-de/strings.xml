@@ -1,0 +1,203 @@
+<resources>
+    <string name="app_name">Boil My Egg</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_running">Timer läuft</string>
+    <string name="notification_channel_done">Timer abgelaufen</string>
+    <string name="notification_running_text">Kochen läuft</string>
+    <string name="notification_done_title">Fertig!</string>
+    <string name="notification_cancel">Abbrechen</string>
+
+    <!-- Main screen -->
+    <string name="screen_subtitle">Eier-Timer angepasst an die Höhe</string>
+    <string name="recipes_title">Rezepte</string>
+    <string name="altitude_title">Höhe</string>
+    <string name="altitude_input_label">Höhe (m)</string>
+    <string name="detect_button">Erkennen</string>
+    <string name="boiling_point_format">Siedepunkt von Wasser: %1$.1f °C</string>
+    <string name="altitude_invalid_feedback">Ungültige Höhe: 0 m wird verwendet.</string>
+    <string name="altitude_clamped_feedback">Höhe auf %1$d m begrenzt (Bereich −500 bis 5000 m).</string>
+    <string name="altitude_searching">Standort wird ermittelt…</string>
+    <string name="altitude_gps_clamped">GPS-Höhe auf %1$d m begrenzt (Bereich −500 bis 5000 m).</string>
+    <string name="altitude_detected">Erkannte Höhe: %1$d m</string>
+    <string name="altitude_unavailable">Standort nicht verfügbar: Höhe bitte manuell eingeben.</string>
+    <string name="altitude_permission_denied">Standortzugriff verweigert: Höhe bitte manuell eingeben.</string>
+
+    <!-- Settings -->
+    <string name="section_doneness">Garstufe</string>
+    <string name="section_size">Größe</string>
+    <string name="section_egg_temperature">Eitemperatur</string>
+    <string name="section_start_mode">Start</string>
+    <string name="section_plate">Kochfeld</string>
+    <string name="section_egg_count">Eier</string>
+    <string name="section_finish_sound">Endsignal</string>
+    <string name="reset_settings_button">Einstellungen zurücksetzen</string>
+    <string name="cold_water_help">Kaltes Wasser: Eier vor dem Einschalten in den Topf geben, der Timer startet mit dem Einschalten. Kalibriert für: Glaskeramik-Kochfeld auf höchster Stufe, kleiner Topf, Wasser bedeckt die Eier gerade eben. Geschätzte Kochfeld-Faktoren: Induktion ×0,85 · Glaskeramik ×1,00 · Gas ×1,05.</string>
+    <string name="boiling_water_help">Kochendes Wasser: Eieranzahl und Kochfeld ändern die Garzeit nicht.</string>
+    <string name="safety_note_main">Wenig gegarte Eier (weichgekocht, wachsweich, pochiert) werden empfindlichen Personen nicht empfohlen: Schwangere, Kleinkinder, ältere oder immungeschwächte Menschen (Empfehlung Santé publique France / BAG).</string>
+
+    <!-- Timer labels and actions -->
+    <string name="timer_label_base">%1$s (%2$s)</string>
+    <string name="timer_label_cold">%1$s (%2$s) · kaltes Wasser · %3$s · %4$s</string>
+    <string name="timer_estimated">Geschätzte Zeit</string>
+    <string name="timer_adjusted_factor">angepasst ×%1$.2f</string>
+    <string name="reset_to_model">Auf Modell zurücksetzen</string>
+    <string name="start_button">Starten</string>
+    <string name="adjust_button">Anpassen</string>
+    <string name="my_adjustments_button">Meine Anpassungen (%1$d)</string>
+    <string name="new_timer_button">Neuer Timer</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_clear_all">Alle löschen</string>
+    <string name="action_delete">Löschen</string>
+
+    <!-- Adjust dialog -->
+    <string name="adjust_dialog_title">Zeit anpassen</string>
+    <string name="adjust_model_summary">%1$s — Modell: %2$s</string>
+    <string name="adjust_input_label">Beobachtete Zeit (mm:ss)</string>
+    <string name="adjust_factor_hint">Faktor begrenzt zwischen ×0,50 und ×2,00. Die Eingabe der Modellzeit entfernt die Anpassung.</string>
+    <string name="adjust_error_format">Erwartetes Format: mm:ss (z. B. 8:30)</string>
+
+    <!-- Adjustments dialog -->
+    <string name="adjustments_dialog_title">Meine Anpassungen</string>
+    <string name="adjustments_empty">Keine Anpassungen gespeichert.</string>
+    <string name="adjustments_altitude_header">Zeiten auf aktueller Höhe (%1$d m):</string>
+    <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
+    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <plurals name="egg_count">
+        <item quantity="one">%1$d Ei</item>
+        <item quantity="other">%1$d Eier</item>
+    </plurals>
+
+    <!-- Enum labels -->
+    <string name="doneness_soft">Weichgekocht</string>
+    <string name="doneness_medium">Wachsweich</string>
+    <string name="doneness_hard">Hartgekocht</string>
+    <string name="egg_size_s">S</string>
+    <string name="egg_size_m">M</string>
+    <string name="egg_size_l">L</string>
+    <string name="start_temp_fridge">Kühlschrank</string>
+    <string name="start_temp_room">Zimmerwarm</string>
+    <string name="water_mode_boiling">Kochendes Wasser</string>
+    <string name="water_mode_cold">Kaltes Wasser</string>
+    <string name="water_mode_boiling_inline">kochendes Wasser</string>
+    <string name="water_mode_cold_inline">kaltes Wasser</string>
+    <string name="plate_vitro">Glaskeramik</string>
+    <string name="plate_induction">Induktion</string>
+    <string name="plate_gas">Gas</string>
+    <string name="finish_sound_chicken">Huhn</string>
+    <string name="finish_sound_system">System</string>
+
+    <!-- About screen -->
+    <string name="about_button">Über</string>
+    <string name="about_back">← Zurück</string>
+    <string name="about_title">Über</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_license_title">Lizenz</string>
+    <string name="about_license_name">GNU Affero General Public License v3.0 (AGPL-3.0)</string>
+    <string name="about_license_summary">Freie Software: Sie dürfen sie im Rahmen der Lizenz verwenden, untersuchen, verändern und weiterverbreiten.</string>
+    <string name="about_license_link">Lizenz lesen (LICENSE)</string>
+    <string name="about_links_title">Links</string>
+    <string name="about_repo_link">GitHub-Repository</string>
+    <string name="about_readme_link">README</string>
+    <string name="about_credits_title">Credits</string>
+    <string name="about_credit_sound">Endsignal „Huhn“: „Chickens demanding food.ogg“ von alys (PDSounds.org), gemeinfrei.</string>
+    <string name="about_credit_sound_link">Klangquelle (Wikimedia Commons)</string>
+    <string name="about_credit_model">Garmodell: französische Skala 3/6/9 min (Les œufs / CNPO), barometrische Formel der Standardatmosphäre, Antoine-Gleichung (NIST) und Kochführer für große Höhen (NMSU Extension, USDA FSIS).</string>
+    <string name="about_credit_model_link">Dokumentation des Modells und Quellen</string>
+    <string name="about_credits_doc_link">Credits und Lizenzen</string>
+
+    <!-- Recipes screen -->
+    <string name="recipes_back">← Zurück</string>
+    <string name="recipes_subtitle">Lokale Rezepte (keine Bilder, kein Netzwerk). Richtwerte für ein Ei der Größe M; Timer berechnet auf der aktuellen Höhe (%1$d m).</string>
+    <string name="recipes_safety_note">Erinnerung an die Lebensmittelsicherheit: Wenig gegarte Eier (weichgekocht, wachsweich, pochiert, perfektes Ei, Onsen Tamago) werden empfindlichen Personen nicht empfohlen: Schwangere, Kleinkinder, ältere oder immungeschwächte Menschen (Santé publique France / BAG).</string>
+    <string name="recipe_equipment">Ausrüstung: %1$s</string>
+    <string name="recipe_safety_short">Wenig gegartes Ei: nicht empfohlen für empfindliche Personen (Schwangere, Kleinkinder, ältere oder immungeschwächte Menschen).</string>
+    <string name="recipe_start_timer">Timer starten</string>
+    <string name="recipe_start_timer_fixed">Timer starten (%1$d min)</string>
+    <string name="recipe_timer_label">%1$s (M, %2$s)</string>
+
+    <!-- Recipe catalog: soft-boiled -->
+    <string name="recipe_soft_boiled_title">Weichgekochtes Ei + Brotstreifen</string>
+    <string name="recipe_soft_boiled_time">3 min</string>
+    <string name="recipe_soft_boiled_step_1">Wasser in einem Topf zum Kochen bringen.</string>
+    <string name="recipe_soft_boiled_step_2">Das Ei (Größe M, zimmerwarm) vorsichtig hineingleiten lassen.</string>
+    <string name="recipe_soft_boiled_step_3">3 min ab dem erneuten Aufkochen zählen.</string>
+    <string name="recipe_soft_boiled_step_4">Sofort mit gebutterten Brotstreifen servieren.</string>
+    <string name="recipe_soft_boiled_equipment">Topf, Löffel</string>
+
+    <!-- Recipe catalog: medium-boiled -->
+    <string name="recipe_medium_boiled_title">Wachsweiches Ei</string>
+    <string name="recipe_medium_boiled_time">6 min + Eisbad</string>
+    <string name="recipe_medium_boiled_step_1">Das Ei (M, zimmerwarm) in kochendes Wasser legen.</string>
+    <string name="recipe_medium_boiled_step_2">6 min ab dem erneuten Aufkochen garen.</string>
+    <string name="recipe_medium_boiled_step_3">Sofort in ein Eisbad geben, um das Garen zu stoppen.</string>
+    <string name="recipe_medium_boiled_step_4">Unter einem dünnen Wasserstrahl vorsichtig pellen.</string>
+    <string name="recipe_equipment_pot_bowl_ice">Topf, Schüssel und Eiswürfel</string>
+
+    <!-- Recipe catalog: hard-boiled -->
+    <string name="recipe_hard_boiled_title">Hartgekochtes Ei</string>
+    <string name="recipe_hard_boiled_time">9 min + 15 min Eisbad</string>
+    <string name="recipe_hard_boiled_step_1">Das Ei (M, zimmerwarm) in kochendes Wasser legen.</string>
+    <string name="recipe_hard_boiled_step_2">9 min ab dem erneuten Aufkochen garen.</string>
+    <string name="recipe_hard_boiled_step_3">15 min im Eisbad abkühlen, damit es sich leichter pellen lässt.</string>
+
+    <!-- Recipe catalog: medium-boiled cold start -->
+    <string name="recipe_medium_boiled_cold_start_title">Wachsweiches Ei – Kaltstart (Hausmethode)</string>
+    <string name="recipe_medium_boiled_cold_start_time">8 min (1 Ei) · 8 min 30 (2 Eier)</string>
+    <string name="recipe_medium_boiled_cold_start_step_1">Das Ei (M, zimmerwarm) in einen kleinen Topf geben und gerade so viel kaltes Wasser zugießen, dass es bedeckt ist.</string>
+    <string name="recipe_medium_boiled_cold_start_step_2">Das Glaskeramik-Kochfeld auf höchste Stufe stellen und einschalten.</string>
+    <string name="recipe_medium_boiled_cold_start_step_3">Ab dem Einschalten 8 min zählen für 1 Ei (8 min 30 für 2 Eier).</string>
+    <string name="recipe_medium_boiled_cold_start_step_4">Vorsichtig pellen und sofort servieren.</string>
+    <string name="recipe_medium_boiled_cold_start_equipment">Glaskeramik-Kochfeld, kleiner Topf (Messbedingungen bei 172 m)</string>
+
+    <!-- Recipe catalog: poached -->
+    <string name="recipe_poached_title">Pochiertes Ei</string>
+    <string name="recipe_poached_time">~4 min</string>
+    <string name="recipe_poached_step_1">Das Wasser bei 82–88 °C knapp unter dem Siedepunkt halten (Essig optional).</string>
+    <string name="recipe_poached_step_2">Das Ei in eine kleine Form aufschlagen und vorsichtig ins Wasser gleiten lassen.</string>
+    <string name="recipe_poached_step_3">Etwa 4 min garen.</string>
+    <string name="recipe_poached_step_4">Auf einem feinen Sieb abtropfen lassen.</string>
+    <string name="recipe_poached_equipment">Thermometer (82–88 °C), feines Sieb</string>
+
+    <!-- Recipe catalog: scrambled (French style) -->
+    <string name="recipe_scrambled_french_title">Rührei nach französischer Art</string>
+    <string name="recipe_scrambled_french_time">5–10 min</string>
+    <string name="recipe_scrambled_french_step_1">Butter bei schwacher Hitze schmelzen.</string>
+    <string name="recipe_scrambled_french_step_2">Die verquirlten Eier hineingeben und ständig rühren.</string>
+    <string name="recipe_scrambled_french_step_3">Vom Herd nehmen, solange es noch cremig ist (5 bis 10 min je nach Konsistenz).</string>
+    <string name="recipe_scrambled_french_equipment">Topf mit dickem Boden oder Pfanne, Spatel</string>
+
+    <!-- Recipe catalog: baked eggs (oeufs cocotte) -->
+    <string name="recipe_oeufs_cocotte_title">Eier im Ramequin (Œufs cocotte)</string>
+    <string name="recipe_oeufs_cocotte_time">8–12 min</string>
+    <string name="recipe_oeufs_cocotte_step_1">Den Backofen auf 180 °C vorheizen und kleine Ramequins buttern.</string>
+    <string name="recipe_oeufs_cocotte_step_2">Je ein Ei in ein Ramequin aufschlagen, salzen und pfeffern.</string>
+    <string name="recipe_oeufs_cocotte_step_3">Die abgedeckten Ramequins in ein Wasserbad stellen und 8 bis 12 min backen.</string>
+    <string name="recipe_oeufs_cocotte_equipment">Backofen 180 °C, Ramequins, Wasserbad</string>
+
+    <!-- Recipe catalog: perfect egg -->
+    <string name="recipe_oeuf_parfait_title">Perfektes Ei</string>
+    <string name="recipe_oeuf_parfait_time">45 min bis 1 Std. 30</string>
+    <string name="recipe_oeuf_parfait_step_1">Das Wasserbad auf 63–65 °C einstellen (Thermometer oder Immersionszirkulator erforderlich).</string>
+    <string name="recipe_oeuf_parfait_step_2">Die Eier hineingeben und je nach gewünschter Konsistenz 45 min bis 1 Std. 30 garen.</string>
+    <string name="recipe_oeuf_parfait_step_3">Abkühlen lassen, dann vorsichtig auf den Teller schlagen.</string>
+    <string name="recipe_oeuf_parfait_equipment">Immersionszirkulator oder Thermometer erforderlich</string>
+
+    <!-- Recipe catalog: onsen tamago -->
+    <string name="recipe_onsen_tamago_title">Onsen Tamago</string>
+    <string name="recipe_onsen_tamago_time">~30 min</string>
+    <string name="recipe_onsen_tamago_step_1">Das Wasser zwischen 65 und 68 °C halten (Thermometer).</string>
+    <string name="recipe_onsen_tamago_step_2">Die Eier hineingeben und etwa 30 min garen.</string>
+    <string name="recipe_onsen_tamago_step_3">Unter kaltem Wasser abkühlen und vorsichtig aufschlagen.</string>
+    <string name="recipe_onsen_tamago_equipment">Thermometer</string>
+
+    <!-- Recipe catalog: ajitsuke tamago -->
+    <string name="recipe_ajitsuke_tamago_title">Ajitsuke Tamago (Ramen)</string>
+    <string name="recipe_ajitsuke_tamago_time">6–7 min + 4–12 h Marinade im Kühlschrank</string>
+    <string name="recipe_ajitsuke_tamago_step_1">Die Eier 6 bis 7 min in kochendem Wasser garen, dann abkühlen und pellen.</string>
+    <string name="recipe_ajitsuke_tamago_step_2">Eine Marinade zubereiten (Sojasauce, Mirin, Wasser oder Dashi) und die Eier hineinlegen.</string>
+    <string name="recipe_ajitsuke_tamago_step_3">4 bis 12 h im Kühlschrank marinieren, dann abtropfen lassen und halbieren.</string>
+    <string name="recipe_ajitsuke_tamago_equipment">Luftdichte Dose, Kühlschrank</string>
+</resources>
