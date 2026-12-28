@@ -87,7 +87,13 @@
     <string name="plate_induction">Induction</string>
     <string name="plate_gas">Gaz</string>
     <string name="finish_sound_chicken">Poulet</string>
+    <string name="finish_sound_hen">Poule</string>
+    <string name="finish_sound_rooster">Coq</string>
+    <string name="finish_sound_hens">Poules</string>
+    <string name="finish_sound_phone">Téléphone</string>
     <string name="finish_sound_system">Système</string>
+    <string name="finish_sound_choose">Choisir…</string>
+    <string name="finish_sound_preview">Écouter</string>
 
     <!-- About screen -->
     <string name="about_button">À propos</string>
