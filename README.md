@@ -33,9 +33,9 @@ when you tap "Detect"; without permission, altitude can be entered manually.
 - **Food safety**: reminder that undercooked eggs are not advised for
   vulnerable people (pregnant women, young children, elderly or
   immunocompromised people).
-- **Languages**: French (default) and English; follows the Android system
-  language and per-app language preference (Android 13+). See
-  [`docs/i18n.md`](docs/i18n.md) to add a language.
+- **Languages**: French (default), English, German, Italian and Spanish;
+  follows the Android system language and per-app language preference
+  (Android 13+). See [`docs/i18n.md`](docs/i18n.md) to add a language.
 
 ## Architecture
 

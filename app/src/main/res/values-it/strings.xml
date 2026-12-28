@@ -1,0 +1,203 @@
+<resources>
+    <string name="app_name">Boil My Egg</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_running">Timer in corso</string>
+    <string name="notification_channel_done">Timer terminato</string>
+    <string name="notification_running_text">Cottura in corso</string>
+    <string name="notification_done_title">È pronto!</string>
+    <string name="notification_cancel">Annulla</string>
+
+    <!-- Main screen -->
+    <string name="screen_subtitle">Timer per le uova calibrato sull\'altitudine</string>
+    <string name="recipes_title">Ricette</string>
+    <string name="altitude_title">Altitudine</string>
+    <string name="altitude_input_label">Altitudine (m)</string>
+    <string name="detect_button">Rileva</string>
+    <string name="boiling_point_format">Ebollizione dell\'acqua: %1$.1f °C</string>
+    <string name="altitude_invalid_feedback">Altitudine non valida: uso 0 m.</string>
+    <string name="altitude_clamped_feedback">Altitudine limitata a %1$d m (intervallo −500–5000 m).</string>
+    <string name="altitude_searching">Ricerca della posizione…</string>
+    <string name="altitude_gps_clamped">Altitudine GPS limitata a %1$d m (intervallo −500–5000 m).</string>
+    <string name="altitude_detected">Altitudine rilevata: %1$d m</string>
+    <string name="altitude_unavailable">Posizione non disponibile: inserisci l\'altitudine manualmente.</string>
+    <string name="altitude_permission_denied">Accesso alla posizione negato: inserisci l\'altitudine manualmente.</string>
+
+    <!-- Settings -->
+    <string name="section_doneness">Cottura</string>
+    <string name="section_size">Taglia</string>
+    <string name="section_egg_temperature">Temperatura dell\'uovo</string>
+    <string name="section_start_mode">Partenza</string>
+    <string name="section_plate">Piano cottura</string>
+    <string name="section_egg_count">Uova</string>
+    <string name="section_finish_sound">Suono di fine</string>
+    <string name="reset_settings_button">Reimposta le impostazioni</string>
+    <string name="cold_water_help">Acqua fredda: uova immerse prima dell\'accensione, conteggio dall\'accensione. Calibrato su: piano in vetroceramica al massimo, pentolino piccolo, acqua giusto a coprire. Fattori stimati del piano: induzione ×0,85 · vetroceramica ×1,00 · gas ×1,05.</string>
+    <string name="boiling_water_help">Acqua bollente: il numero di uova e il tipo di piano non cambiano il tempo.</string>
+    <string name="safety_note_main">Uova poco cotte (alla coque, morbide, in camicia) sconsigliate alle persone fragili: donne in gravidanza, bambini piccoli, anziani o immunodepressi (raccomandazione Santé publique France / UFSP).</string>
+
+    <!-- Timer labels and actions -->
+    <string name="timer_label_base">%1$s (%2$s)</string>
+    <string name="timer_label_cold">%1$s (%2$s) · acqua fredda · %3$s · %4$s</string>
+    <string name="timer_estimated">Tempo stimato</string>
+    <string name="timer_adjusted_factor">regolato ×%1$.2f</string>
+    <string name="reset_to_model">Torna al modello</string>
+    <string name="start_button">Avvia</string>
+    <string name="adjust_button">Regola</string>
+    <string name="my_adjustments_button">Le mie regolazioni (%1$d)</string>
+    <string name="new_timer_button">Nuovo timer</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_save">Salva</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_clear_all">Cancella tutto</string>
+    <string name="action_delete">Elimina</string>
+
+    <!-- Adjust dialog -->
+    <string name="adjust_dialog_title">Regola il tempo</string>
+    <string name="adjust_model_summary">%1$s — modello: %2$s</string>
+    <string name="adjust_input_label">Tempo osservato (mm:ss)</string>
+    <string name="adjust_factor_hint">Fattore limitato tra ×0,50 e ×2,00. Inserire il tempo del modello rimuove la regolazione.</string>
+    <string name="adjust_error_format">Formato previsto: mm:ss (es. 8:30)</string>
+
+    <!-- Adjustments dialog -->
+    <string name="adjustments_dialog_title">Le mie regolazioni</string>
+    <string name="adjustments_empty">Nessuna regolazione salvata.</string>
+    <string name="adjustments_altitude_header">Tempi all\'altitudine attuale (%1$d m):</string>
+    <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
+    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <plurals name="egg_count">
+        <item quantity="one">%1$d uovo</item>
+        <item quantity="other">%1$d uova</item>
+    </plurals>
+
+    <!-- Enum labels -->
+    <string name="doneness_soft">Alla coque</string>
+    <string name="doneness_medium">Morbido</string>
+    <string name="doneness_hard">Sodo</string>
+    <string name="egg_size_s">S</string>
+    <string name="egg_size_m">M</string>
+    <string name="egg_size_l">L</string>
+    <string name="start_temp_fridge">Frigo</string>
+    <string name="start_temp_room">Ambiente</string>
+    <string name="water_mode_boiling">Acqua bollente</string>
+    <string name="water_mode_cold">Acqua fredda</string>
+    <string name="water_mode_boiling_inline">acqua bollente</string>
+    <string name="water_mode_cold_inline">acqua fredda</string>
+    <string name="plate_vitro">Vetroceramica</string>
+    <string name="plate_induction">Induzione</string>
+    <string name="plate_gas">Gas</string>
+    <string name="finish_sound_chicken">Gallina</string>
+    <string name="finish_sound_system">Sistema</string>
+
+    <!-- About screen -->
+    <string name="about_button">Informazioni</string>
+    <string name="about_back">← Indietro</string>
+    <string name="about_title">Informazioni</string>
+    <string name="about_version">Versione %1$s</string>
+    <string name="about_license_title">Licenza</string>
+    <string name="about_license_name">GNU Affero General Public License v3.0 (AGPL-3.0)</string>
+    <string name="about_license_summary">Software libero: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle condizioni della licenza.</string>
+    <string name="about_license_link">Leggi la licenza (LICENSE)</string>
+    <string name="about_links_title">Link</string>
+    <string name="about_repo_link">Repository GitHub</string>
+    <string name="about_readme_link">README</string>
+    <string name="about_credits_title">Crediti</string>
+    <string name="about_credit_sound">Suono di fine “gallina”: “Chickens demanding food.ogg” di alys (PDSounds.org), di pubblico dominio.</string>
+    <string name="about_credit_sound_link">Fonte del suono (Wikimedia Commons)</string>
+    <string name="about_credit_model">Modello di cottura: scala francese 3/6/9 min (Les œufs / CNPO), formula barometrica dell\'atmosfera standard, equazione di Antoine (NIST) e guide alla cucina in quota (NMSU Extension, USDA FSIS).</string>
+    <string name="about_credit_model_link">Documentazione del modello e fonti</string>
+    <string name="about_credits_doc_link">Crediti e licenze</string>
+
+    <!-- Recipes screen -->
+    <string name="recipes_back">← Indietro</string>
+    <string name="recipes_subtitle">Ricette locali (nessuna immagine, nessuna rete). Tempi indicativi per un uovo M; timer calcolati all\'altitudine attuale (%1$d m).</string>
+    <string name="recipes_safety_note">Promemoria sicurezza alimentare: le uova poco cotte (alla coque, morbide, in camicia, uovo perfetto, onsen tamago) sono sconsigliate alle persone fragili: donne in gravidanza, bambini piccoli, anziani o immunodepressi (Santé publique France / UFSP).</string>
+    <string name="recipe_equipment">Attrezzatura: %1$s</string>
+    <string name="recipe_safety_short">Uovo poco cotto: sconsigliato alle persone fragili (donne in gravidanza, bambini piccoli, anziani o immunodepressi).</string>
+    <string name="recipe_start_timer">Avvia il timer</string>
+    <string name="recipe_start_timer_fixed">Avvia il timer (%1$d min)</string>
+    <string name="recipe_timer_label">%1$s (M, %2$s)</string>
+
+    <!-- Recipe catalog: soft-boiled -->
+    <string name="recipe_soft_boiled_title">Uovo alla coque + striscioline di pane</string>
+    <string name="recipe_soft_boiled_time">3 min</string>
+    <string name="recipe_soft_boiled_step_1">Porta l\'acqua a ebollizione in un pentolino.</string>
+    <string name="recipe_soft_boiled_step_2">Immergi delicatamente l\'uovo (taglia M, a temperatura ambiente).</string>
+    <string name="recipe_soft_boiled_step_3">Conta 3 min dalla ripresa dell\'ebollizione.</string>
+    <string name="recipe_soft_boiled_step_4">Servi subito con striscioline di pane imburrate.</string>
+    <string name="recipe_soft_boiled_equipment">Pentolino, cucchiaio</string>
+
+    <!-- Recipe catalog: medium-boiled -->
+    <string name="recipe_medium_boiled_title">Uovo morbido</string>
+    <string name="recipe_medium_boiled_time">6 min + bagno di ghiaccio</string>
+    <string name="recipe_medium_boiled_step_1">Immergi l\'uovo (M, a temperatura ambiente) nell\'acqua bollente.</string>
+    <string name="recipe_medium_boiled_step_2">Cuoci 6 min dalla ripresa dell\'ebollizione.</string>
+    <string name="recipe_medium_boiled_step_3">Trasferisci subito in un bagno di ghiaccio per fermare la cottura.</string>
+    <string name="recipe_medium_boiled_step_4">Sguscia delicatamente sotto un filo d\'acqua.</string>
+    <string name="recipe_equipment_pot_bowl_ice">Pentolino, ciotola e cubetti di ghiaccio</string>
+
+    <!-- Recipe catalog: hard-boiled -->
+    <string name="recipe_hard_boiled_title">Uovo sodo</string>
+    <string name="recipe_hard_boiled_time">9 min + 15 min in bagno di ghiaccio</string>
+    <string name="recipe_hard_boiled_step_1">Immergi l\'uovo (M, a temperatura ambiente) nell\'acqua bollente.</string>
+    <string name="recipe_hard_boiled_step_2">Cuoci 9 min dalla ripresa dell\'ebollizione.</string>
+    <string name="recipe_hard_boiled_step_3">Raffredda 15 min in un bagno di ghiaccio per sgusciarlo più facilmente.</string>
+
+    <!-- Recipe catalog: medium-boiled cold start -->
+    <string name="recipe_medium_boiled_cold_start_title">Uovo morbido – partenza ad acqua fredda (metodo di casa)</string>
+    <string name="recipe_medium_boiled_cold_start_time">8 min (1 uovo) · 8 min 30 (2 uova)</string>
+    <string name="recipe_medium_boiled_cold_start_step_1">Metti l\'uovo (M, a temperatura ambiente) in un pentolino piccolo con appena tanta acqua fredda da coprirlo.</string>
+    <string name="recipe_medium_boiled_cold_start_step_2">Metti il piano in vetroceramica al massimo e accendi.</string>
+    <string name="recipe_medium_boiled_cold_start_step_3">Conta 8 min dall\'accensione per 1 uovo (8 min 30 per 2 uova).</string>
+    <string name="recipe_medium_boiled_cold_start_step_4">Sguscia delicatamente e servi subito.</string>
+    <string name="recipe_medium_boiled_cold_start_equipment">Piano in vetroceramica, pentolino piccolo (condizioni della misura a 172 m)</string>
+
+    <!-- Recipe catalog: poached -->
+    <string name="recipe_poached_title">Uovo in camicia</string>
+    <string name="recipe_poached_time">~4 min</string>
+    <string name="recipe_poached_step_1">Mantieni l\'acqua a 82–88 °C, in leggero fremito (aceto facoltativo).</string>
+    <string name="recipe_poached_step_2">Rompi l\'uovo in una cocottina e fallo scivolare delicatamente nell\'acqua.</string>
+    <string name="recipe_poached_step_3">Cuoci circa 4 min.</string>
+    <string name="recipe_poached_step_4">Scola su un colino a maglia fine.</string>
+    <string name="recipe_poached_equipment">Termometro (82–88 °C), colino a maglia fine</string>
+
+    <!-- Recipe catalog: scrambled (French style) -->
+    <string name="recipe_scrambled_french_title">Uova strapazzate alla francese</string>
+    <string name="recipe_scrambled_french_time">5–10 min</string>
+    <string name="recipe_scrambled_french_step_1">Sciogli il burro a fuoco basso.</string>
+    <string name="recipe_scrambled_french_step_2">Versa le uova sbattute e mescola senza sosta.</string>
+    <string name="recipe_scrambled_french_step_3">Togli dal fuoco ancora cremose (5–10 min secondo la consistenza).</string>
+    <string name="recipe_scrambled_french_equipment">Pentolino a fondo spesso o padella, spatola</string>
+
+    <!-- Recipe catalog: baked eggs (oeufs cocotte) -->
+    <string name="recipe_oeufs_cocotte_title">Uova in cocotte</string>
+    <string name="recipe_oeufs_cocotte_time">8–12 min</string>
+    <string name="recipe_oeufs_cocotte_step_1">Preriscalda il forno a 180 °C e imburra piccole cocotte.</string>
+    <string name="recipe_oeufs_cocotte_step_2">Rompi un uovo in ogni cocotte, sala e pepa.</string>
+    <string name="recipe_oeufs_cocotte_step_3">Metti le cocotte coperte a bagnomaria e inforna 8–12 min.</string>
+    <string name="recipe_oeufs_cocotte_equipment">Forno a 180 °C, cocotte, bagnomaria</string>
+
+    <!-- Recipe catalog: perfect egg -->
+    <string name="recipe_oeuf_parfait_title">Uovo perfetto</string>
+    <string name="recipe_oeuf_parfait_time">45 min – 1 h 30</string>
+    <string name="recipe_oeuf_parfait_step_1">Imposta il bagno d\'acqua a 63–65 °C (termometro o circolatore termostatico obbligatorio).</string>
+    <string name="recipe_oeuf_parfait_step_2">Immergi le uova e cuoci 45 min – 1 h 30 secondo la consistenza desiderata.</string>
+    <string name="recipe_oeuf_parfait_step_3">Raffredda e rompi delicatamente nel piatto.</string>
+    <string name="recipe_oeuf_parfait_equipment">Circolatore termostatico o termometro obbligatorio</string>
+
+    <!-- Recipe catalog: onsen tamago -->
+    <string name="recipe_onsen_tamago_title">Onsen tamago</string>
+    <string name="recipe_onsen_tamago_time">~30 min</string>
+    <string name="recipe_onsen_tamago_step_1">Mantieni l\'acqua tra 65 e 68 °C (termometro).</string>
+    <string name="recipe_onsen_tamago_step_2">Immergi le uova e cuoci circa 30 min.</string>
+    <string name="recipe_onsen_tamago_step_3">Raffredda sotto l\'acqua fredda e rompi delicatamente.</string>
+    <string name="recipe_onsen_tamago_equipment">Termometro</string>
+
+    <!-- Recipe catalog: ajitsuke tamago -->
+    <string name="recipe_ajitsuke_tamago_title">Ajitsuke tamago (ramen)</string>
+    <string name="recipe_ajitsuke_tamago_time">6–7 min + marinatura 4–12 h in frigo</string>
+    <string name="recipe_ajitsuke_tamago_step_1">Cuoci le uova 6–7 min in acqua bollente, poi raffreddale e sgusciale.</string>
+    <string name="recipe_ajitsuke_tamago_step_2">Prepara una marinata (salsa di soia, mirin, acqua o dashi) e immergici le uova.</string>
+    <string name="recipe_ajitsuke_tamago_step_3">Lascia marinare 4–12 h in frigorifero, poi scola e taglia a metà.</string>
+    <string name="recipe_ajitsuke_tamago_equipment">Contenitore ermetico, frigorifero</string>
+</resources>

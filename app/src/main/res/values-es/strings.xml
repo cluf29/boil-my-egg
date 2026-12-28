@@ -1,0 +1,203 @@
+<resources>
+    <string name="app_name">Boil My Egg</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_running">Temporizador en curso</string>
+    <string name="notification_channel_done">Temporizador terminado</string>
+    <string name="notification_running_text">Cocción en curso</string>
+    <string name="notification_done_title">¡Listo!</string>
+    <string name="notification_cancel">Cancelar</string>
+
+    <!-- Main screen -->
+    <string name="screen_subtitle">Temporizador de huevos ajustado a la altitud</string>
+    <string name="recipes_title">Recetas</string>
+    <string name="altitude_title">Altitud</string>
+    <string name="altitude_input_label">Altitud (m)</string>
+    <string name="detect_button">Detectar</string>
+    <string name="boiling_point_format">Ebullición del agua: %1$.1f °C</string>
+    <string name="altitude_invalid_feedback">Altitud no válida: se usa 0 m.</string>
+    <string name="altitude_clamped_feedback">Altitud limitada a %1$d m (rango −500 a 5000 m).</string>
+    <string name="altitude_searching">Buscando la ubicación…</string>
+    <string name="altitude_gps_clamped">Altitud GPS limitada a %1$d m (rango −500 a 5000 m).</string>
+    <string name="altitude_detected">Altitud detectada: %1$d m</string>
+    <string name="altitude_unavailable">Ubicación no disponible: introduce la altitud manualmente.</string>
+    <string name="altitude_permission_denied">Permiso de ubicación denegado: introduce la altitud manualmente.</string>
+
+    <!-- Settings -->
+    <string name="section_doneness">Cocción</string>
+    <string name="section_size">Tamaño</string>
+    <string name="section_egg_temperature">Temperatura del huevo</string>
+    <string name="section_start_mode">Inicio</string>
+    <string name="section_plate">Placa</string>
+    <string name="section_egg_count">Huevos</string>
+    <string name="section_finish_sound">Sonido final</string>
+    <string name="reset_settings_button">Restablecer ajustes</string>
+    <string name="cold_water_help">Agua fría: huevos colocados antes de encender, cuenta desde el encendido. Calibrado con: placa vitrocerámica al máximo, cacerola pequeña, agua justo para cubrir. Factores estimados de la placa: inducción ×0,85 · vitrocerámica ×1,00 · gas ×1,05.</string>
+    <string name="boiling_water_help">Agua hirviendo: el número de huevos y la placa no cambian el tiempo.</string>
+    <string name="safety_note_main">Huevos poco cocidos (pasados por agua, mollet, escalfados) desaconsejados para personas vulnerables: embarazadas, niños pequeños, personas mayores o inmunodeprimidas (recomendación Santé publique France / OFSP).</string>
+
+    <!-- Timer labels and actions -->
+    <string name="timer_label_base">%1$s (%2$s)</string>
+    <string name="timer_label_cold">%1$s (%2$s) · agua fría · %3$s · %4$s</string>
+    <string name="timer_estimated">Tiempo estimado</string>
+    <string name="timer_adjusted_factor">ajustado ×%1$.2f</string>
+    <string name="reset_to_model">Volver al modelo</string>
+    <string name="start_button">Iniciar</string>
+    <string name="adjust_button">Ajustar</string>
+    <string name="my_adjustments_button">Mis ajustes (%1$d)</string>
+    <string name="new_timer_button">Nuevo temporizador</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_clear_all">Borrar todo</string>
+    <string name="action_delete">Eliminar</string>
+
+    <!-- Adjust dialog -->
+    <string name="adjust_dialog_title">Ajustar el tiempo</string>
+    <string name="adjust_model_summary">%1$s — modelo: %2$s</string>
+    <string name="adjust_input_label">Tiempo observado (mm:ss)</string>
+    <string name="adjust_factor_hint">Factor limitado entre ×0,50 y ×2,00. Introducir el tiempo del modelo elimina el ajuste.</string>
+    <string name="adjust_error_format">Formato esperado: mm:ss (p. ej. 8:30)</string>
+
+    <!-- Adjustments dialog -->
+    <string name="adjustments_dialog_title">Mis ajustes</string>
+    <string name="adjustments_empty">No hay ajustes guardados.</string>
+    <string name="adjustments_altitude_header">Tiempos a la altitud actual (%1$d m):</string>
+    <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
+    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <plurals name="egg_count">
+        <item quantity="one">%1$d huevo</item>
+        <item quantity="other">%1$d huevos</item>
+    </plurals>
+
+    <!-- Enum labels -->
+    <string name="doneness_soft">Pasado por agua</string>
+    <string name="doneness_medium">Mollet</string>
+    <string name="doneness_hard">Duro</string>
+    <string name="egg_size_s">S</string>
+    <string name="egg_size_m">M</string>
+    <string name="egg_size_l">L</string>
+    <string name="start_temp_fridge">Nevera</string>
+    <string name="start_temp_room">Ambiente</string>
+    <string name="water_mode_boiling">Agua hirviendo</string>
+    <string name="water_mode_cold">Agua fría</string>
+    <string name="water_mode_boiling_inline">agua hirviendo</string>
+    <string name="water_mode_cold_inline">agua fría</string>
+    <string name="plate_vitro">Vitrocerámica</string>
+    <string name="plate_induction">Inducción</string>
+    <string name="plate_gas">Gas</string>
+    <string name="finish_sound_chicken">Gallina</string>
+    <string name="finish_sound_system">Sistema</string>
+
+    <!-- About screen -->
+    <string name="about_button">Acerca de</string>
+    <string name="about_back">← Volver</string>
+    <string name="about_title">Acerca de</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_license_title">Licencia</string>
+    <string name="about_license_name">GNU Affero General Public License v3.0 (AGPL-3.0)</string>
+    <string name="about_license_summary">Software libre: puede usarlo, estudiarlo, modificarlo y redistribuirlo conforme a los términos de la licencia.</string>
+    <string name="about_license_link">Leer la licencia (LICENSE)</string>
+    <string name="about_links_title">Enlaces</string>
+    <string name="about_repo_link">Repositorio de GitHub</string>
+    <string name="about_readme_link">README</string>
+    <string name="about_credits_title">Créditos</string>
+    <string name="about_credit_sound">Sonido final “gallina”: “Chickens demanding food.ogg” de alys (PDSounds.org), dominio público.</string>
+    <string name="about_credit_sound_link">Fuente del sonido (Wikimedia Commons)</string>
+    <string name="about_credit_model">Modelo de cocción: escala francesa 3/6/9 min (Les œufs / CNPO), fórmula barométrica de la atmósfera estándar, ecuación de Antoine (NIST) y guías de cocina en altura (NMSU Extension, USDA FSIS).</string>
+    <string name="about_credit_model_link">Documentación del modelo y fuentes</string>
+    <string name="about_credits_doc_link">Créditos y licencias</string>
+
+    <!-- Recipes screen -->
+    <string name="recipes_back">← Volver</string>
+    <string name="recipes_subtitle">Recetas locales (sin imágenes, sin red). Tiempos orientativos para un huevo M; temporizadores calculados a la altitud actual (%1$d m).</string>
+    <string name="recipes_safety_note">Recordatorio de seguridad alimentaria: los huevos poco cocidos (pasados por agua, mollet, escalfados, huevo perfecto, onsen tamago) no se recomiendan a personas vulnerables: embarazadas, niños pequeños, personas mayores o inmunodeprimidas (Santé publique France / OFSP).</string>
+    <string name="recipe_equipment">Material: %1$s</string>
+    <string name="recipe_safety_short">Huevo poco cocido: no recomendado para personas vulnerables (embarazadas, niños pequeños, personas mayores o inmunodeprimidas).</string>
+    <string name="recipe_start_timer">Iniciar el temporizador</string>
+    <string name="recipe_start_timer_fixed">Iniciar el temporizador (%1$d min)</string>
+    <string name="recipe_timer_label">%1$s (M, %2$s)</string>
+
+    <!-- Recipe catalog: soft-boiled -->
+    <string name="recipe_soft_boiled_title">Huevo pasado por agua + tiras de pan</string>
+    <string name="recipe_soft_boiled_time">3 min</string>
+    <string name="recipe_soft_boiled_step_1">Lleva el agua a ebullición en una cacerola.</string>
+    <string name="recipe_soft_boiled_step_2">Introduce con cuidado el huevo (tamaño M, temperatura ambiente).</string>
+    <string name="recipe_soft_boiled_step_3">Cuenta 3 min desde que vuelva a hervir.</string>
+    <string name="recipe_soft_boiled_step_4">Sirve de inmediato con tiras de pan untadas de mantequilla.</string>
+    <string name="recipe_soft_boiled_equipment">Cacerola, cuchara</string>
+
+    <!-- Recipe catalog: medium-boiled -->
+    <string name="recipe_medium_boiled_title">Huevo mollet</string>
+    <string name="recipe_medium_boiled_time">6 min + baño de hielo</string>
+    <string name="recipe_medium_boiled_step_1">Introduce el huevo (M, temperatura ambiente) en agua hirviendo.</string>
+    <string name="recipe_medium_boiled_step_2">Cuece 6 min desde que vuelva a hervir.</string>
+    <string name="recipe_medium_boiled_step_3">Pásalo de inmediato a un baño de hielo para detener la cocción.</string>
+    <string name="recipe_medium_boiled_step_4">Pélalo con cuidado bajo un chorro de agua.</string>
+    <string name="recipe_equipment_pot_bowl_ice">Cacerola, bol y cubitos de hielo</string>
+
+    <!-- Recipe catalog: hard-boiled -->
+    <string name="recipe_hard_boiled_title">Huevo duro</string>
+    <string name="recipe_hard_boiled_time">9 min + 15 min en baño de hielo</string>
+    <string name="recipe_hard_boiled_step_1">Introduce el huevo (M, temperatura ambiente) en agua hirviendo.</string>
+    <string name="recipe_hard_boiled_step_2">Cuece 9 min desde que vuelva a hervir.</string>
+    <string name="recipe_hard_boiled_step_3">Enfría 15 min en un baño de hielo para que sea más fácil pelarlo.</string>
+
+    <!-- Recipe catalog: medium-boiled cold start -->
+    <string name="recipe_medium_boiled_cold_start_title">Huevo mollet – inicio en agua fría (método casero)</string>
+    <string name="recipe_medium_boiled_cold_start_time">8 min (1 huevo) · 8 min 30 (2 huevos)</string>
+    <string name="recipe_medium_boiled_cold_start_step_1">Coloca el huevo (M, temperatura ambiente) en una cacerola pequeña con agua fría justo hasta cubrirlo.</string>
+    <string name="recipe_medium_boiled_cold_start_step_2">Pon la placa vitrocerámica al máximo y enciende.</string>
+    <string name="recipe_medium_boiled_cold_start_step_3">Cuenta 8 min desde el encendido para 1 huevo (8 min 30 para 2 huevos).</string>
+    <string name="recipe_medium_boiled_cold_start_step_4">Pélalo con cuidado y sirve de inmediato.</string>
+    <string name="recipe_medium_boiled_cold_start_equipment">Placa vitrocerámica, cacerola pequeña (condiciones de la medición a 172 m)</string>
+
+    <!-- Recipe catalog: poached -->
+    <string name="recipe_poached_title">Huevo escalfado</string>
+    <string name="recipe_poached_time">~4 min</string>
+    <string name="recipe_poached_step_1">Mantén el agua a 82–88 °C, apenas temblorosa (vinagre opcional).</string>
+    <string name="recipe_poached_step_2">Casca el huevo en un recipiente pequeño y déjalo deslizar suavemente en el agua.</string>
+    <string name="recipe_poached_step_3">Cuece unos 4 min.</string>
+    <string name="recipe_poached_step_4">Escurre sobre un colador de malla fina.</string>
+    <string name="recipe_poached_equipment">Termómetro (82–88 °C), colador de malla fina</string>
+
+    <!-- Recipe catalog: scrambled (French style) -->
+    <string name="recipe_scrambled_french_title">Huevos revueltos a la francesa</string>
+    <string name="recipe_scrambled_french_time">5–10 min</string>
+    <string name="recipe_scrambled_french_step_1">Derrite mantequilla a fuego lento.</string>
+    <string name="recipe_scrambled_french_step_2">Vierte los huevos batidos y remueve sin parar.</string>
+    <string name="recipe_scrambled_french_step_3">Retira del fuego todavía cremosos (5 a 10 min según la textura).</string>
+    <string name="recipe_scrambled_french_equipment">Cacerola de fondo grueso o sartén, espátula</string>
+
+    <!-- Recipe catalog: baked eggs (oeufs cocotte) -->
+    <string name="recipe_oeufs_cocotte_title">Huevos cocotte</string>
+    <string name="recipe_oeufs_cocotte_time">8–12 min</string>
+    <string name="recipe_oeufs_cocotte_step_1">Precalienta el horno a 180 °C y engrasa con mantequilla unos ramequines pequeños.</string>
+    <string name="recipe_oeufs_cocotte_step_2">Casca un huevo en cada ramequín, sala y pimienta.</string>
+    <string name="recipe_oeufs_cocotte_step_3">Coloca los ramequines tapados al baño María y hornea de 8 a 12 min.</string>
+    <string name="recipe_oeufs_cocotte_equipment">Horno a 180 °C, ramequines, baño María</string>
+
+    <!-- Recipe catalog: perfect egg -->
+    <string name="recipe_oeuf_parfait_title">Huevo perfecto</string>
+    <string name="recipe_oeuf_parfait_time">45 min a 1 h 30</string>
+    <string name="recipe_oeuf_parfait_step_1">Ajusta el baño de agua a 63–65 °C (termómetro o circulador de inmersión obligatorio).</string>
+    <string name="recipe_oeuf_parfait_step_2">Sumerge los huevos y cuece de 45 min a 1 h 30 según la textura deseada.</string>
+    <string name="recipe_oeuf_parfait_step_3">Enfría y casca con cuidado en el plato.</string>
+    <string name="recipe_oeuf_parfait_equipment">Circulador de inmersión o termómetro obligatorio</string>
+
+    <!-- Recipe catalog: onsen tamago -->
+    <string name="recipe_onsen_tamago_title">Onsen tamago</string>
+    <string name="recipe_onsen_tamago_time">~30 min</string>
+    <string name="recipe_onsen_tamago_step_1">Mantén el agua entre 65 y 68 °C (termómetro).</string>
+    <string name="recipe_onsen_tamago_step_2">Sumerge los huevos y cuece unos 30 min.</string>
+    <string name="recipe_onsen_tamago_step_3">Enfría bajo el agua fría y casca con cuidado.</string>
+    <string name="recipe_onsen_tamago_equipment">Termómetro</string>
+
+    <!-- Recipe catalog: ajitsuke tamago -->
+    <string name="recipe_ajitsuke_tamago_title">Ajitsuke tamago (ramen)</string>
+    <string name="recipe_ajitsuke_tamago_time">6–7 min + marinado 4–12 h en la nevera</string>
+    <string name="recipe_ajitsuke_tamago_step_1">Cuece los huevos de 6 a 7 min en agua hirviendo, luego enfríalos y pélalos.</string>
+    <string name="recipe_ajitsuke_tamago_step_2">Prepara un marinado (salsa de soja, mirin, agua o dashi) e introduce los huevos.</string>
+    <string name="recipe_ajitsuke_tamago_step_3">Deja marinar de 4 a 12 h en la nevera, luego escurre y corta por la mitad.</string>
+    <string name="recipe_ajitsuke_tamago_equipment">Recipiente hermético, nevera</string>
+</resources>
