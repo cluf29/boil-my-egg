@@ -43,6 +43,40 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Egg cooking countdown timer with alert at completion" />
         </service>
+
+        <receiver
+            android:name=".widget.EggTimerWidgetProvider"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/egg_timer_widget_info" />
+        </receiver>
+
+        <!-- Activité transparente invoquée par la tuile pour démarrer le service. -->
+        <activity
+            android:name=".tile.EggTimerTileActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Tuile Quick Settings (Android 13+) ; désactivée sous API 33 via @bool. -->
+        <service
+            android:name=".tile.EggTimerTileService"
+            android:enabled="@bool/egg_timer_tile_enabled"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_egg"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

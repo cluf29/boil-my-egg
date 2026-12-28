@@ -42,6 +42,12 @@
     <string name="shortcut_medium">Wachsweiches Ei</string>
     <string name="shortcut_hard">Hartgekochtes Ei</string>
 
+    <!-- Home screen widget and Quick Settings tile -->
+    <string name="widget_description">Letzten Eier-Timer mit einem Tipp starten</string>
+    <string name="widget_start">Starten</string>
+    <string name="widget_open_app">Öffnen</string>
+    <string name="widget_no_last_timer">Kein letzter Timer</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · kaltes Wasser · %3$s · %4$s</string>
