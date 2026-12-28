@@ -1,5 +1,5 @@
 name: Boil My Egg
-summary: Minuteur de cuisson des œufs ajusté à l'altitude
+summary: Egg cooking timer adjusted for altitude
 repository: https://github.com/cluf29/boil-my-egg
 license: AGPL-3.0-only
 tags:
@@ -9,20 +9,18 @@ tags:
   - kitchen
   - offline
 description: |
-  Boil My Egg est un minuteur de cuisson des œufs qui tient compte de
-  l'altitude du lieu : l'eau bout plus froid en montagne, donc un œuf cuit
-  plus lentement.
+  Boil My Egg is an egg cooking timer that accounts for altitude: water boils
+  at a lower temperature in the mountains, so eggs cook more slowly.
 
-  • Calcul ajusté à l'altitude (GPS ponctuel ou saisie manuelle), à la
-    cuisson (à la coque, mollet, dur), à la taille (S/M/L), au départ
-    (frigo/ambiant), au nombre d'œufs et au type de plaque en eau froide
-  • Deux modes : eau bouillante ou eau froide (décompte depuis l'allumage)
-  • Minuteur fiable en arrière-plan avec notification chronomètre, vibration
-    et sonnerie « poule » libre de droits (repli sonnerie système)
-  • Ajustements locaux du temps constaté, mémorisés par combinaison
-  • 10 fiches recettes locales (œuf parfait, poché, brouillés, cocotte, etc.)
-  • Rappel de sécurité alimentaire pour les œufs peu cuits
+  • Altitude-adjusted calculation (one-off GPS or manual entry), doneness
+    (soft-boiled, medium, hard-boiled), size (S/M/L), starting temperature
+    (fridge/room temp), egg count and hob type for cold-water starts
+  • Two modes: boiling water or cold water (countdown from switching on)
+  • Reliable background timer with chronometer notification, vibration and
+    royalty-free "chicken" sound (fallback to system alarm)
+  • Local adjustments of observed time, saved per combination
+  • 10 local recipe cards (perfect egg, poached, scrambled, baked, etc.)
+  • Food safety reminder for undercooked eggs
 
-  100 % local et hors ligne : aucune publicité, aucun compte, aucun analytics,
-  aucune permission INTERNET, aucune donnée collectée ou transmise.
-  Licence AGPL-3.0.
+  100% local and offline: no ads, no account, no analytics, no INTERNET
+  permission, no data collected or transmitted. AGPL-3.0 license.

@@ -1,24 +1,24 @@
-# Sécurité
+# Security
 
-## Signaler une vulnérabilité
+## Reporting a vulnerability
 
-Merci de **ne pas ouvrir d'issue publique** pour une vulnérabilité. Utilisez
-les *GitHub Security Advisories* du dépôt (onglet **Security** →
-**Report a vulnerability**) pour un signalement privé. Merci d'inclure une
-description, les étapes de reproduction et la version concernée.
+Please **do not open a public issue** for a vulnerability. Use the
+repository's *GitHub Security Advisories* (**Security** tab → **Report a
+vulnerability**) for a private report. Please include a description,
+reproduction steps and the affected version.
 
-## Périmètre
+## Scope
 
-- Boil My Egg est une application Android **locale et hors ligne** : aucune
-  permission `INTERNET`, pas de backend, pas de compte, pas de publicité ni
-  d'analytics, aucune donnée personnelle collectée ou transmise.
-- La localisation est utilisée ponctuellement pour calculer l'altitude au clic
-  sur « Détecter », jamais en arrière-plan ; l'altitude n'est pas stockée.
-- Seuls des réglages locaux non sensibles (facteurs d'ajustement, choix de
-  sonnerie) sont conservés dans les `SharedPreferences` privées de l'app ;
-  la sauvegarde Android est désactivée (`allowBackup=false`).
-- Aucun keystore, mot de passe ou secret ne doit être présent dans le dépôt.
+- Boil My Egg is a **local, offline** Android app: no `INTERNET` permission,
+  no backend, no account, no ads and no analytics, no personal data collected
+  or transmitted.
+- Location is used only on demand to compute altitude when "Detect" is
+  tapped, never in the background; altitude is not stored.
+- Only non-sensitive local settings (adjustment factors, finish sound choice)
+  are kept in the app's private `SharedPreferences`; Android backup is
+  disabled (`allowBackup=false`).
+- No keystore, password or secret should ever be present in the repository.
 
-## Versions prises en charge
+## Supported versions
 
-- Série **1.0.x** (version actuelle : 1.0.0).
+- **1.0.x** series (current version: 1.0.0).

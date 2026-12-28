@@ -1,106 +1,109 @@
 # Boil My Egg
 
-Minuteur de cuisson des œufs ajusté à l'altitude du lieu, pour Android.
+Egg cooking timer adjusted for altitude, for Android.
 
-L'eau bout à plus basse température en altitude (~0,33 °C par 100 m), donc un
-œuf cuit plus lentement. Boil My Egg ajuste le temps de cuisson selon
-l'altitude (GPS ou saisie manuelle), le type de cuisson (à la coque / mollet /
-dur), la taille (S/M/L), la température de départ (frigo / ambiant), le mode
-de départ, le nombre d'œufs et — en eau froide — le type de plaque.
+Water boils at a lower temperature at altitude (~0.33 °C per 100 m), so an
+egg cooks more slowly. Boil My Egg adjusts the cooking time based on altitude
+(GPS or manual entry), doneness (soft-boiled / medium / hard-boiled), egg size
+(S/M/L), starting temperature (fridge / room temp), water start mode, egg
+count and — for cold-water starts — hob type.
 
-Application **100 % locale et hors ligne** : pas de compte, pas de publicité,
-pas d'analytics, aucune permission `INTERNET`, aucune donnée collectée ni
-transmise. La localisation n'est demandée que ponctuellement au clic sur
-« Détecter » ; sans permission, l'altitude se saisit à la main.
+The app is **100% local and offline**: no account, no ads, no analytics, no
+`INTERNET` permission, no data collected or sent. Location is requested only
+when you tap "Detect"; without permission, altitude can be entered manually.
 
-## Fonctionnalités
+## Features
 
-- **Calcul** : point d'ébullition (atmosphère standard + Antoine) et temps de
-  cuisson selon l'altitude, la cuisson (échelle française 3 / 6 / 9 min), la
-  taille, le départ frigo/ambiant et le nombre d'œufs (1–6).
-- **Eau bouillante ou eau froide** : décompte depuis le plongement dans l'eau
-  bouillante, ou depuis l'allumage avec les œufs dans l'eau froide (ancre
-  mesurée maison : 8:00 pour 1 œuf mollet, 8:30 pour 2 œufs à 172 m).
-- **Plaque** (eau froide uniquement) : vitrocéramique (référence), induction,
-  gaz — ajuste le temps de chauffe.
-- **Minuteur fiable** : foreground service Android, notification chronomètre,
-  vibration et son à la fin (sonnerie « poule » libre de droits, repli sur la
-  sonnerie système, réglage local Poulet / Système).
-- **Ajustements locaux** : saisie du temps constaté (mm:ss) pour mémoriser un
-  facteur par combinaison, bouton « Revenir au modèle » et gestion des
-  ajustements enregistrés.
-- **Recettes** : 10 fiches locales (œuf à la coque, mollet, dur, eau froide,
-  poché, brouillés, cocotte, parfait, onsen tamago, ajitsuke tamago) avec
-  minuteur préréglé pour les cuissons à l'eau.
-- **Sécurité alimentaire** : rappel sur les œufs peu cuits déconseillés aux
-  personnes fragiles (femmes enceintes, jeunes enfants, personnes âgées ou
-  immunodéprimées).
+- **Calculation**: boiling point (standard atmosphere + Antoine) and cooking
+  time based on altitude, doneness (French scale 3 / 6 / 9 min), size,
+  fridge/room start and egg count (1–6).
+- **Boiling or cold water**: countdown from immersion in boiling water, or
+  from switching on the hob with eggs in cold water (household anchor: 8:00
+  for 1 medium-boiled egg, 8:30 for 2 eggs at 172 m).
+- **Hob** (cold water only): ceramic (reference), induction, gas — adjusts
+  the heating time.
+- **Reliable timer**: Android foreground service, chronometer notification,
+  vibration and sound at the end (royalty-free "chicken" sound, fallback to
+  the system alarm, local Chicken / System setting).
+- **Local adjustments**: enter the observed time (mm:ss) to store a factor per
+  combination, "Reset to model" button and management of saved adjustments.
+- **Recipes**: 10 local recipe cards (soft-boiled, medium, hard, cold start,
+  poached, scrambled, baked, perfect, onsen tamago, ajitsuke tamago) with
+  preset timers for water-cooked eggs.
+- **Food safety**: reminder that undercooked eggs are not advised for
+  vulnerable people (pregnant women, young children, elderly or
+  immunocompromised people).
+- **Languages**: French (default) and English; follows the Android system
+  language and per-app language preference (Android 13+). See
+  [`docs/i18n.md`](docs/i18n.md) to add a language.
 
 ## Architecture
 
-Un seul module Gradle `app`, Kotlin + Jetpack Compose (Material 3).
+A single Gradle module `app`, Kotlin + Jetpack Compose (Material 3).
 
 ```
 app/src/main/java/ch/cluf/boilmyegg/
-├── MainActivity.kt              point d'entrée Compose
-├── core/CookingCalculator.kt    calcul pur Kotlin/JVM (ébullition + temps)
-├── core/CookingAdjustments.kt   facteurs d'ajustement (bornes, mm:ss, clé)
-├── core/RecipeCatalog.kt        catalogue statique des recettes
-├── data/CookingAdjustmentStore.kt  stockage local des ajustements
-├── data/FinishSoundStore.kt     préférence locale de sonnerie
-├── location/AltitudeProvider.kt LocationManager natif (sans Play Services)
-├── timer/                       foreground service, état, notifications
-└── ui/                          écran principal + écran Recettes
+├── MainActivity.kt              Compose entry point
+├── core/CookingCalculator.kt    pure Kotlin/JVM calculation (boiling + time)
+├── core/CookingAdjustments.kt   adjustment factors (bounds, mm:ss, key)
+├── core/RecipeCatalog.kt        static recipe catalog (string resources)
+├── data/CookingAdjustmentStore.kt  local storage for adjustments
+├── data/FinishSoundStore.kt     local finish-sound preference
+├── location/AltitudeProvider.kt native LocationManager (no Play Services)
+├── timer/                       foreground service, state, notifications
+└── ui/                          main screen, Recipes screen, localized labels
 ```
 
-Le modèle de calcul, les valeurs de référence, les sources et les limites sont
-documentés dans [`docs/calcul.md`](docs/calcul.md). Les fiches recettes et
-leurs sources sont dans [`docs/recettes.md`](docs/recettes.md), les crédits
-audio dans [`docs/credits.md`](docs/credits.md).
+The cooking model, reference values, sources and limitations are documented in
+[`docs/cooking-model.md`](docs/cooking-model.md). Recipe cards and their
+sources are in [`docs/recipes.md`](docs/recipes.md), audio credits in
+[`docs/credits.md`](docs/credits.md), and the translation guide in
+[`docs/i18n.md`](docs/i18n.md).
 
 ## Installation
 
-- **Release GitHub** : télécharger l'APK depuis
-  [la dernière release](https://github.com/cluf29/boil-my-egg/releases/latest)
-  (APK release signé, même signature à vie pour les mises à jour).
-- **Obtainium** : coller `https://github.com/cluf29/boil-my-egg` dans
+- **GitHub release**: download the APK from
+  [the latest release](https://github.com/cluf29/boil-my-egg/releases/latest)
+  (signed release APK, same signature for life for updates).
+- **Obtainium**: paste `https://github.com/cluf29/boil-my-egg` into
   *Add App*.
-  - Deep link : `obtainium://add/https://github.com/cluf29/boil-my-egg`
-  - Version web :
+  - Deep link: `obtainium://add/https://github.com/cluf29/boil-my-egg`
+  - Web version:
     `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/cluf29/boil-my-egg`
 
-Boil My Egg est distribué sous licence **AGPL-3.0** (voir [Licence](#licence)).
+Boil My Egg is distributed under the **AGPL-3.0** license (see
+[License](#license)).
 
-## Build et tests
+## Build and tests
 
-Prérequis : JDK 17 et Android SDK avec la plateforme **API 37.2**
-(`platforms;android-37.2`) et `build-tools;36.0.0`.
+Prerequisites: JDK 17 and Android SDK with platform **API 37.2**
+(`platforms;android-37.2`) and `build-tools;36.0.0`.
 
 ```bash
 ./gradlew :app:testDebugUnitTest
 ./gradlew :app:assembleDebug
 ```
 
-L'APK debug est produit dans `app/build/outputs/apk/debug/app-debug.apk`.
-Installation sur un appareil ou un émulateur connecté :
+The debug APK is produced at `app/build/outputs/apk/debug/app-debug.apk`.
+Install on a connected device or emulator:
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Le wrapper Gradle (9.9.4) est fourni et épinglé par `distributionSha256Sum`.
-Versions : AGP 9.5.3, Gradle 9.9.4, Kotlin 2.5.0 (Kotlin intégré à AGP 9 +
-plugin Compose 2.5.0), Compose BOM 2026.12.00, `core-ktx` 1.20.0,
-`activity-compose` 1.13.1, `coroutines` 1.11.0 ; `compileSdk = 37`
-(`compileSdkMinor = 2`), `targetSdk = 36`, `minSdk = 26` (Android 8.0).
-`local.properties` (`sdk.dir=...`) n'est pas versionné.
+The Gradle wrapper (9.9.4) is bundled and pinned by
+`distributionSha256Sum`. Versions: AGP 9.5.3, Gradle 9.9.4, Kotlin 2.5.0
+(Kotlin built into AGP 9 + Compose compiler plugin 2.5.0), Compose BOM
+2026.12.00, `core-ktx` 1.20.0, `activity-compose` 1.13.1, `coroutines` 1.11.0;
+`compileSdk = 37` (`compileSdkMinor = 2`), `targetSdk = 36`, `minSdk = 26`
+(Android 8.0). `local.properties` (`sdk.dir=...`) is not versioned.
 
-## Sécurité
+## Security
 
-Le projet est hors ligne et sans collecte de données. Pour signaler une
-vulnérabilité, voir [`SECURITY.md`](SECURITY.md).
+The project is offline and collects no data. To report a vulnerability, see
+[`SECURITY.md`](SECURITY.md).
 
-## Licence
+## License
 
-Boil My Egg est distribué sous **GNU Affero General Public License v3.0**
-(`AGPL-3.0-only`). Voir le texte complet dans [`LICENSE`](LICENSE).
+Boil My Egg is distributed under the **GNU Affero General Public License
+v3.0** (`AGPL-3.0-only`). See the full text in [`LICENSE`](LICENSE).
