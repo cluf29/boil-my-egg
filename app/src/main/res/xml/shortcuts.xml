@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="soft_boiled"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_soft">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="ch.cluf.boilmyegg"
+            android:targetClass="ch.cluf.boilmyegg.MainActivity">
+            <extra
+                android:name="ch.cluf.boilmyegg.extra.SHORTCUT_DONENESS"
+                android:value="SOFT" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="medium_boiled"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_medium">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="ch.cluf.boilmyegg"
+            android:targetClass="ch.cluf.boilmyegg.MainActivity">
+            <extra
+                android:name="ch.cluf.boilmyegg.extra.SHORTCUT_DONENESS"
+                android:value="MEDIUM" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="hard_boiled"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_hard">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="ch.cluf.boilmyegg"
+            android:targetClass="ch.cluf.boilmyegg.MainActivity">
+            <extra
+                android:name="ch.cluf.boilmyegg.extra.SHORTCUT_DONENESS"
+                android:value="HARD" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -36,6 +36,11 @@
     <string name="boiling_water_help">Eau bouillante : le nombre d\'œufs et la plaque ne changent pas le temps.</string>
     <string name="safety_note_main">Œufs peu cuits (à la coque, mollet, pochés) déconseillés aux personnes fragiles : femmes enceintes, jeunes enfants, personnes âgées ou immunodéprimées (recommandation Santé publique France / OFSP).</string>
 
+    <!-- App shortcuts -->
+    <string name="shortcut_soft">Œuf à la coque</string>
+    <string name="shortcut_medium">Œuf mollet</string>
+    <string name="shortcut_hard">Œuf dur</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · eau froide · %3$s · %4$s</string>

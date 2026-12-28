@@ -36,6 +36,11 @@
     <string name="boiling_water_help">Acqua bollente: il numero di uova e il tipo di piano non cambiano il tempo.</string>
     <string name="safety_note_main">Uova poco cotte (alla coque, morbide, in camicia) sconsigliate alle persone fragili: donne in gravidanza, bambini piccoli, anziani o immunodepressi (raccomandazione Santé publique France / UFSP).</string>
 
+    <!-- App shortcuts -->
+    <string name="shortcut_soft">Uovo alla coque</string>
+    <string name="shortcut_medium">Uovo morbido</string>
+    <string name="shortcut_hard">Uovo sodo</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · acqua fredda · %3$s · %4$s</string>

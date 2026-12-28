@@ -36,6 +36,11 @@
     <string name="boiling_water_help">Kochendes Wasser: Eieranzahl und Kochfeld ändern die Garzeit nicht.</string>
     <string name="safety_note_main">Wenig gegarte Eier (weichgekocht, wachsweich, pochiert) werden empfindlichen Personen nicht empfohlen: Schwangere, Kleinkinder, ältere oder immungeschwächte Menschen (Empfehlung Santé publique France / BAG).</string>
 
+    <!-- App shortcuts -->
+    <string name="shortcut_soft">Weichgekochtes Ei</string>
+    <string name="shortcut_medium">Wachsweiches Ei</string>
+    <string name="shortcut_hard">Hartgekochtes Ei</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · kaltes Wasser · %3$s · %4$s</string>

@@ -36,6 +36,11 @@
     <string name="boiling_water_help">Boiling water: egg count and hob type do not change the cooking time.</string>
     <string name="safety_note_main">Undercooked eggs (soft-boiled, medium-boiled, poached) are not advised for vulnerable people: pregnant women, young children, elderly or immunocompromised people (Santé publique France / FOPH recommendation).</string>
 
+    <!-- App shortcuts -->
+    <string name="shortcut_soft">Soft-boiled egg</string>
+    <string name="shortcut_medium">Medium-boiled egg</string>
+    <string name="shortcut_hard">Hard-boiled egg</string>
+
     <!-- Timer labels and actions -->
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · cold water · %3$s · %4$s</string>
