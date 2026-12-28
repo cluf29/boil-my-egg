@@ -3,6 +3,19 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Signature release optionnelle : les propriétés viennent de ~/.gradle/gradle.properties
+// (hors dépôt). Sans elles, l'APK release reste non signé.
+val releaseStoreFile = providers.gradleProperty("boilmyegg.storeFile")
+val releaseStorePassword = providers.gradleProperty("boilmyegg.storePassword")
+val releaseKeyAlias = providers.gradleProperty("boilmyegg.keyAlias")
+val releaseKeyPassword = providers.gradleProperty("boilmyegg.keyPassword")
+val hasReleaseSigning = listOf(
+    releaseStoreFile,
+    releaseStorePassword,
+    releaseKeyAlias,
+    releaseKeyPassword,
+).all { it.isPresent }
+
 android {
     namespace = "ch.cluf.boilmyegg"
     compileSdk = 37
@@ -16,10 +29,24 @@ android {
         versionName = "1.0.0"
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFile.get())
+                storePassword = releaseStorePassword.get()
+                keyAlias = releaseKeyAlias.get()
+                keyPassword = releaseKeyPassword.get()
+            }
+        }
+    }
+
     buildTypes {
         release {
             isDebuggable = false
             isMinifyEnabled = false
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

@@ -58,6 +58,19 @@ documentés dans [`docs/calcul.md`](docs/calcul.md). Les fiches recettes et
 leurs sources sont dans [`docs/recettes.md`](docs/recettes.md), les crédits
 audio dans [`docs/credits.md`](docs/credits.md).
 
+## Installation
+
+- **Release GitHub** : télécharger l'APK depuis
+  [la dernière release](https://github.com/cluf29/boil-my-egg/releases/latest)
+  (APK release signé, même signature à vie pour les mises à jour).
+- **Obtainium** : coller `https://github.com/cluf29/boil-my-egg` dans
+  *Add App*.
+  - Deep link : `obtainium://add/https://github.com/cluf29/boil-my-egg`
+  - Version web :
+    `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/cluf29/boil-my-egg`
+
+Boil My Egg est distribué sous licence **AGPL-3.0** (voir [Licence](#licence)).
+
 ## Build et tests
 
 Prérequis : JDK 17 et Android SDK avec la plateforme **API 37.2**

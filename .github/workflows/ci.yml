@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -59,3 +60,30 @@ jobs:
         with:
           name: boil-my-egg-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+
+  release:
+    name: Release signée
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: [self-hosted, boilmyegg-vth]
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build APK release
+        run: |
+          export JAVA_HOME="${JAVA_HOME:-$HOME/.local/share/jdk-17.0.21.1+2}"
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Renommer l'APK release
+        run: |
+          mv app/build/outputs/apk/release/app-release.apk "boil-my-egg-${GITHUB_REF_NAME}.apk"
+
+      - name: Créer la release GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          files: boil-my-egg-${{ github.ref_name }}.apk
+          generate_release_notes: true
