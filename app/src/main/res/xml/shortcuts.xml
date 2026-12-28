@@ -3,6 +3,7 @@
     <shortcut
         android:shortcutId="soft_boiled"
         android:enabled="true"
+        android:icon="@drawable/ic_shortcut_egg"
         android:shortcutShortLabel="@string/shortcut_soft">
         <intent
             android:action="android.intent.action.MAIN"
@@ -17,6 +18,7 @@
     <shortcut
         android:shortcutId="medium_boiled"
         android:enabled="true"
+        android:icon="@drawable/ic_shortcut_egg"
         android:shortcutShortLabel="@string/shortcut_medium">
         <intent
             android:action="android.intent.action.MAIN"
@@ -31,6 +33,7 @@
     <shortcut
         android:shortcutId="hard_boiled"
         android:enabled="true"
+        android:icon="@drawable/ic_shortcut_egg"
         android:shortcutShortLabel="@string/shortcut_hard">
         <intent
             android:action="android.intent.action.MAIN"
