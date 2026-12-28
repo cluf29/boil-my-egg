@@ -32,7 +32,7 @@ coordinate disclosure with you in the private advisory.
 
 | Version | Supported |
 | --- | --- |
-| 1.4.x (current: 1.4.0) | Yes — security fixes |
+| 1.4.x (current: 1.4.1) | Yes — security fixes |
 | < 1.4 | No |
 
 Only the latest released minor version receives security fixes. Upgrade to
