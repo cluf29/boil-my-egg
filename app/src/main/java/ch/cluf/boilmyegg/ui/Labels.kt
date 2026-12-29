@@ -7,6 +7,7 @@ import ch.cluf.boilmyegg.core.Doneness
 import ch.cluf.boilmyegg.core.EggSize
 import ch.cluf.boilmyegg.core.PlateType
 import ch.cluf.boilmyegg.core.WaterMode
+import java.util.Locale
 
 /** Description localisée d'une clé d'ajustement (libellés d'enums + pluriel d'œufs). */
 fun AdjustmentKey.describe(context: Context): String {
@@ -44,4 +45,11 @@ fun timerLabel(
     } else {
         context.getString(R.string.timer_label_base, donenessLabel, sizeLabel)
     }
+}
+
+/** Formats a duration in seconds as m:ss (or mm:ss above 59 minutes). */
+fun formatTime(totalSeconds: Int): String {
+    val minutes = totalSeconds / 60
+    val seconds = totalSeconds % 60
+    return String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
 }

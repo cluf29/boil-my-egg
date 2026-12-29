@@ -12,6 +12,8 @@
     <!-- Main screen -->
     <string name="screen_subtitle">Temporizador de huevos ajustado a la altitud</string>
     <string name="recipes_title">Recetas</string>
+    <string name="tab_timer">Temporizador</string>
+    <string name="tab_settings">Ajustes</string>
     <string name="altitude_title">Altitud</string>
     <string name="altitude_input_label">Altitud (m)</string>
     <string name="detect_button">Detectar</string>
@@ -117,8 +119,6 @@
     <string name="language_spanish">Español</string>
 
     <!-- About screen -->
-    <string name="about_button">Acerca de</string>
-    <string name="about_back">← Volver</string>
     <string name="about_title">Acerca de</string>
     <string name="about_version">Versión %1$s</string>
     <string name="about_license_title">Licencia</string>
@@ -136,7 +136,6 @@
     <string name="about_credits_doc_link">Créditos y licencias</string>
 
     <!-- Recipes screen -->
-    <string name="recipes_back">← Volver</string>
     <string name="recipes_subtitle">Recetas locales (sin imágenes, sin red). Tiempos orientativos para un huevo M; temporizadores calculados a la altitud actual (%1$d m).</string>
     <string name="recipes_safety_note">Recordatorio de seguridad alimentaria: los huevos poco cocidos (pasados por agua, mollet, escalfados, huevo perfecto, onsen tamago) no se recomiendan a personas vulnerables: embarazadas, niños pequeños, personas mayores o inmunodeprimidas (Santé publique France / OFSP).</string>
     <string name="recipe_equipment">Material: %1$s</string>

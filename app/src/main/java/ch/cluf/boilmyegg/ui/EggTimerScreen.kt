@@ -1,11 +1,7 @@
 package ch.cluf.boilmyegg.ui
 
 import android.Manifest
-import android.app.Activity
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.media.RingtoneManager
-import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -19,10 +15,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -30,12 +24,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -45,17 +37,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import androidx.core.content.IntentCompat
 import ch.cluf.boilmyegg.R
 import ch.cluf.boilmyegg.core.AdjustmentKey
 import ch.cluf.boilmyegg.core.CookingAdjustments
@@ -66,18 +55,11 @@ import ch.cluf.boilmyegg.core.PlateType
 import ch.cluf.boilmyegg.core.StartTemperature
 import ch.cluf.boilmyegg.core.TimerSettings
 import ch.cluf.boilmyegg.core.WaterMode
-import ch.cluf.boilmyegg.data.AppLanguage
-import ch.cluf.boilmyegg.data.AppLocale
 import ch.cluf.boilmyegg.data.CookingAdjustmentStore
-import ch.cluf.boilmyegg.data.FinishSound
-import ch.cluf.boilmyegg.data.FinishSoundPlayer
-import ch.cluf.boilmyegg.data.FinishSoundStore
 import ch.cluf.boilmyegg.data.TimerSettingsStore
 import ch.cluf.boilmyegg.location.AltitudeProvider
 import ch.cluf.boilmyegg.timer.EggTimerService
 import ch.cluf.boilmyegg.timer.EggTimerState
-import ch.cluf.boilmyegg.timer.QuickTimerRefresh
-import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
@@ -94,13 +76,13 @@ fun EggTimerScreen(
     shortcutDoneness: Doneness? = null,
     shortcutEvent: Int = 0,
     onShortcutApplied: () -> Unit = {},
-    onOpenRecipes: (Double) -> Unit = {},
-    onOpenAbout: () -> Unit = {},
+    resetEvent: Int = 0,
+    onResetApplied: () -> Unit = {},
+    onEffectiveAltitudeChanged: (Double) -> Unit = {},
 ) {
     val context = LocalContext.current
     val altitudeProvider = remember { AltitudeProvider(context) }
     val adjustmentStore = remember { CookingAdjustmentStore(context) }
-    val soundStore = remember { FinishSoundStore(context) }
     val settingsStore = remember { TimerSettingsStore(context) }
     val storedSettings = remember { settingsStore.get() }
     val timerState by EggTimerState.state.collectAsState()
@@ -118,21 +100,6 @@ fun EggTimerScreen(
     var showAdjustmentsDialog by remember { mutableStateOf(false) }
     var adjustInputText by remember { mutableStateOf("") }
     var adjustError by remember { mutableStateOf(false) }
-    var finishSound by rememberSaveable { mutableStateOf(soundStore.get()) }
-    var phoneSoundUri by rememberSaveable { mutableStateOf(soundStore.getPhoneUri()) }
-    val configuration = LocalConfiguration.current
-    var language by remember(configuration) { mutableStateOf(AppLocale.currentLanguage(context)) }
-    val previewPlayer = remember { FinishSoundPlayer(context) }
-    var previewTick by remember { mutableStateOf(0) }
-    DisposableEffect(previewPlayer) {
-        onDispose { previewPlayer.stop() }
-    }
-    LaunchedEffect(previewTick) {
-        if (previewTick > 0) {
-            delay(5_000L)
-            previewPlayer.stop()
-        }
-    }
 
     LaunchedEffect(shortcutEvent) {
         if (shortcutEvent > 0) {
@@ -146,6 +113,23 @@ fun EggTimerScreen(
     val parsedAltitude = altitudeText.replace(',', '.').toDoubleOrNull()
     val effectiveAltitude = (parsedAltitude ?: 0.0)
         .coerceIn(CookingCalculator.MIN_ALTITUDE_METERS, CookingCalculator.MAX_ALTITUDE_METERS)
+    LaunchedEffect(effectiveAltitude) {
+        onEffectiveAltitudeChanged(effectiveAltitude)
+    }
+    LaunchedEffect(resetEvent) {
+        if (resetEvent > 0) {
+            val defaults = TimerSettings()
+            doneness = defaults.doneness
+            eggSize = defaults.eggSize
+            startTemp = defaults.startTemp
+            waterMode = defaults.waterMode
+            plate = defaults.plate
+            eggCount = defaults.eggCount
+            altitudeText = defaults.altitudeText
+            altitudeFeedback = null
+            onResetApplied()
+        }
+    }
     val altitudeInputFeedback = when {
         parsedAltitude == null -> stringResource(R.string.altitude_invalid_feedback)
         parsedAltitude < CookingCalculator.MIN_ALTITUDE_METERS ||
@@ -233,48 +217,6 @@ fun EggTimerScreen(
         pendingTimer = null
     }
 
-    val ringtonePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult(),
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val pickedUri = result.data?.let { data ->
-                IntentCompat.getParcelableExtra(
-                    data,
-                    RingtoneManager.EXTRA_RINGTONE_PICKED_URI,
-                    Uri::class.java,
-                )
-            }
-            if (pickedUri != null) {
-                val uriString = pickedUri.toString()
-                soundStore.setPhoneUri(uriString)
-                phoneSoundUri = uriString
-                finishSound = FinishSound.PHONE
-            }
-        }
-    }
-
-    fun openRingtonePicker() {
-        previewPlayer.stop()
-        val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
-            putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALL)
-            putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, context.getString(R.string.section_finish_sound))
-            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
-            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
-            val existing = phoneSoundUri?.let { runCatching { Uri.parse(it) }.getOrNull() }
-            if (existing != null) {
-                putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existing)
-            }
-        }
-        runCatching { ringtonePickerLauncher.launch(intent) }
-    }
-
-    fun previewSound(sound: FinishSound) {
-        previewPlayer.stop()
-        if (previewPlayer.play(sound, phoneSoundUri)) {
-            previewTick += 1
-        }
-    }
-
     val startTimer = {
         settingsStore.save(
             TimerSettings(
@@ -315,7 +257,6 @@ fun EggTimerScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -331,14 +272,6 @@ fun EggTimerScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { onOpenRecipes(effectiveAltitude) }) {
-                        Text(stringResource(R.string.recipes_title))
-                    }
-                    TextButton(onClick = onOpenAbout) {
-                        Text(stringResource(R.string.about_button))
-                    }
-                }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -587,47 +520,6 @@ fun EggTimerScreen(
                     }
                 }
             }
-
-            FinishSoundSection(
-                selected = finishSound,
-                phoneUri = phoneSoundUri,
-                onSelect = { selected ->
-                    previewPlayer.stop()
-                    finishSound = selected
-                    soundStore.set(selected)
-                },
-                onChoosePhone = { openRingtonePicker() },
-                onPreview = { sound -> previewSound(sound) },
-            )
-
-            LanguageSection(
-                selected = language,
-                onSelect = { selected ->
-                    if (selected != language) {
-                        AppLocale.apply(context, selected)
-                        QuickTimerRefresh.refresh(context)
-                        language = selected
-                    }
-                },
-            )
-
-            TextButton(
-                onClick = {
-                    settingsStore.clear()
-                    val defaults = TimerSettings()
-                    doneness = defaults.doneness
-                    eggSize = defaults.eggSize
-                    startTemp = defaults.startTemp
-                    waterMode = defaults.waterMode
-                    plate = defaults.plate
-                    eggCount = defaults.eggCount
-                    altitudeText = defaults.altitudeText
-                    altitudeFeedback = null
-                },
-                enabled = isIdle,
-            ) {
-                Text(stringResource(R.string.reset_settings_button))
-            }
         }
     }
 
@@ -707,65 +599,17 @@ fun EggTimerScreen(
             onDismissRequest = { showAdjustmentsDialog = false },
             title = { Text(stringResource(R.string.adjustments_dialog_title)) },
             text = {
-                if (adjustments.isEmpty()) {
-                    Text(stringResource(R.string.adjustments_empty))
-                } else {
-                    Column(
-                        modifier = Modifier
-                            .heightIn(max = 360.dp)
-                            .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Text(
-                            text = stringResource(
-                                R.string.adjustments_altitude_header,
-                                effectiveAltitude.roundToInt(),
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        adjustments.entries.sortedBy { it.key.storageKey() }.forEach { (key, factor) ->
-                            val keyModelSeconds = CookingCalculator.cookingTimeSeconds(
-                                key.doneness,
-                                key.size,
-                                key.startTemp,
-                                effectiveAltitude,
-                                key.waterMode,
-                                key.eggCount,
-                                key.plate,
-                            )
-                            val keyAdjustedSeconds = CookingAdjustments.adjustedSeconds(
-                                keyModelSeconds,
-                                factor,
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = key.describe(context),
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                    Text(
-                                        text = stringResource(
-                                            R.string.adjustments_entry_time,
-                                            formatTime(keyAdjustedSeconds),
-                                            factor,
-                                        ),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                TextButton(
-                                    onClick = {
-                                        adjustmentStore.remove(key)
-                                        adjustments = adjustmentStore.allFactors()
-                                    },
-                                ) {
-                                    Text(stringResource(R.string.action_delete))
-                                }
-                            }
-                        }
-                    }
-                }
+                AdjustmentsList(
+                    adjustments = adjustments,
+                    altitudeMeters = effectiveAltitude,
+                    onRemove = { key ->
+                        adjustmentStore.remove(key)
+                        adjustments = adjustmentStore.allFactors()
+                    },
+                    modifier = Modifier
+                        .heightIn(max = 360.dp)
+                        .verticalScroll(rememberScrollState()),
+                )
             },
             confirmButton = {
                 TextButton(onClick = { showAdjustmentsDialog = false }) {
@@ -784,125 +628,6 @@ fun EggTimerScreen(
                     }
                 }
             },
-        )
-    }
-}
-
-@Composable
-private fun FinishSoundSection(
-    selected: FinishSound,
-    phoneUri: String?,
-    onSelect: (FinishSound) -> Unit,
-    onChoosePhone: () -> Unit,
-    onPreview: (FinishSound) -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = stringResource(R.string.section_finish_sound),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        FinishSound.entries.forEach { sound ->
-            val isPhone = sound == FinishSound.PHONE
-            val previewable = sound.rawRes != null ||
-                sound == FinishSound.SYSTEM ||
-                (isPhone && phoneUri != null)
-            FinishSoundOptionRow(
-                label = stringResource(sound.labelRes),
-                selected = selected == sound,
-                onSelect = { if (isPhone) onChoosePhone() else onSelect(sound) },
-                onPreview = if (previewable) {
-                    { onPreview(sound) }
-                } else {
-                    null
-                },
-                secondaryLabel = if (isPhone) {
-                    stringResource(R.string.finish_sound_choose)
-                } else {
-                    null
-                },
-                onSecondary = if (isPhone) onChoosePhone else null,
-            )
-        }
-    }
-}
-
-@Composable
-private fun FinishSoundOptionRow(
-    label: String,
-    selected: Boolean,
-    onSelect: () -> Unit,
-    onPreview: (() -> Unit)?,
-    secondaryLabel: String?,
-    onSecondary: (() -> Unit)?,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
-            .padding(vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = null)
-        Text(
-            text = label,
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 4.dp),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        if (onPreview != null) {
-            TextButton(onClick = onPreview) {
-                Text(stringResource(R.string.finish_sound_preview))
-            }
-        }
-        if (secondaryLabel != null && onSecondary != null) {
-            TextButton(onClick = onSecondary) {
-                Text(secondaryLabel)
-            }
-        }
-    }
-}
-
-@Composable
-private fun LanguageSection(
-    selected: AppLanguage,
-    onSelect: (AppLanguage) -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = stringResource(R.string.section_language),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        AppLanguage.entries.forEach { language ->
-            LanguageOptionRow(
-                label = stringResource(language.labelRes),
-                selected = selected == language,
-                onSelect = { onSelect(language) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun LanguageOptionRow(
-    label: String,
-    selected: Boolean,
-    onSelect: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
-            .padding(vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = null)
-        Text(
-            text = label,
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 4.dp),
-            style = MaterialTheme.typography.bodyLarge,
         )
     }
 }
@@ -953,10 +678,4 @@ private fun EggCountRow(
             }
         }
     }
-}
-
-private fun formatTime(totalSeconds: Int): String {
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-    return String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
 }
