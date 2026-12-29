@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
+### Added
+
+- **Settings tab and bottom navigation**: Boil My Egg now has a three-tab
+  bottom bar — Timer, Recipes and Settings. All preferences (finish sound,
+  language, personal times, reset settings and About) live in the Settings
+  tab, leaving the Timer tab focused on cooking.
+
+### Changed
+
+- **Clearer personal time**: the old "Adjust" action is now **My time**, with
+  a plain-language explanation, −1 min / −10 s / +10 s / +1 min buttons, a
+  live preview of the resulting time and a **Reset to estimated time** button.
+  Saved personal times are listed and managed in the Settings tab.
+
+**Full Changelog**: https://github.com/cluf29/boil-my-egg/compare/v1.4.1...v1.5.0
+
 ## [1.4.1] - 2026-12-28
 
 ### Fixed
