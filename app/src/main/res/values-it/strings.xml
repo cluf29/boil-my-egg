@@ -12,6 +12,8 @@
     <!-- Main screen -->
     <string name="screen_subtitle">Timer per le uova calibrato sull\'altitudine</string>
     <string name="recipes_title">Ricette</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_settings">Impostazioni</string>
     <string name="altitude_title">Altitudine</string>
     <string name="altitude_input_label">Altitudine (m)</string>
     <string name="detect_button">Rileva</string>
@@ -117,8 +119,6 @@
     <string name="language_spanish">Español</string>
 
     <!-- About screen -->
-    <string name="about_button">Informazioni</string>
-    <string name="about_back">← Indietro</string>
     <string name="about_title">Informazioni</string>
     <string name="about_version">Versione %1$s</string>
     <string name="about_license_title">Licenza</string>
@@ -136,7 +136,6 @@
     <string name="about_credits_doc_link">Crediti e licenze</string>
 
     <!-- Recipes screen -->
-    <string name="recipes_back">← Indietro</string>
     <string name="recipes_subtitle">Ricette locali (nessuna immagine, nessuna rete). Tempi indicativi per un uovo M; timer calcolati all\'altitudine attuale (%1$d m).</string>
     <string name="recipes_safety_note">Promemoria sicurezza alimentare: le uova poco cotte (alla coque, morbide, in camicia, uovo perfetto, onsen tamago) sono sconsigliate alle persone fragili: donne in gravidanza, bambini piccoli, anziani o immunodepressi (Santé publique France / UFSP).</string>
     <string name="recipe_equipment">Attrezzatura: %1$s</string>

@@ -33,6 +33,9 @@ when you tap "Detect"; without permission, altitude can be entered manually.
 - **Recipes**: 10 local recipe cards (soft-boiled, medium, hard, cold start,
   poached, scrambled, baked, perfect, onsen tamago, ajitsuke tamago) with
   preset timers for water-cooked eggs.
+- **Three-tab navigation**: bottom bar with Timer (cooking inputs, estimated
+  time, Start, personal adjustments), Recipes, and Settings (finish sound,
+  language, saved adjustments, reset settings, About).
 - **Home screen widget and Quick Settings tile**: a 2x1 widget and an
   Android 13+ Quick Settings tile show the last doneness and duration; one
   tap starts that timer without opening the app. With no saved timer yet,
@@ -66,7 +69,7 @@ app/src/main/java/ch/cluf/boilmyegg/
 ├── timer/                       foreground service, state, notifications, last-timer launcher
 ├── tile/                        Android 13+ Quick Settings tile
 ├── widget/                      2x1 home screen widget
-└── ui/                          main screen, Recipes screen, localized labels
+└── ui/                          Timer, Recipes and Settings screens, localized labels
 ```
 
 The cooking model, reference values, sources and limitations are documented in
