@@ -54,31 +54,38 @@
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · cold water · %3$s · %4$s</string>
     <string name="timer_estimated">Estimated time</string>
-    <string name="timer_adjusted_factor">adjusted ×%1$.2f</string>
-    <string name="reset_to_model">Reset to model</string>
+    <string name="timer_personal_time">Your personal time (adjusted ×%1$.2f)</string>
+    <string name="reset_to_estimated">Reset to estimated time</string>
     <string name="start_button">Start</string>
-    <string name="adjust_button">Adjust</string>
-    <string name="my_adjustments_button">My adjustments (%1$d)</string>
+    <string name="personal_time_button">My time</string>
     <string name="new_timer_button">New timer</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_save">Save</string>
-    <string name="action_close">Close</string>
     <string name="action_clear_all">Clear all</string>
     <string name="action_delete">Delete</string>
 
-    <!-- Adjust dialog -->
-    <string name="adjust_dialog_title">Adjust time</string>
-    <string name="adjust_model_summary">%1$s — model: %2$s</string>
-    <string name="adjust_input_label">Observed time (mm:ss)</string>
-    <string name="adjust_factor_hint">Factor is clamped between ×0.50 and ×2.00. Entering the model time removes the adjustment.</string>
+    <!-- Personal time dialog -->
+    <string name="personal_time_dialog_title">Personal time</string>
+    <string name="personal_time_help">If the estimated time does not match your eggs with these settings, enter the time that works for you: the app remembers it for this combination.</string>
+    <string name="personal_time_estimated">Estimated time: %1$s</string>
+    <string name="personal_time_combination">Settings: %1$s</string>
+    <string name="personal_time_input_label">Your time (mm:ss)</string>
+    <string name="personal_time_minus_1min">−1 min</string>
+    <string name="personal_time_minus_10s">−10 s</string>
+    <string name="personal_time_plus_10s">+10 s</string>
+    <string name="personal_time_plus_1min">+1 min</string>
+    <string name="personal_time_preview">Estimated %1$s → your time %2$s (adjusted ×%3$.2f)</string>
+    <string name="personal_time_matches_estimate">Same as the estimate: no personal time saved.</string>
+    <string name="personal_time_limit_hint">Your time can range from half to twice the estimated time.</string>
     <string name="adjust_error_format">Expected format: mm:ss (e.g. 8:30)</string>
 
-    <!-- Adjustments dialog -->
-    <string name="adjustments_dialog_title">My adjustments</string>
-    <string name="adjustments_empty">No adjustments saved.</string>
-    <string name="adjustments_altitude_header">Times at current altitude (%1$d m):</string>
+    <!-- Personal times (Settings tab) -->
+    <string name="personal_times_title">Personal times</string>
+    <string name="personal_times_help">Your saved personal times for specific combinations of settings. To add or change one, open the Timer tab with those settings.</string>
+    <string name="adjustments_empty">No personal time saved.</string>
+    <string name="adjustments_altitude_header">Your times at current altitude (%1$d m):</string>
     <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
-    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <string name="personal_time_list_entry">Your time: %1$s (estimated %2$s)</string>
     <plurals name="egg_count">
         <item quantity="one">%1$d egg</item>
         <item quantity="other">%1$d eggs</item>

@@ -28,8 +28,12 @@ when you tap "Detect"; without permission, altitude can be entered manually.
   through the Android ringtone picker (local setting, preview button, clean
   fallback if a picked sound disappears; no new permission). The finish
   notification offers a **Restart** action to run the same timer again.
-- **Local adjustments**: enter the observed time (mm:ss) to store a factor per
-  combination, "Reset to model" button and management of saved adjustments.
+- **Personal cooking time**: if the estimate does not match your eggs for a
+  combination of settings, tap **My time** on the Timer tab, enter your time
+  (mm:ss prefilled with the estimate, ±10 s / ±1 min buttons, live preview) and
+  the app remembers it for that combination. A clear indicator with one-tap
+  **Reset to estimated time** is shown when it applies; saved personal times
+  are explained and listed in the Settings tab (delete one or clear all).
 - **Recipes**: 10 local recipe cards (soft-boiled, medium, hard, cold start,
   poached, scrambled, baked, perfect, onsen tamago, ajitsuke tamago) with
   preset timers for water-cooked eggs.
@@ -57,7 +61,7 @@ A single Gradle module `app`, Kotlin + Jetpack Compose (Material 3).
 app/src/main/java/ch/cluf/boilmyegg/
 ├── MainActivity.kt              Compose entry point
 ├── core/CookingCalculator.kt    pure Kotlin/JVM calculation (boiling + time)
-├── core/CookingAdjustments.kt   adjustment factors (bounds, mm:ss, key)
+├── core/CookingAdjustments.kt   personal-time factors (bounds, mm:ss steps, key)
 ├── core/TimerPlanner.kt         last-timer plan (altitude, seconds, format)
 ├── core/RecipeCatalog.kt        static recipe catalog (string resources)
 ├── data/AppLanguageStore.kt     in-app language preference (pure logic + store)

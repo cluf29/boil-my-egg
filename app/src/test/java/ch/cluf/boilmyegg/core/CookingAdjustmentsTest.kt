@@ -65,6 +65,25 @@ class CookingAdjustmentsTest {
     }
 
     @Test
+    fun stepDurationSecondsMovesByTenSecondsAndOneMinute() {
+        assertEquals(490, CookingAdjustments.stepDurationSeconds("8:00", 10, 480))
+        assertEquals(470, CookingAdjustments.stepDurationSeconds("8:00", -10, 480))
+        assertEquals(540, CookingAdjustments.stepDurationSeconds("8:00", 60, 480))
+        assertEquals(420, CookingAdjustments.stepDurationSeconds("8:00", -60, 480))
+        // Saisie invalide : départ depuis le temps de repli.
+        assertEquals(490, CookingAdjustments.stepDurationSeconds("abc", 10, 480))
+        assertEquals(490, CookingAdjustments.stepDurationSeconds("", 10, 480))
+    }
+
+    @Test
+    fun stepDurationSecondsClampsToServiceBounds() {
+        assertEquals(1, CookingAdjustments.stepDurationSeconds("0:01", -10, 480))
+        assertEquals(3600, CookingAdjustments.stepDurationSeconds("59:59", 60, 480))
+        assertEquals(3600, CookingAdjustments.stepDurationSeconds("", 10, 5000))
+        assertEquals(11, CookingAdjustments.stepDurationSeconds("", 10, 0))
+    }
+
+    @Test
     fun adjustmentKeyRoundTrips() {
         val key = AdjustmentKey(
             Doneness.SOFT,

@@ -54,31 +54,38 @@
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · agua fría · %3$s · %4$s</string>
     <string name="timer_estimated">Tiempo estimado</string>
-    <string name="timer_adjusted_factor">ajustado ×%1$.2f</string>
-    <string name="reset_to_model">Volver al modelo</string>
+    <string name="timer_personal_time">Su tiempo personal (ajustado ×%1$.2f)</string>
+    <string name="reset_to_estimated">Volver al tiempo estimado</string>
     <string name="start_button">Iniciar</string>
-    <string name="adjust_button">Ajustar</string>
-    <string name="my_adjustments_button">Mis ajustes (%1$d)</string>
+    <string name="personal_time_button">Mi tiempo</string>
     <string name="new_timer_button">Nuevo temporizador</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_save">Guardar</string>
-    <string name="action_close">Cerrar</string>
     <string name="action_clear_all">Borrar todo</string>
     <string name="action_delete">Eliminar</string>
 
-    <!-- Adjust dialog -->
-    <string name="adjust_dialog_title">Ajustar el tiempo</string>
-    <string name="adjust_model_summary">%1$s — modelo: %2$s</string>
-    <string name="adjust_input_label">Tiempo observado (mm:ss)</string>
-    <string name="adjust_factor_hint">Factor limitado entre ×0,50 y ×2,00. Introducir el tiempo del modelo elimina el ajuste.</string>
+    <!-- Personal time dialog -->
+    <string name="personal_time_dialog_title">Tiempo personal</string>
+    <string name="personal_time_help">Si el tiempo estimado no corresponde a sus huevos con estos ajustes, indique el tiempo que le conviene: la app lo recuerda para esta combinación.</string>
+    <string name="personal_time_estimated">Tiempo estimado: %1$s</string>
+    <string name="personal_time_combination">Ajustes: %1$s</string>
+    <string name="personal_time_input_label">Su tiempo (mm:ss)</string>
+    <string name="personal_time_minus_1min">−1 min</string>
+    <string name="personal_time_minus_10s">−10 s</string>
+    <string name="personal_time_plus_10s">+10 s</string>
+    <string name="personal_time_plus_1min">+1 min</string>
+    <string name="personal_time_preview">Estimado %1$s → su tiempo %2$s (ajustado ×%3$.2f)</string>
+    <string name="personal_time_matches_estimate">Mismo tiempo que la estimación: no hay tiempo personal guardado.</string>
+    <string name="personal_time_limit_hint">Su tiempo puede variar entre la mitad y el doble del tiempo estimado.</string>
     <string name="adjust_error_format">Formato esperado: mm:ss (p. ej. 8:30)</string>
 
-    <!-- Adjustments dialog -->
-    <string name="adjustments_dialog_title">Mis ajustes</string>
-    <string name="adjustments_empty">No hay ajustes guardados.</string>
-    <string name="adjustments_altitude_header">Tiempos a la altitud actual (%1$d m):</string>
+    <!-- Personal times (Settings tab) -->
+    <string name="personal_times_title">Tiempos personales</string>
+    <string name="personal_times_help">Sus tiempos personales guardados para combinaciones de ajustes concretas. Para añadir o cambiar uno, abra la pestaña Temporizador con esos ajustes.</string>
+    <string name="adjustments_empty">No hay tiempo personal guardado.</string>
+    <string name="adjustments_altitude_header">Sus tiempos a la altitud actual (%1$d m):</string>
     <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
-    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <string name="personal_time_list_entry">Su tiempo: %1$s (estimado %2$s)</string>
     <plurals name="egg_count">
         <item quantity="one">%1$d huevo</item>
         <item quantity="other">%1$d huevos</item>

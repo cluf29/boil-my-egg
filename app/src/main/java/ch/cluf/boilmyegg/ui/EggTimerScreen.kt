@@ -8,12 +8,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -97,9 +97,7 @@ fun EggTimerScreen(
     var altitudeFeedback by remember { mutableStateOf<AltitudeFeedback?>(null) }
     var adjustments by remember { mutableStateOf(adjustmentStore.allFactors()) }
     var showAdjustDialog by remember { mutableStateOf(false) }
-    var showAdjustmentsDialog by remember { mutableStateOf(false) }
     var adjustInputText by remember { mutableStateOf("") }
-    var adjustError by remember { mutableStateOf(false) }
 
     LaunchedEffect(shortcutEvent) {
         if (shortcutEvent > 0) {
@@ -470,7 +468,7 @@ fun EggTimerScreen(
                             )
                             if (currentFactor != null) {
                                 Text(
-                                    text = stringResource(R.string.timer_adjusted_factor, currentFactor),
+                                    text = stringResource(R.string.timer_personal_time, currentFactor),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
@@ -480,7 +478,7 @@ fun EggTimerScreen(
                                         adjustments = adjustmentStore.allFactors()
                                     },
                                 ) {
-                                    Text(stringResource(R.string.reset_to_model))
+                                    Text(stringResource(R.string.reset_to_estimated))
                                 }
                             } else {
                                 Text(
@@ -495,26 +493,13 @@ fun EggTimerScreen(
                             ) {
                                 Text(stringResource(R.string.start_button))
                             }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(
-                                    onClick = {
-                                        adjustInputText = formatTime(timeSeconds)
-                                        adjustError = false
-                                        showAdjustDialog = true
-                                    },
-                                ) {
-                                    Text(stringResource(R.string.adjust_button))
-                                }
-                                TextButton(
-                                    onClick = { showAdjustmentsDialog = true },
-                                ) {
-                                    Text(
-                                        stringResource(
-                                            R.string.my_adjustments_button,
-                                            adjustments.size,
-                                        ),
-                                    )
-                                }
+                            TextButton(
+                                onClick = {
+                                    adjustInputText = formatTime(timeSeconds)
+                                    showAdjustDialog = true
+                                },
+                            ) {
+                                Text(stringResource(R.string.personal_time_button))
                             }
                         }
                     }
@@ -524,51 +509,128 @@ fun EggTimerScreen(
     }
 
     if (showAdjustDialog) {
+        val inputSeconds = CookingAdjustments.parseDurationSeconds(adjustInputText)
+            ?.takeIf { it > 0 }
+        val inputValid = inputSeconds != null
+        val previewFactor = inputSeconds?.let {
+            CookingAdjustments.factorForObservedSeconds(modelTimeSeconds, it)
+        }
         AlertDialog(
             onDismissRequest = { showAdjustDialog = false },
-            title = { Text(stringResource(R.string.adjust_dialog_title)) },
+            title = { Text(stringResource(R.string.personal_time_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
+                        text = stringResource(R.string.personal_time_help),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
                         text = stringResource(
-                            R.string.adjust_model_summary,
-                            adjustmentKey.describe(context),
+                            R.string.personal_time_estimated,
                             formatTime(modelTimeSeconds),
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.personal_time_combination,
+                            adjustmentKey.describe(context),
                         ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     OutlinedTextField(
                         value = adjustInputText,
-                        onValueChange = { value ->
-                            adjustInputText = value
-                            adjustError = false
-                        },
+                        onValueChange = { value -> adjustInputText = value },
                         singleLine = true,
-                        label = { Text(stringResource(R.string.adjust_input_label)) },
-                        isError = adjustError,
+                        label = { Text(stringResource(R.string.personal_time_input_label)) },
+                        isError = !inputValid,
                     )
-                    Text(
-                        text = stringResource(R.string.adjust_factor_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    val steps = listOf(
+                        -60 to R.string.personal_time_minus_1min,
+                        -10 to R.string.personal_time_minus_10s,
+                        10 to R.string.personal_time_plus_10s,
+                        60 to R.string.personal_time_plus_1min,
                     )
-                    if (adjustError) {
-                        Text(
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        steps.forEach { (deltaSeconds, labelRes) ->
+                            TextButton(
+                                onClick = {
+                                    adjustInputText = formatTime(
+                                        CookingAdjustments.stepDurationSeconds(
+                                            adjustInputText,
+                                            deltaSeconds,
+                                            timeSeconds,
+                                        ),
+                                    )
+                                },
+                                modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(labelRes),
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                    }
+                    when {
+                        !inputValid -> Text(
                             text = stringResource(R.string.adjust_error_format),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error,
                         )
+
+                        previewFactor == null -> Text(
+                            text = stringResource(R.string.personal_time_matches_estimate),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+
+                        else -> {
+                            val previewSeconds = CookingAdjustments.adjustedSeconds(
+                                modelTimeSeconds,
+                                previewFactor,
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.personal_time_preview,
+                                    formatTime(modelTimeSeconds),
+                                    formatTime(previewSeconds),
+                                    previewFactor,
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                    Text(
+                        text = stringResource(R.string.personal_time_limit_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (currentFactor != null) {
+                        TextButton(
+                            onClick = {
+                                adjustmentStore.remove(adjustmentKey)
+                                adjustments = adjustmentStore.allFactors()
+                                showAdjustDialog = false
+                            },
+                        ) {
+                            Text(stringResource(R.string.reset_to_estimated))
+                        }
                     }
                 }
             },
             confirmButton = {
                 TextButton(
+                    enabled = inputValid,
                     onClick = {
                         val observedSeconds = CookingAdjustments.parseDurationSeconds(adjustInputText)
-                        if (observedSeconds == null || observedSeconds <= 0) {
-                            adjustError = true
-                        } else {
+                        if (observedSeconds != null && observedSeconds > 0) {
                             val factor = CookingAdjustments.factorForObservedSeconds(
                                 modelTimeSeconds,
                                 observedSeconds,
@@ -589,43 +651,6 @@ fun EggTimerScreen(
             dismissButton = {
                 TextButton(onClick = { showAdjustDialog = false }) {
                     Text(stringResource(R.string.action_cancel))
-                }
-            },
-        )
-    }
-
-    if (showAdjustmentsDialog) {
-        AlertDialog(
-            onDismissRequest = { showAdjustmentsDialog = false },
-            title = { Text(stringResource(R.string.adjustments_dialog_title)) },
-            text = {
-                AdjustmentsList(
-                    adjustments = adjustments,
-                    altitudeMeters = effectiveAltitude,
-                    onRemove = { key ->
-                        adjustmentStore.remove(key)
-                        adjustments = adjustmentStore.allFactors()
-                    },
-                    modifier = Modifier
-                        .heightIn(max = 360.dp)
-                        .verticalScroll(rememberScrollState()),
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { showAdjustmentsDialog = false }) {
-                    Text(stringResource(R.string.action_close))
-                }
-            },
-            dismissButton = {
-                if (adjustments.isNotEmpty()) {
-                    TextButton(
-                        onClick = {
-                            adjustmentStore.clearAll()
-                            adjustments = adjustmentStore.allFactors()
-                        },
-                    ) {
-                        Text(stringResource(R.string.action_clear_all))
-                    }
                 }
             },
         )

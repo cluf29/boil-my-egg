@@ -54,31 +54,38 @@
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · eau froide · %3$s · %4$s</string>
     <string name="timer_estimated">Temps estimé</string>
-    <string name="timer_adjusted_factor">ajusté ×%1$.2f</string>
-    <string name="reset_to_model">Revenir au modèle</string>
+    <string name="timer_personal_time">Votre temps personnel (ajusté ×%1$.2f)</string>
+    <string name="reset_to_estimated">Remettre le temps estimé</string>
     <string name="start_button">Démarrer</string>
-    <string name="adjust_button">Ajuster</string>
-    <string name="my_adjustments_button">Mes ajustements (%1$d)</string>
+    <string name="personal_time_button">Mon temps</string>
     <string name="new_timer_button">Nouveau minuteur</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_save">Enregistrer</string>
-    <string name="action_close">Fermer</string>
     <string name="action_clear_all">Tout effacer</string>
     <string name="action_delete">Supprimer</string>
 
-    <!-- Adjust dialog -->
-    <string name="adjust_dialog_title">Ajuster le temps</string>
-    <string name="adjust_model_summary">%1$s — modèle : %2$s</string>
-    <string name="adjust_input_label">Temps constaté (mm:ss)</string>
-    <string name="adjust_factor_hint">Facteur borné entre ×0,50 et ×2,00. Saisir le temps du modèle supprime l\'ajustement.</string>
+    <!-- Personal time dialog -->
+    <string name="personal_time_dialog_title">Temps personnel</string>
+    <string name="personal_time_help">Si le temps estimé ne correspond pas à vos œufs avec ces réglages, indiquez le temps qui vous convient : l\'appli s\'en souvient pour cette combinaison.</string>
+    <string name="personal_time_estimated">Temps estimé : %1$s</string>
+    <string name="personal_time_combination">Réglages : %1$s</string>
+    <string name="personal_time_input_label">Votre temps (mm:ss)</string>
+    <string name="personal_time_minus_1min">−1 min</string>
+    <string name="personal_time_minus_10s">−10 s</string>
+    <string name="personal_time_plus_10s">+10 s</string>
+    <string name="personal_time_plus_1min">+1 min</string>
+    <string name="personal_time_preview">Estimé %1$s → votre temps %2$s (ajusté ×%3$.2f)</string>
+    <string name="personal_time_matches_estimate">Même temps que l\'estimation : aucun temps personnel enregistré.</string>
+    <string name="personal_time_limit_hint">Votre temps peut varier entre la moitié et le double du temps estimé.</string>
     <string name="adjust_error_format">Format attendu : mm:ss (ex. 8:30)</string>
 
-    <!-- Adjustments dialog -->
-    <string name="adjustments_dialog_title">Mes ajustements</string>
-    <string name="adjustments_empty">Aucun ajustement enregistré.</string>
-    <string name="adjustments_altitude_header">Temps à l\'altitude actuelle (%1$d m) :</string>
+    <!-- Personal times (Settings tab) -->
+    <string name="personal_times_title">Temps personnels</string>
+    <string name="personal_times_help">Vos temps personnels enregistrés pour des combinaisons de réglages précises. Pour en ajouter ou en modifier un, ouvrez l\'onglet Minuteur avec ces réglages.</string>
+    <string name="adjustments_empty">Aucun temps personnel enregistré.</string>
+    <string name="adjustments_altitude_header">Vos temps à l\'altitude actuelle (%1$d m) :</string>
     <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
-    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <string name="personal_time_list_entry">Votre temps : %1$s (estimé %2$s)</string>
     <plurals name="egg_count">
         <item quantity="one">%1$d œuf</item>
         <item quantity="other">%1$d œufs</item>

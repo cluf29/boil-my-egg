@@ -19,8 +19,8 @@ import ch.cluf.boilmyegg.core.CookingCalculator
 import kotlin.math.roundToInt
 
 /**
- * Liste partagée des ajustements utilisateur (dialogue du minuteur et onglet
- * Réglages) : description localisée, temps à l'altitude courante, suppression.
+ * Liste des temps personnels (onglet Réglages) : combinaison localisée, temps
+ * personnel et temps estimé à l'altitude courante, suppression individuelle.
  */
 @Composable
 fun AdjustmentsList(
@@ -61,13 +61,13 @@ fun AdjustmentsList(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = key.describe(context),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
                         text = stringResource(
-                            R.string.adjustments_entry_time,
+                            R.string.personal_time_list_entry,
                             formatTime(keyAdjustedSeconds),
-                            factor,
+                            formatTime(keyModelSeconds),
                         ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -52,7 +52,7 @@ import kotlinx.coroutines.delay
 
 /**
  * Onglet « Réglages » : sonnerie de fin (aperçu + sélecteur téléphone),
- * langue, liste des ajustements, réinitialisation des réglages et À propos.
+ * langue, temps personnels, réinitialisation des réglages et À propos.
  */
 @Composable
 fun SettingsScreen(
@@ -164,8 +164,13 @@ fun SettingsScreen(
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = stringResource(R.string.adjustments_dialog_title),
+                    text = stringResource(R.string.personal_times_title),
                     style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text = stringResource(R.string.personal_times_help),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 AdjustmentsList(
                     adjustments = adjustments,

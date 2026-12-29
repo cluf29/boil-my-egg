@@ -54,31 +54,38 @@
     <string name="timer_label_base">%1$s (%2$s)</string>
     <string name="timer_label_cold">%1$s (%2$s) · kaltes Wasser · %3$s · %4$s</string>
     <string name="timer_estimated">Geschätzte Zeit</string>
-    <string name="timer_adjusted_factor">angepasst ×%1$.2f</string>
-    <string name="reset_to_model">Auf Modell zurücksetzen</string>
+    <string name="timer_personal_time">Ihre persönliche Zeit (angepasst ×%1$.2f)</string>
+    <string name="reset_to_estimated">Auf geschätzte Zeit zurücksetzen</string>
     <string name="start_button">Starten</string>
-    <string name="adjust_button">Anpassen</string>
-    <string name="my_adjustments_button">Meine Anpassungen (%1$d)</string>
+    <string name="personal_time_button">Meine Zeit</string>
     <string name="new_timer_button">Neuer Timer</string>
     <string name="action_cancel">Abbrechen</string>
     <string name="action_save">Speichern</string>
-    <string name="action_close">Schließen</string>
     <string name="action_clear_all">Alle löschen</string>
     <string name="action_delete">Löschen</string>
 
-    <!-- Adjust dialog -->
-    <string name="adjust_dialog_title">Zeit anpassen</string>
-    <string name="adjust_model_summary">%1$s — Modell: %2$s</string>
-    <string name="adjust_input_label">Beobachtete Zeit (mm:ss)</string>
-    <string name="adjust_factor_hint">Faktor begrenzt zwischen ×0,50 und ×2,00. Die Eingabe der Modellzeit entfernt die Anpassung.</string>
+    <!-- Personal time dialog -->
+    <string name="personal_time_dialog_title">Persönliche Zeit</string>
+    <string name="personal_time_help">Wenn die geschätzte Zeit mit diesen Einstellungen nicht zu Ihren Eiern passt, geben Sie die Zeit ein, die für Sie passt: Die App merkt sie sich für diese Kombination.</string>
+    <string name="personal_time_estimated">Geschätzte Zeit: %1$s</string>
+    <string name="personal_time_combination">Einstellungen: %1$s</string>
+    <string name="personal_time_input_label">Ihre Zeit (mm:ss)</string>
+    <string name="personal_time_minus_1min">−1 Min</string>
+    <string name="personal_time_minus_10s">−10 s</string>
+    <string name="personal_time_plus_10s">+10 s</string>
+    <string name="personal_time_plus_1min">+1 Min</string>
+    <string name="personal_time_preview">Geschätzt %1$s → Ihre Zeit %2$s (angepasst ×%3$.2f)</string>
+    <string name="personal_time_matches_estimate">Gleiche Zeit wie die Schätzung: keine persönliche Zeit gespeichert.</string>
+    <string name="personal_time_limit_hint">Ihre Zeit kann zwischen der Hälfte und dem Doppelten der geschätzten Zeit liegen.</string>
     <string name="adjust_error_format">Erwartetes Format: mm:ss (z. B. 8:30)</string>
 
-    <!-- Adjustments dialog -->
-    <string name="adjustments_dialog_title">Meine Anpassungen</string>
-    <string name="adjustments_empty">Keine Anpassungen gespeichert.</string>
-    <string name="adjustments_altitude_header">Zeiten auf aktueller Höhe (%1$d m):</string>
+    <!-- Personal times (Settings tab) -->
+    <string name="personal_times_title">Persönliche Zeiten</string>
+    <string name="personal_times_help">Ihre gespeicherten persönlichen Zeiten für bestimmte Kombinationen von Einstellungen. Um eine hinzuzufügen oder zu ändern, öffnen Sie den Timer-Tab mit diesen Einstellungen.</string>
+    <string name="adjustments_empty">Keine persönliche Zeit gespeichert.</string>
+    <string name="adjustments_altitude_header">Ihre Zeiten auf der aktuellen Höhe (%1$d m):</string>
     <string name="adjustment_summary_format">%1$s · %2$s · %3$s · %4$s · %5$s · %6$s</string>
-    <string name="adjustments_entry_time">→ %1$s (×%2$.2f)</string>
+    <string name="personal_time_list_entry">Ihre Zeit: %1$s (geschätzt %2$s)</string>
     <plurals name="egg_count">
         <item quantity="one">%1$d Ei</item>
         <item quantity="other">%1$d Eier</item>
