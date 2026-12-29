@@ -87,4 +87,15 @@ object CookingAdjustments {
         val seconds = match.groupValues[2].toIntOrNull() ?: return null
         return minutes * 60 + seconds
     }
+
+    /**
+     * Applique un pas (±10 s, ±1 min) à un temps saisi ; une saisie invalide
+     * repart du temps de repli (temps estimé ou personnel affiché), borné
+     * entre 1 s et MAX_ADJUSTED_SECONDS (1 h).
+     */
+    fun stepDurationSeconds(text: String, deltaSeconds: Int, fallbackSeconds: Int): Int {
+        val base = parseDurationSeconds(text)
+            ?: fallbackSeconds.coerceIn(1, MAX_ADJUSTED_SECONDS)
+        return (base + deltaSeconds).coerceIn(1, MAX_ADJUSTED_SECONDS)
+    }
 }

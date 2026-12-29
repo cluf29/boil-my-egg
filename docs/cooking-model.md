@@ -203,18 +203,22 @@ multiplicative factor is applied instead.
   to [1 s; 1 h] like the service).
 - **Factor** = `entered time (mm:ss) / model_time` for the current combination
   and altitude, **clamped to [0.5; 2.0]**.
-- **Back to model**: entering the exact model time (or using "Reset to
-  model") removes the override (no factor).
+- **Back to the estimate**: entering the exact estimated time (or using
+  "Reset to estimated time") removes the override (no factor).
 - **Storage**: the app's private SharedPreferences, file
   `cooking_adjustments`, text key
   `DONENESS|SIZE|START|WATERMODE|PLATE|EGGCOUNT` (e.g.
   `MEDIUM|M|ROOM|COLD_WATER|VITROCERAMIQUE|2`), value = decimal factor as
   text. No personal data, no network. Old 5-field keys (without hob) are
   ignored on read.
-- **Management**: "Adjust" dialog next to the computed time; "My adjustments"
-  dialog listing adjusted combinations with individual deletion and "Clear
-  all". The "adjusted ×1.06 — Reset to model" indicator is shown for the
-  current combination.
+- **Management**: the Timer tab's **My time** dialog explains the feature in
+  plain language and shows the estimated time, the matching settings, a
+  prefilled mm:ss field, ±10 s / ±1 min buttons, a live preview (estimated →
+  your time, adjusted ×factor), and a reset action when a personal time
+  exists. The Settings tab lists saved **Personal times** with their
+  combination and resulting time, with individual deletion and **Clear all**.
+  When a personal time applies, the timer card shows "Your personal time
+  (adjusted ×1.06)" with a one-tap **Reset to estimated time** button.
 - **Limitations**: the factor is stored per combination, not per altitude (a
   correction measured at one altitude applies to all altitudes); a single
   measurement may be imprecise; the [0.5; 2.0] bounds limit data-entry
