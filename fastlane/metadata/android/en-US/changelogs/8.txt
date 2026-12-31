@@ -1,0 +1,2 @@
+Settings tab and new bottom navigation: Timer, Recipes and Settings. All preferences (finish sound, language, personal times, reset, About) now live in Settings.
+Clearer personal time: the old "Adjust" action is now "My time", with a plain-language explanation, −1 min / −10 s / +10 s / +1 min buttons, a live preview and a "Reset to estimated time" button. Saved personal times are managed in Settings.

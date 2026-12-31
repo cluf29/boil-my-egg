@@ -1,0 +1,2 @@
+Onglet Réglages et nouvelle barre de navigation : Minuteur, Recettes et Réglages. Toutes les préférences (sonnerie, langue, temps personnels, réinitialisation, À propos) sont maintenant dans Réglages.
+« Mon temps » plus clair : l'ancien bouton « Ajuster » devient « Mon temps », avec une explication simple, des boutons −1 min / −10 s / +10 s / +1 min, un aperçu en direct et « Remettre le temps estimé ». Les temps personnels se gèrent dans Réglages.

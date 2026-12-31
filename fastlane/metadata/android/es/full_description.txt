@@ -1,0 +1,18 @@
+Boil My Egg es un temporizador para cocer huevos que tiene en cuenta la altitud: en la montaña el agua hierve a menor temperatura (unos 0,33 °C cada 100 m), por lo que los huevos se cocinan más despacio. La app ajusta el tiempo de cocción según la altitud (detectada puntualmente por GPS o introducida a mano), el tipo de cocción (pasado por agua, mollet, duro), el tamaño (S/M/L), la temperatura inicial (nevera o ambiente), el modo de inicio (agua hirviendo o agua fría), el número de huevos (1–6) y — con agua fría — el tipo de placa.
+
+• Tiempos de cocción ajustados a la altitud, con visualización del punto de ebullición
+• Dos modos: agua hirviendo o agua fría (cuenta desde que se enciende la placa)
+• Selector de placa para el inicio con agua fría (vitrocerámica, inducción, gas)
+• Temporizador fiable en segundo plano con notificación de cronómetro, vibración y sonido al final; acción «Reiniciar» en la notificación final
+• Sonido final: cuatro sonidos de gallinas libres de derechos, la alarma del sistema o cualquier tono/alarma/notificación del teléfono (con escucha previa y alternativa fiable)
+• Tiempo personal: si la estimación no coincide con tus huevos para una combinación de ajustes, guarda tu tiempo (mm:ss); la app lo recuerda localmente y permite volver al tiempo estimado con un toque
+• 10 fichas de recetas locales (pasado por agua, mollet, duro, agua fría, escalfado, revueltos, al horno, huevo perfecto, onsen tamago, ajitsuke tamago) con temporizadores predefinidos para huevos cocidos en agua
+• Widget de pantalla de inicio y mosaico de Ajustes rápidos (Android 13+): inicia tu último temporizador con un toque
+• Atajos de la app para huevo pasado por agua, mollet y duro
+• Recordatorio de seguridad alimentaria para huevos poco cocidos
+
+100 % local y sin conexión: sin publicidad, sin cuenta, sin analítica, sin permiso INTERNET, sin datos recogidos ni enviados. La ubicación solo se solicita al pulsar «Detectar»; sin permiso, la altitud se introduce a mano y la app sigue siendo plenamente utilizable.
+
+Conviene saber: los tiempos de cocción son estimaciones. El modelo está calibrado para una placa vitrocerámica al máximo, una cacerola pequeña y agua justo para cubrir los huevos; los factores de inducción y gas son estimaciones, no mediciones. El tamaño, la temperatura inicial y el modo de agua también cambian el resultado: usa «Mi tiempo» para adaptar la estimación a tus huevos y tu equipo.
+
+Idiomas: francés, inglés, alemán, italiano y español (idioma del sistema por defecto, selector de idioma en la app). Software libre bajo licencia AGPL-3.0.

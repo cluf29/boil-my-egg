@@ -1,0 +1,18 @@
+Boil My Egg is an egg cooking timer that accounts for altitude: water boils at a lower temperature in the mountains (~0.33 °C per 100 m), so eggs cook more slowly. The app adjusts the cooking time to your altitude (detected once with GPS or entered manually), doneness (soft-boiled, medium, hard-boiled), egg size (S/M/L), starting temperature (fridge or room temp), water mode (boiling water or cold water), egg count (1–6) and — for cold-water starts — hob type.
+
+• Altitude-adjusted cooking times, with a boiling-point display
+• Two modes: boiling water, or cold water (countdown from switching on the hob)
+• Hob selector for cold-water starts (ceramic, induction, gas)
+• Reliable background timer with chronometer notification, vibration and sound at the end; Restart action on the finish notification
+• Finish sound: four royalty-free chicken sounds, system alarm, or any ringtone/alarm/notification from your phone (with preview and sensible fallback)
+• Personal time: if the estimate does not match your eggs for a given combination of settings, save your own time (mm:ss); the app remembers it locally and lets you reset to the estimated time in one tap
+• 10 local recipe cards (soft-boiled, medium, hard, cold start, poached, scrambled, baked, perfect egg, onsen tamago, ajitsuke tamago) with preset timers for water-cooked eggs
+• Home screen widget and Quick Settings tile (Android 13+): start your last timer in one tap
+• App shortcuts for soft-boiled, medium and hard-boiled eggs
+• Food safety reminder for undercooked eggs
+
+100% local and offline: no ads, no account, no analytics, no INTERNET permission, no data collected or transmitted. Location is requested only when you tap "Detect"; without permission, altitude can be entered manually and the app remains fully usable.
+
+Good to know: cooking times are estimates. The model is calibrated for a ceramic hob at full power with a small saucepan and just enough water to cover the eggs; induction and gas factors are estimates, not measurements. Size, starting temperature and water mode also change the result — use "My time" to adapt the estimate to your own eggs and equipment.
+
+Languages: French, English, German, Italian and Spanish (system language by default, in-app language selector). Open source under AGPL-3.0.

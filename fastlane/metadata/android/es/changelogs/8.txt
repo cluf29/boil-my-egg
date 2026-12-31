@@ -1,0 +1,2 @@
+Pestaña Ajustes y nueva barra de navegación inferior: Temporizador, Recetas y Ajustes. Todas las preferencias (sonido final, idioma, tiempos personales, restablecer, Acerca de) están ahora en Ajustes.
+Tiempo personal más claro: «Ajustar» pasa a ser «Mi tiempo», con una explicación sencilla, botones −1 min / −10 s / +10 s / +1 min, vista previa en directo y «Volver al tiempo estimado». Los tiempos personales guardados se gestionan en Ajustes.

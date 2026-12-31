@@ -50,18 +50,23 @@ would be published:
 1. The release commit is on `main` (merged via pull request,
    `Tests unitaires` green) and includes the user-facing `CHANGELOG.md`
    section for the new version.
-2. `versionName` matches the intended tag; `versionCode` is strictly greater
+2. Update `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`
+   for all five locales (`en-US`, `fr`, `de`, `it`, `es`, at most 500
+   characters each). F-Droid uses these notes for the new version; pushing
+   the release tag is enough for F-Droid to detect it
+   (`UpdateCheckMode: Tags`, see [`docs/fdroid.md`](fdroid.md)).
+3. `versionName` matches the intended tag; `versionCode` is strictly greater
    than the previous release.
-3. The signed release candidate passed the internal emulator smoke test
+4. The signed release candidate passed the internal emulator smoke test
    (see above).
-4. For a published release, the build is also **tested on a real device** —
+5. For a published release, the build is also **tested on a real device** —
    ideally for a while, with real cooks; do not release every commit.
-5. Create and push an annotated tag on the release commit:
+6. Create and push an annotated tag on the release commit:
    ```bash
    git tag -a v1.2.3 -m "Boil My Egg 1.2.3"
    git push origin v1.2.3
    ```
-6. The tag triggers the `release` workflow on the self-hosted runner: it
+7. The tag triggers the `release` workflow on the self-hosted runner: it
    extracts the matching `CHANGELOG.md` section as the release notes (failing
    if the section is missing), builds `:app:assembleRelease` signed with the
    release keystore, renames the APK to `boil-my-egg-vX.Y.Z.apk`, and creates
