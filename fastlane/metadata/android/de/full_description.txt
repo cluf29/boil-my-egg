@@ -1,0 +1,18 @@
+Boil My Egg ist ein Eierkochtimer, der die Höhe berücksichtigt: Im Gebirge siedet Wasser bei niedrigerer Temperatur (etwa 0,33 °C pro 100 m), daher garen Eier langsamer. Die App passt die Garzeit an die Höhe an (einmalig per GPS ermittelt oder manuell eingegeben), an die Garstufe (weichgekocht, wachsweich, hartgekocht), die Eiergröße (S/M/L), die Ausgangstemperatur (Kühlschrank oder zimmerwarm), den Startmodus (kochendes Wasser oder kaltes Wasser), die Eieranzahl (1–6) und — bei kaltem Wasser — an den Kochfeldtyp.
+
+• Höhenangepasste Garzeiten mit Anzeige des Siedepunkts
+• Zwei Modi: kochendes Wasser oder kaltes Wasser (Countdown ab dem Einschalten des Herds)
+• Kochfeld-Auswahl für den Start mit kaltem Wasser (Glaskeramik, Induktion, Gas)
+• Zuverlässiger Hintergrund-Timer mit Chronometer-Benachrichtigung, Vibration und Ton am Ende; Aktion „Neu starten“ in der Fertig-Benachrichtigung
+• Endsignal: vier lizenzfreie Hühnerlaute, der Systemalarm oder jeder Klingelton/Alarm/jede Benachrichtigung des Telefons (mit Vorschau und sauberem Rückfall)
+• Persönliche Zeit: Passt die Schätzung für eine Kombination von Einstellungen nicht zu Ihren Eiern, speichern Sie Ihre eigene Zeit (mm:ss); die App merkt sie sich lokal und erlaubt die Rückkehr zur geschätzten Zeit mit einem Tipp
+• 10 lokale Rezeptkarten (weichgekocht, wachsweich, hartgekocht, kaltes Wasser, pochiert, Rührei, im Ofen, perfektes Ei, Onsen Tamago, Ajitsuke Tamago) mit voreingestellten Timern für in Wasser gegarte Eier
+• Startbildschirm-Widget und Schnelleinstellungs-Kachel (Android 13+): letzten Timer mit einem Tipp starten
+• App-Verknüpfungen für weichgekochte, wachsweiche und hartgekochte Eier
+• Lebensmittelsicherheits-Hinweis für wenig gegarte Eier
+
+100 % lokal und offline: keine Werbung, kein Konto, keine Analyse, keine INTERNET-Berechtigung, keine Daten werden gesammelt oder gesendet. Der Standort wird nur abgefragt, wenn Sie auf „Erkennen“ tippen; ohne Berechtigung können Sie die Höhe manuell eingeben und die App bleibt voll nutzbar.
+
+Gut zu wissen: Garzeiten sind Schätzungen. Das Modell ist für ein Glaskeramik-Kochfeld auf höchster Stufe, einen kleinen Topf und gerade genug Wasser zum Bedecken kalibriert; die Faktoren für Induktion und Gas sind Schätzungen, keine Messungen. Größe, Ausgangstemperatur und Wasser-Modus beeinflussen das Ergebnis ebenfalls — mit „Meine Zeit“ passen Sie die Schätzung an Ihre Eier und Ihr Gerät an.
+
+Sprachen: Französisch, Englisch, Deutsch, Italienisch und Spanisch (Standard: Systemsprache, Sprachauswahl in der App). Freie Software unter AGPL-3.0.

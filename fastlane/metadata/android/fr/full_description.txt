@@ -1,0 +1,18 @@
+Boil My Egg est un minuteur de cuisson des œufs qui tient compte de l'altitude : en montagne, l'eau bout à une température plus basse (environ 0,33 °C par 100 m), et les œufs cuisent plus lentement. L'application ajuste le temps de cuisson selon l'altitude (détectée ponctuellement par GPS ou saisie à la main), le type de cuisson (à la coque, mollet, dur), la taille (S/M/L), la température de départ (frigo ou ambiant), le mode de départ (eau bouillante ou eau froide), le nombre d'œufs (1 à 6) et — en eau froide — le type de plaque.
+
+• Temps de cuisson ajusté à l'altitude, avec affichage de la température d'ébullition
+• Deux modes : eau bouillante, ou eau froide (décompte depuis l'allumage de la plaque)
+• Sélecteur de plaque pour le départ en eau froide (vitrocéramique, induction, gaz)
+• Minuteur fiable en arrière-plan avec notification chronomètre, vibration et son à la fin ; action « Relancer » sur la notification de fin
+• Sonnerie de fin : quatre sons de poules libres de droits, l'alarme système ou n'importe quelle sonnerie/alarme/notification du téléphone (avec pré-écoute et repli propre)
+• Temps personnel : si l'estimation ne correspond pas à vos œufs pour une combinaison de réglages, enregistrez votre temps (mm:ss) ; l'application s'en souvient localement et permet de revenir au temps estimé en un geste
+• 10 fiches recettes locales (à la coque, mollet, dur, eau froide, poché, brouillés, cocotte, œuf parfait, onsen tamago, ajitsuke tamago) avec minuteurs préréglés pour les œufs cuits à l'eau
+• Widget écran d'accueil et tuile Quick Settings (Android 13 et plus) : démarrez votre dernier minuteur en un geste
+• Raccourcis d'application pour les œufs à la coque, mollets et durs
+• Rappel de sécurité alimentaire pour les œufs peu cuits
+
+100 % local et hors ligne : aucune publicité, aucun compte, aucune analyse, aucune permission INTERNET, aucune donnée collectée ni envoyée. La localisation n'est demandée que lorsque vous appuyez sur « Détecter » ; sans autorisation, l'altitude se saisit à la main et l'application reste pleinement utilisable.
+
+Bon à savoir : les temps de cuisson sont des estimations. Le modèle est calibré pour une plaque vitrocéramique à fond, une petite casserole et juste assez d'eau pour couvrir les œufs ; les facteurs induction et gaz sont estimés, pas mesurés. La taille, la température de départ et le mode d'eau influent aussi sur le résultat : utilisez « Mon temps » pour adapter l'estimation à vos œufs et à votre matériel.
+
+Langues : français, anglais, allemand, italien et espagnol (langue du système par défaut, sélecteur de langue dans l'application). Logiciel libre sous licence AGPL-3.0.

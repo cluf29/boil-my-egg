@@ -1,0 +1,18 @@
+Boil My Egg è un timer per la cottura delle uova che tiene conto dell'altitudine: in montagna l'acqua bolle a una temperatura più bassa (circa 0,33 °C ogni 100 m), quindi le uova cuociono più lentamente. L'app adatta il tempo di cottura all'altitudine (rilevata una volta via GPS o inserita a mano), al tipo di cottura (alla coque, morbido, sodo), alla dimensione (S/M/L), alla temperatura di partenza (frigo o ambiente), alla modalità di partenza (acqua bollente o acqua fredda), al numero di uova (1–6) e — con acqua fredda — al tipo di piano cottura.
+
+• Tempi di cottura adattati all'altitudine, con visualizzazione del punto di ebollizione
+• Due modalità: acqua bollente o acqua fredda (conteggio da quando si accende il piano)
+• Selettore del piano per la partenza con acqua fredda (vetroceramica, induzione, gas)
+• Timer affidabile in background con notifica cronometro, vibrazione e suono alla fine; azione «Riavvia» nella notifica di fine
+• Suono di fine: quattro versi di galline liberi da diritti, la sveglia di sistema o qualsiasi suoneria/sveglia/notifica del telefono (con anteprima e ripiego pulito)
+• Tempo personale: se la stima non corrisponde alle tue uova per una combinazione di impostazioni, salva il tuo tempo (mm:ss); l'app lo ricorda in locale e permette di tornare al tempo stimato con un tocco
+• 10 schede ricetta locali (alla coque, morbido, sodo, acqua fredda, in camicia, strapazzate, al forno, uovo perfetto, onsen tamago, ajitsuke tamago) con timer preimpostati per le uova cotte in acqua
+• Widget per la schermata Home e riquadro Impostazioni rapide (Android 13+): avvia l'ultimo timer con un tocco
+• Scorciatoie dell'app per uovo alla coque, morbido e sodo
+• Promemoria di sicurezza alimentare per le uova poco cotte
+
+100% locale e offline: nessuna pubblicità, nessun account, nessuna analisi, nessun permesso INTERNET, nessun dato raccolto o trasmesso. La posizione viene richiesta solo quando tocchi «Rileva»; senza autorizzazione l'altitudine si inserisce a mano e l'app resta pienamente utilizzabile.
+
+Buono a sapersi: i tempi di cottura sono stime. Il modello è calibrato per un piano in vetroceramica al massimo, un pentolino piccolo e acqua giusto a coprire le uova; i fattori per induzione e gas sono stime, non misure. Anche dimensione, temperatura di partenza e modalità dell'acqua cambiano il risultato: usa «Il mio tempo» per adattare la stima alle tue uova e alla tua attrezzatura.
+
+Lingue: francese, inglese, tedesco, italiano e spagnolo (lingua di sistema predefinita, selettore di lingua nell'app). Software libero con licenza AGPL-3.0.

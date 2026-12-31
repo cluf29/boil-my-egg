@@ -1,0 +1,2 @@
+Einstellungen-Tab und neue Navigationsleiste unten: Timer, Rezepte und Einstellungen. Alle Einstellungen (Endsignal, Sprache, persönliche Zeiten, Zurücksetzen, Über) befinden sich jetzt unter Einstellungen.
+Klarere persönliche Zeit: Aus „Anpassen“ wird „Meine Zeit“ – mit einfacher Erklärung, Tasten −1 min / −10 s / +10 s / +1 min, Live-Vorschau und „Auf geschätzte Zeit zurücksetzen“. Gespeicherte persönliche Zeiten werden in den Einstellungen verwaltet.

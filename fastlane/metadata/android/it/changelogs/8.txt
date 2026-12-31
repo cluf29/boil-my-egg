@@ -1,0 +1,2 @@
+Scheda Impostazioni e nuova barra di navigazione in basso: Timer, Ricette e Impostazioni. Tutte le preferenze (suono di fine, lingua, tempi personali, ripristino, Informazioni) sono ora in Impostazioni.
+Tempo personale più chiaro: «Regola» diventa «Il mio tempo», con una spiegazione semplice, pulsanti −1 min / −10 s / +10 s / +1 min, anteprima in tempo reale e «Ripristina il tempo stimato». I tempi personali salvati si gestiscono in Impostazioni.
