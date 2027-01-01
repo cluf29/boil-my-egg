@@ -141,6 +141,10 @@
     <string name="about_credit_model">Cooking model: French 3/6/9 min scale (Les œufs / CNPO), standard atmosphere barometric formula, Antoine equation (NIST) and high-altitude cooking guides (NMSU Extension, USDA FSIS).</string>
     <string name="about_credit_model_link">Model documentation and sources</string>
     <string name="about_credits_doc_link">Credits and licenses</string>
+    <string name="support_title">Support Boil My Egg</string>
+    <string name="support_message">Boil My Egg is free, with no account and no data collection. If you wish to support the project, you can send a donation via Revolut; the app stays free and you get nothing in return.</string>
+    <string name="support_link">Donate via Revolut</string>
+    <string name="link_unavailable">No browser available</string>
 
     <!-- Recipes screen -->
     <string name="recipes_subtitle">Local recipes (no images, no network). Indicative times for a size M egg; timers calculated at the current altitude (%1$d m).</string>

@@ -141,6 +141,10 @@
     <string name="about_credit_model">Garmodell: französische Skala 3/6/9 min (Les œufs / CNPO), barometrische Formel der Standardatmosphäre, Antoine-Gleichung (NIST) und Kochführer für große Höhen (NMSU Extension, USDA FSIS).</string>
     <string name="about_credit_model_link">Dokumentation des Modells und Quellen</string>
     <string name="about_credits_doc_link">Credits und Lizenzen</string>
+    <string name="support_title">Boil My Egg unterstützen</string>
+    <string name="support_message">Boil My Egg ist kostenlos, ohne Konto und ohne Datenerfassung. Wenn Sie das Projekt unterstützen möchten, können Sie über Revolut spenden; die App bleibt kostenlos und ohne Gegenleistung.</string>
+    <string name="support_link">Über Revolut spenden</string>
+    <string name="link_unavailable">Kein Browser verfügbar</string>
 
     <!-- Recipes screen -->
     <string name="recipes_subtitle">Lokale Rezepte (keine Bilder, kein Netzwerk). Richtwerte für ein Ei der Größe M; Timer berechnet auf der aktuellen Höhe (%1$d m).</string>

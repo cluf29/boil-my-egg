@@ -141,6 +141,10 @@
     <string name="about_credit_model">Modèle de cuisson : échelle française 3/6/9 min (Les œufs / CNPO), formule barométrique de l\'atmosphère standard, équation d\'Antoine (NIST) et guides de cuisine en altitude (NMSU Extension, USDA FSIS).</string>
     <string name="about_credit_model_link">Documentation du modèle et sources</string>
     <string name="about_credits_doc_link">Crédits et licences</string>
+    <string name="support_title">Soutenir Boil My Egg</string>
+    <string name="support_message">Boil My Egg est gratuit, sans compte et sans collecte de données. Si vous souhaitez soutenir le projet, vous pouvez faire un don via Revolut ; l\'application reste gratuite et sans contrepartie.</string>
+    <string name="support_link">Faire un don via Revolut</string>
+    <string name="link_unavailable">Aucun navigateur disponible</string>
 
     <!-- Recipes screen -->
     <string name="recipes_subtitle">Fiches locales (aucune image, aucun réseau). Temps indicatifs pour un œuf M ; minuteurs calculés à l\'altitude actuelle (%1$d m).</string>

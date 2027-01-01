@@ -46,6 +46,7 @@ WebSite: https://github.com/cluf29/boil-my-egg
 SourceCode: https://github.com/cluf29/boil-my-egg
 IssueTracker: https://github.com/cluf29/boil-my-egg/issues
 Changelog: https://github.com/cluf29/boil-my-egg/releases
+Donate: https://revolut.me/lucasp1e
 
 RepoType: git
 Repo: https://github.com/cluf29/boil-my-egg.git
@@ -77,6 +78,8 @@ Notes on the fields:
   duplicated in the recipe: F-Droid uses the fastlane metadata from the
   source repository.
 - `AllowedAPKSigningKeys` is omitted: F-Droid signs its own source build.
+- `Donate` points to the optional Revolut donation page (donations only;
+  the app stays free with no paywall or in-app purchase).
 
 ## Opening the merge request
 
