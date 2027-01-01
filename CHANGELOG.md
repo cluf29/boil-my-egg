@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.0] - 2027-01-01
+
+### Added
+
+- **Optional support link**: a discreet support link is available in
+  Settings → About. Boil My Egg stays free, with no account and no data
+  collection; the app itself still makes no network requests.
+
+**Full Changelog**: https://github.com/cluf29/boil-my-egg/compare/v1.5.0...v1.6.0
+
 ## [1.5.0] - 2026-12-29
 
 ### Added
