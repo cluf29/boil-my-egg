@@ -71,6 +71,12 @@ would be published:
    if the section is missing), builds `:app:assembleRelease` signed with the
    release keystore, renames the APK to `boil-my-egg-vX.Y.Z.apk`, and creates
    the GitHub release with those notes.
+8. Publish the release to Zapstore: from a directory holding `zapstore.yaml`
+   (the `public` branch), run `zsp publish`
+   ([zsp](https://github.com/zapstore/zsp)) with the project signing identity,
+   then confirm with `zsp check` that the published `versionCode` is the new
+   one. Zapstore's public indexer also follows this repository, but on its own
+   undocumented schedule, so do not wait for it.
 
 ## When to release
 
