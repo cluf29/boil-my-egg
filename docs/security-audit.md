@@ -48,9 +48,13 @@ handled privately as described in [`SECURITY.md`](../SECURITY.md).
       "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump permissions \
         app/build/outputs/apk/debug/app-debug.apk
       ```
-- [ ] Components: only the launcher activity is exported; service and any
-      receiver/provider stay `exported="false"`; no new deep link or URI
-      handling; `allowBackup="false"`, `fullBackupContent="false"`,
+- [ ] Components: `MainActivity` is the only exported activity (launcher);
+      app services and the widget receiver stay `exported="false"`. The only
+      exported non-activity components are `EggTimerTileService`
+      (`BIND_QUICK_SETTINGS_TILE`, system-only, required by Android for Quick
+      Settings tiles) and the AndroidX `ProfileInstallReceiver` merged from
+      dependencies (`android.permission.DUMP`, system-only). No new deep link
+      or URI handling; `allowBackup="false"`, `fullBackupContent="false"`,
       `usesCleartextTraffic="false"`, release `isDebuggable = false`.
 
 ## 3. Code, data and secrets review
