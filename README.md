@@ -135,6 +135,13 @@ The project is offline and collects no data. To report a vulnerability, see
 `app/gradle.lockfile` and scanned by `osv-scanner` in CI; the maintainer
 checklist is in [`docs/security-audit.md`](docs/security-audit.md).
 
+## Support
+
+Boil My Egg is free and stays free: no ads, no account, no in-app purchase.
+If you find it useful and wish to support the project, you can send an
+optional donation via [Revolut](https://revolut.me/lucasp1e). There is no
+reward or extra feature in return — the app is complete as it is.
+
 ## License
 
 Boil My Egg is distributed under the **GNU Affero General Public License

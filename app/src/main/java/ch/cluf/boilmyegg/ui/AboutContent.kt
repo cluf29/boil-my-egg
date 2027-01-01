@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -16,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ch.cluf.boilmyegg.BuildConfig
 import ch.cluf.boilmyegg.R
+import ch.cluf.boilmyegg.core.SupportLink
 
 private const val REPO_URL = "https://github.com/cluf29/boil-my-egg"
 private const val README_URL = "$REPO_URL/blob/main/README.md"
@@ -103,6 +105,18 @@ fun AboutContent() {
                 context = context,
             )
         }
+
+        AboutSection(title = stringResource(R.string.support_title)) {
+            Text(
+                text = stringResource(R.string.support_message),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            LinkButton(
+                label = stringResource(R.string.support_link),
+                url = SupportLink.URL,
+                context = context,
+            )
+        }
     }
 }
 
@@ -131,7 +145,12 @@ private fun LinkButton(
             try {
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             } catch (_: ActivityNotFoundException) {
-                // Aucun navigateur disponible : la section reste fonctionnelle hors ligne.
+                // Aucun navigateur disponible : message discret, l'app reste hors ligne.
+                Toast.makeText(
+                    context,
+                    R.string.link_unavailable,
+                    Toast.LENGTH_SHORT,
+                ).show()
             }
         },
     ) {
