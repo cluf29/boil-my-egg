@@ -24,4 +24,5 @@ description: |
 
   100% local and offline: no ads, no account, no analytics, no INTERNET
   permission, no data collected or transmitted. AGPL-3.0 license.
+release_notes: ./CHANGELOG.md
 metadata_sources: [fastlane, github]
