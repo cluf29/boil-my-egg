@@ -76,7 +76,10 @@ would be published:
    ([zsp](https://github.com/zapstore/zsp)) with the project signing identity,
    then confirm with `zsp check` that the published `versionCode` is the new
    one. Zapstore's public indexer also follows this repository, but on its own
-   undocumented schedule, so do not wait for it.
+   undocumented schedule, so do not wait for it. Release notes are read from
+   `CHANGELOG.md` (`release_notes` in `zapstore.yaml`): `zsp` only recognises
+   Keep a Changelog headings with brackets (`## [X.Y.Z] - YYYY-MM-DD`), and a
+   heading without brackets makes it use the whole file as the notes.
 
 ## When to release
 
